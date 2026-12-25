@@ -978,6 +978,19 @@ button:disabled {
   gap: 14px;
 }
 
+.download-box-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-icon-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
 .download-box h3 {
   margin: 0;
   font-size: 24px;
