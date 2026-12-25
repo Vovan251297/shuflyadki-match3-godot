@@ -227,6 +227,7 @@ static func attach_press_juice(btn: Button) -> void:
 	btn.button_down.connect(func() -> void:
 		if not is_instance_valid(btn) or btn.disabled:
 			return
+		AudioManager.play_sfx_id("ui_click", 1.0, -4.0)
 		btn.pivot_offset = btn.size * 0.5
 		var prev_var: Variant = btn.get_meta("_press_tween", null)
 		if prev_var is Tween:

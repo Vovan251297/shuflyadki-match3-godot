@@ -4,18 +4,18 @@
   "is_boss": false,
   "title": "Лесной ручей",
   "grid_size": [8, 8],
-  "moves": 24,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
+  "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "obstacle", "id": "crate", "count": 6}
+    {"type": "obstacle", "id": "crate", "count": 4}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["0", "1", "W", "V", "V", "W", "1", "0"],
     ["1", "1", "V", "C2", "C2", "V", "1", "1"],
-    ["1", "C2", "0", "1", "1", "0", "C2", "1"],
+    ["1", "1", "0", "1", "1", "0", "1", "1"],
     ["1", "W", "0", "1", "1", "0", "W", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "C2", "1", "1", "C2", "1", "1"],

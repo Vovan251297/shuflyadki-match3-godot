@@ -41,6 +41,7 @@ var _lose_modal: Dictionary = {}
 
 
 func _ready() -> void:
+	AudioManager.play_gameplay_music()
 	_build_ui()
 	_build_modals()
 
@@ -270,8 +271,8 @@ func _make_booster_slot(booster_id: String, icon_name: String, label_text: Strin
 	var btn := Button.new()
 	btn.name = "BoosterBtn_%s" % booster_id
 	btn.text = ""
-	btn.custom_minimum_size = Vector2(184.0, 184.0)
-	btn.size = Vector2(184.0, 184.0)
+	btn.custom_minimum_size = Vector2(216.0, 216.0)
+	btn.size = Vector2(216.0, 216.0)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
@@ -288,7 +289,7 @@ func _make_booster_slot(booster_id: String, icon_name: String, label_text: Strin
 	icon_rect.texture = UiTheme.get_icon(icon_name)
 	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon_rect.custom_minimum_size = Vector2(104.0, 104.0)
+	icon_rect.custom_minimum_size = Vector2(124.0, 124.0)
 	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon_center.add_child(icon_rect)
 
@@ -332,7 +333,7 @@ func _make_booster_slot(booster_id: String, icon_name: String, label_text: Strin
 	var btn_font := UiTheme.get_button_font()
 	if btn_font != null:
 		caption.add_theme_font_override("font", btn_font)
-	UiTheme.style_label(caption, 28, Color(1.0, 0.97, 0.88, 1.0), 5, Color(0.20, 0.12, 0.05, 0.96))
+	UiTheme.style_label(caption, 32, Color(1.0, 0.97, 0.88, 1.0), 5, Color(0.20, 0.12, 0.05, 0.96))
 	col.add_child(caption)
 
 	_booster_views[booster_id] = {
@@ -396,16 +397,16 @@ func _build_toolbar(parent: VBoxContainer) -> void:
 
 	var super_holder := Control.new()
 	super_holder.name = "SuperHolder"
-	super_holder.custom_minimum_size = Vector2(184.0, 184.0)
-	super_holder.size = Vector2(184.0, 184.0)
+	super_holder.custom_minimum_size = Vector2(216.0, 216.0)
+	super_holder.size = Vector2(216.0, 216.0)
 	super_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	super_col.add_child(super_holder)
 
 	_super_menu_button = Button.new()
 	_super_menu_button.name = "SuperMenuButton"
 	_super_menu_button.text = ""
-	_super_menu_button.custom_minimum_size = Vector2(184.0, 184.0)
-	_super_menu_button.size = Vector2(184.0, 184.0)
+	_super_menu_button.custom_minimum_size = Vector2(216.0, 216.0)
+	_super_menu_button.size = Vector2(216.0, 216.0)
 	_super_menu_button.focus_mode = Control.FOCUS_NONE
 	_super_menu_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_super_menu_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
@@ -422,7 +423,7 @@ func _build_toolbar(parent: VBoxContainer) -> void:
 	_super_menu_icon.texture = UiTheme.get_icon("super_cross")
 	_super_menu_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_super_menu_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_super_menu_icon.custom_minimum_size = Vector2(104.0, 104.0)
+	_super_menu_icon.custom_minimum_size = Vector2(124.0, 124.0)
 	_super_menu_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	super_icon_center.add_child(_super_menu_icon)
 
@@ -466,7 +467,7 @@ func _build_toolbar(parent: VBoxContainer) -> void:
 	var btn_font := UiTheme.get_button_font()
 	if btn_font != null:
 		super_caption.add_theme_font_override("font", btn_font)
-	UiTheme.style_label(super_caption, 28, Color(1.0, 0.97, 0.88, 1.0), 5, Color(0.20, 0.12, 0.05, 0.96))
+	UiTheme.style_label(super_caption, 32, Color(1.0, 0.97, 0.88, 1.0), 5, Color(0.20, 0.12, 0.05, 0.96))
 	super_col.add_child(super_caption)
 
 	_build_super_popup(super_holder)
@@ -1146,7 +1147,7 @@ func _build_super_popup(holder: Control) -> void:
 	_super_popup.name = "SuperPopup"
 	_super_popup.visible = false
 	_super_popup.mouse_filter = Control.MOUSE_FILTER_STOP
-	_super_popup.position = Vector2(-206.0, -214.0)
+	_super_popup.position = Vector2(-190.0, -224.0)
 	_super_popup.custom_minimum_size = Vector2(596.0, 190.0)
 	var panel_sb := StyleBoxFlat.new()
 	panel_sb.bg_color = Color(0.35, 0.22, 0.11, 0.96)
@@ -1402,6 +1403,7 @@ func _on_buy_extra_moves_pressed() -> void:
 
 
 func _on_level_won(result: Dictionary) -> void:
+	AudioManager.play_sfx_id("win")
 	_close_all_modals()
 	_refresh_hud()
 	_refresh_toolbar()
@@ -1517,6 +1519,7 @@ func _on_level_won(result: Dictionary) -> void:
 
 
 func _on_level_lost() -> void:
+	AudioManager.play_sfx_id("lose")
 	_close_all_modals()
 	_refresh_hud()
 	_refresh_toolbar()

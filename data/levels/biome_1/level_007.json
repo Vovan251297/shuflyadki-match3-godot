@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Тихий сад",
   "grid_size": [8, 8],
-  "moves": 19,
+  "moves": 22,
   "gem_colors_count": 4,
-  "star_thresholds": { "two_stars": 5200, "three_stars": 8100 },
+  "star_thresholds": { "two_stars": 5600, "three_stars": 8700 },
   "goals": [
     {"type": "floor", "id": "grass", "count": 8},
-    {"type": "gem", "color": 2, "count": 14}
+    {"type": "gem", "color": 2, "count": 11}
   ],
   "layout": [
     ["1", "1", "G", "1", "1", "G", "1", "1"],

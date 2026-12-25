@@ -4,16 +4,16 @@
   "is_boss": false,
   "title": "Утренний луг",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6600, "three_stars": 10200 },
+  "star_thresholds": { "two_stars": 6800, "three_stars": 10500 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 6},
-    {"type": "floor", "id": "grass", "count": 10}
+    {"type": "obstacle", "id": "crate", "count": 4},
+    {"type": "floor", "id": "grass", "count": 8}
   ],
   "layout": [
     ["0", "1", "1", "1", "1", "1", "1", "1"],
-    ["1", "G", "C2", "1", "1", "C2", "G", "0"],
+    ["1", "1", "1", "1", "1", "1", "1", "0"],
     ["1", "C2", "1", "1", "1", "1", "C2", "1"],
     ["1", "G", "G", "G", "G", "G", "G", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],

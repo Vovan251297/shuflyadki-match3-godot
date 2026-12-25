@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Пчелиный покос",
   "grid_size": [8, 8],
-  "moves": 22,
+  "moves": 26,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6100, "three_stars": 9500 },
+  "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 8},
-    {"type": "gem", "color": 1, "count": 16}
+    {"type": "gem", "color": 1, "count": 13}
   ],
   "layout": [
     ["0", "1", "1", "1", "1", "1", "1", "0"],

@@ -29,12 +29,12 @@ BOSS_INTERVAL: int = 25
 # (start_lvl, end_lvl, colors, mechanics, base_density, moves_range, grid_choices)
 PROGRESSION: List[Tuple[int, int, int, List[str], float, Tuple[int, int], List[int]]] = [
     (1, 5, 4, [], 0.00, (16, 22), [6, 7]),
-    (6, 11, 4, ["grass"], 0.24, (19, 24), [7, 8]),
-    (12, 24, 5, ["grass", "crate_1"], 0.28, (20, 26), [8]),
-    (25, 44, 5, ["grass", "crate_1", "crate_2"], 0.32, (22, 28), [8]),
-    (45, 89, 5, ["grass", "crate_1", "crate_2", "vine"], 0.35, (23, 30), [8, 9]),
-    (90, 149, 6, ["grass", "crate_2", "vine", "weed"], 0.38, (24, 32), [8, 9]),
-    (150, 200, 6, ["grass", "crate_1", "crate_2", "vine", "weed"], 0.42, (25, 34), [8, 9]),
+    (6, 11, 4, ["grass"], 0.20, (22, 28), [7, 8]),
+    (12, 24, 5, ["grass", "crate_1"], 0.23, (24, 30), [8]),
+    (25, 44, 5, ["grass", "crate_1", "crate_2"], 0.27, (26, 33), [8]),
+    (45, 89, 5, ["grass", "crate_1", "crate_2", "vine"], 0.30, (27, 35), [8, 9]),
+    (90, 149, 6, ["grass", "crate_2", "vine", "weed"], 0.33, (28, 37), [8, 9]),
+    (150, 200, 6, ["grass", "crate_1", "crate_2", "vine", "weed"], 0.36, (30, 40), [8, 9]),
 ]
 
 BOSS_TITLES: Dict[int, str] = {
@@ -717,7 +717,7 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
         chosen_colors = rng.sample(range(gem_colors), k=gem_slots)
         chapter = level_id // BOSS_INTERVAL  # 1..8
         for idx, col in enumerate(chosen_colors):
-            base_gem = 30 + chapter * 4 - idx * 4
+            base_gem = 24 + chapter * 3 - idx * 3
             goals.append({"type": "gem", "color": col, "count": base_gem})
     else:
         desired_total_goals = 2 if (breather or len(goals) >= 2) else (3 if hard_beat and rng.random() < 0.5 else 2)
@@ -725,18 +725,18 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
             needed = desired_total_goals - len(goals)
             chosen_colors = rng.sample(range(gem_colors), k=needed)
             for col in chosen_colors:
-                gem_target = 14 + (level_id // 18) * 2 + (4 if hard_beat else 0)
+                gem_target = 11 + (level_id // 22) * 2 + (3 if hard_beat else 0)
                 if breather:
-                    gem_target = max(12, gem_target - 4)
-                goals.append({"type": "gem", "color": col, "count": min(32, gem_target)})
+                    gem_target = max(10, gem_target - 3)
+                goals.append({"type": "gem", "color": col, "count": min(25, gem_target)})
         elif len(goals) == 1 and rng.random() < 0.7:
             col = rng.randrange(gem_colors)
-            gem_target = 16 + (level_id // 20) * 2
-            goals.append({"type": "gem", "color": col, "count": min(28, gem_target)})
+            gem_target = 12 + (level_id // 24) * 2
+            goals.append({"type": "gem", "color": col, "count": min(22, gem_target)})
 
     # Calculate moves from obstacle weight + gem targets + pacing modifier
     gem_weight = sum(g["count"] * 0.24 for g in goals if g["type"] == "gem")
-    raw_moves = int(round(11.0 + obstacle_weight * 0.42 + gem_weight * 0.55))
+    raw_moves = int(round(13.5 + obstacle_weight * 0.48 + gem_weight * 0.65))
     min_m, max_m = moves_rng
     if boss:
         moves = max(min_m + 3, min(max_m + 4, raw_moves + 2))

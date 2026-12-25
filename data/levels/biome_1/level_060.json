@@ -4,17 +4,17 @@
   "is_boss": false,
   "title": "Тихий покос",
   "grid_size": [8, 8],
-  "moves": 22,
+  "moves": 26,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
+  "star_thresholds": { "two_stars": 7300, "three_stars": 11300 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "overlay", "id": "vine", "count": 6}
+    {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
-    ["1", "V", "C1", "V", "V", "C1", "V", "1"],
+    ["1", "1", "C1", "V", "V", "C1", "1", "1"],
     ["0", "1", "C2", "C2", "C2", "C2", "1", "0"],
     ["0", "1", "1", "1", "1", "1", "1", "0"],
     ["1", "C2", "C1", "1", "1", "C1", "C2", "1"],

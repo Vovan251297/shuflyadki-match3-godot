@@ -13,6 +13,7 @@ var _hints_check: CheckButton
 
 
 func _ready() -> void:
+	AudioManager.play_menu_music()
 	_build_background()
 	_build_main_layout()
 	_build_settings_modal()
@@ -93,7 +94,7 @@ func _build_main_layout() -> void:
 
 	var version := Label.new()
 	version.name = "VersionLabel"
-	version.text = "v0.1.0 • Прототип • Godot 4.7"
+	version.text = "v0.3.0 • Godot 4.7"
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTheme.style_label(version, 24, Color(0.99, 0.96, 0.88, 0.72), 4, Color(0.20, 0.12, 0.06, 0.45))
 	version_pill.add_child(version)
@@ -139,27 +140,27 @@ func _build_buttons(root: VBoxContainer) -> void:
 	var play_btn := Button.new()
 	play_btn.name = "PlayButton"
 	play_btn.text = "Играть"
-	play_btn.custom_minimum_size = Vector2(560.0, 172.0)
+	play_btn.custom_minimum_size = Vector2(680.0, 196.0)
 	play_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	UiTheme.style_button(play_btn, true, 52)
+	UiTheme.style_button(play_btn, true, 56)
 	play_btn.pressed.connect(_on_play_pressed)
 	buttons.add_child(play_btn)
 
 	var settings_btn := Button.new()
 	settings_btn.name = "SettingsButton"
 	settings_btn.text = "Настройки"
-	settings_btn.custom_minimum_size = Vector2(490.0, 150.0)
+	settings_btn.custom_minimum_size = Vector2(580.0, 168.0)
 	settings_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	UiTheme.style_button(settings_btn, false, 40)
+	UiTheme.style_button(settings_btn, false, 44)
 	settings_btn.pressed.connect(_open_settings)
 	buttons.add_child(settings_btn)
 
 	var about_btn := Button.new()
 	about_btn.name = "AboutButton"
 	about_btn.text = "О приложении"
-	about_btn.custom_minimum_size = Vector2(490.0, 150.0)
+	about_btn.custom_minimum_size = Vector2(580.0, 168.0)
 	about_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	UiTheme.style_button(about_btn, false, 40)
+	UiTheme.style_button(about_btn, false, 44)
 	about_btn.pressed.connect(_open_about)
 	buttons.add_child(about_btn)
 

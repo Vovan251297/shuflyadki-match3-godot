@@ -4,13 +4,13 @@
   "is_boss": true,
   "title": "Босс: Старая мельница",
   "grid_size": [8, 8],
-  "moves": 30,
+  "moves": 33,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 10100, "three_stars": 15700 },
+  "star_thresholds": { "two_stars": 10500, "three_stars": 16300 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 12},
     {"type": "overlay", "id": "vine", "count": 6},
-    {"type": "gem", "color": 4, "count": 38}
+    {"type": "gem", "color": 4, "count": 30}
   ],
   "layout": [
     ["0", "C1", "1", "1", "1", "1", "C1", "0"],

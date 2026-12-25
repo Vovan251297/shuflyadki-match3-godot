@@ -4,11 +4,11 @@
   "is_boss": false,
   "title": "Деревянный дворик",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6300, "three_stars": 9800 },
+  "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 6},
+    {"type": "obstacle", "id": "crate", "count": 4},
     {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
@@ -19,6 +19,6 @@
     ["1", "1", "V", "1", "1", "V", "1", "1"],
     ["1", "0", "V", "1", "1", "V", "0", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
-    ["1", "C1", "1", "0", "0", "1", "C1", "1"]
+    ["1", "1", "1", "0", "0", "1", "1", "1"]
   ]
 }

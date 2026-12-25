@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Зелёный огород",
   "grid_size": [8, 8],
-  "moves": 25,
+  "moves": 30,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 6300, "three_stars": 9800 },
+  "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
   "goals": [
-    {"type": "floor", "id": "grass", "count": 14},
-    {"type": "gem", "color": 2, "count": 32}
+    {"type": "floor", "id": "grass", "count": 12},
+    {"type": "gem", "color": 2, "count": 25}
   ],
   "layout": [
     ["0", "1", "1", "0", "0", "1", "1", "0"],
@@ -17,7 +17,7 @@
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "G", "G", "G", "G", "G", "G", "1"],
     ["1", "1", "1", "G", "G", "1", "1", "1"],
-    ["1", "G", "G", "G", "G", "G", "G", "1"],
+    ["1", "1", "G", "G", "G", "G", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"]
   ]

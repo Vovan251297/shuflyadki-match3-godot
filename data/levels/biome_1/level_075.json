@@ -4,23 +4,23 @@
   "is_boss": true,
   "title": "Босс: Заросший сад",
   "grid_size": [9, 9],
-  "moves": 34,
+  "moves": 36,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 11600, "three_stars": 18000 },
+  "star_thresholds": { "two_stars": 11400, "three_stars": 17700 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 17},
-    {"type": "overlay", "id": "vine", "count": 9},
-    {"type": "gem", "color": 0, "count": 42}
+    {"type": "obstacle", "id": "crate", "count": 15},
+    {"type": "overlay", "id": "vine", "count": 8},
+    {"type": "gem", "color": 0, "count": 33}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "G", "C2", "G", "1", "G", "C2", "G", "1"],
     ["1", "G", "1", "V", "1", "V", "1", "G", "1"],
     ["1", "C1", "C2", "C1", "C2", "C1", "C2", "C1", "1"],
-    ["1", "G", "C2", "G", "0", "G", "C2", "G", "1"],
+    ["1", "G", "C2", "1", "0", "1", "C2", "G", "1"],
     ["C1", "V", "V", "1", "1", "1", "V", "V", "C1"],
-    ["1", "V", "G", "G", "V", "G", "G", "V", "1"],
-    ["1", "C2", "C2", "G", "1", "G", "C2", "C2", "1"],
+    ["1", "V", "G", "G", "1", "G", "G", "V", "1"],
+    ["1", "1", "C2", "G", "1", "G", "C2", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"]
   ]
 }

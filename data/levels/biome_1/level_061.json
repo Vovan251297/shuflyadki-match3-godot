@@ -4,11 +4,11 @@
   "is_boss": false,
   "title": "Клеверный мостик",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6600, "three_stars": 10200 },
+  "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 6},
+    {"type": "obstacle", "id": "crate", "count": 4},
     {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
@@ -19,6 +19,6 @@
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "C1", "G", "V", "V", "G", "C1", "1"],
     ["1", "1", "0", "1", "1", "0", "1", "1"],
-    ["0", "1", "1", "C1", "C1", "1", "1", "0"]
+    ["0", "1", "1", "1", "1", "1", "1", "0"]
   ]
 }

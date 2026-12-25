@@ -4,16 +4,16 @@
   "is_boss": false,
   "title": "Ягодный простор",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6200, "three_stars": 9600 },
+  "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
     {"type": "overlay", "id": "vine", "count": 4},
-    {"type": "floor", "id": "grass", "count": 10}
+    {"type": "floor", "id": "grass", "count": 8}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],
-    ["1", "1", "G", "1", "1", "G", "1", "1"],
+    ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["G", "V", "1", "1", "1", "1", "V", "G"],
     ["G", "1", "1", "G", "G", "1", "1", "G"],

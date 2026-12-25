@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Деревянный колодец",
   "grid_size": [9, 9],
-  "moves": 24,
+  "moves": 29,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7900, "three_stars": 12200 },
+  "star_thresholds": { "two_stars": 8400, "three_stars": 13000 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
-    {"type": "overlay", "id": "vine", "count": 8}
+    {"type": "overlay", "id": "vine", "count": 6}
   ],
   "layout": [
     ["1", "1", "G", "G", "1", "G", "G", "0", "0"],
@@ -18,7 +18,7 @@
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],
     ["G", "1", "W", "G", "1", "G", "W", "1", "G"],
     ["1", "G", "1", "1", "1", "1", "1", "G", "1"],
-    ["1", "W", "1", "G+V", "1", "G+V", "1", "W", "1"],
+    ["1", "W", "1", "G", "1", "G", "1", "W", "1"],
     ["0", "1", "V", "1", "1", "1", "V", "1", "1"],
     ["0", "0", "1", "1", "1", "1", "1", "1", "1"]
   ]

@@ -4,15 +4,15 @@
   "is_boss": false,
   "title": "Ветреный пустырь",
   "grid_size": [9, 9],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6400, "three_stars": 9900 },
+  "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 7},
-    {"type": "floor", "id": "grass", "count": 12}
+    {"type": "floor", "id": "grass", "count": 10}
   ],
   "layout": [
-    ["G", "G", "1", "1", "1", "1", "1", "G", "G"],
+    ["G", "1", "1", "1", "1", "1", "1", "1", "G"],
     ["1", "C1", "G", "1", "1", "1", "G", "C1", "1"],
     ["1", "1", "G", "1", "C1", "1", "G", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

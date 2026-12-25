@@ -4,19 +4,19 @@
   "is_boss": false,
   "title": "Клеверный мостик",
   "grid_size": [8, 8],
-  "moves": 25,
+  "moves": 30,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7300, "three_stars": 11300 },
+  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "overlay", "id": "vine", "count": 6}
+    {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
     ["1", "1", "0", "1", "1", "0", "1", "1"],
     ["1", "1", "0", "1", "1", "0", "1", "1"],
     ["1", "1", "G+V", "1", "1", "G+V", "1", "1"],
     ["0", "0", "W", "G+V", "G+V", "W", "1", "1"],
-    ["0", "0", "G", "V", "V", "G", "1", "1"],
+    ["0", "0", "1", "1", "1", "1", "1", "1"],
     ["1", "G", "G", "1", "1", "G", "G", "1"],
     ["1", "1", "1", "W", "W", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"]

@@ -4,17 +4,17 @@
   "is_boss": false,
   "title": "Зелёный ручей",
   "grid_size": [8, 8],
-  "moves": 22,
+  "moves": 26,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
+  "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
-    {"type": "overlay", "id": "vine", "count": 6}
+    {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
     ["1", "1", "1", "0", "0", "1", "1", "1"],
     ["1", "C2", "G", "G", "G", "G", "C2", "1"],
-    ["1", "V", "G+V", "1", "1", "G+V", "V", "1"],
+    ["1", "1", "G+V", "1", "1", "G+V", "1", "1"],
     ["1", "C2", "1", "1", "1", "1", "C2", "1"],
     ["1", "1", "G+V", "1", "1", "G+V", "1", "1"],
     ["1", "1", "C2", "G", "G", "C2", "1", "1"],

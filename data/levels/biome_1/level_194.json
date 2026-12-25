@@ -4,16 +4,16 @@
   "is_boss": false,
   "title": "Полевой пустырь",
   "grid_size": [8, 8],
-  "moves": 25,
+  "moves": 30,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7100, "three_stars": 11000 },
+  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
     ["0", "0", "1", "1", "1", "1", "0", "0"],
-    ["0", "1", "G", "1", "1", "G", "1", "0"],
+    ["0", "1", "1", "1", "1", "1", "1", "0"],
     ["1", "0", "1", "W", "W", "1", "0", "1"],
     ["1", "1", "1", "V", "V", "1", "1", "1"],
     ["1", "1", "1", "W", "W", "1", "1", "1"],

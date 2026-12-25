@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Утренний мостик",
   "grid_size": [9, 9],
-  "moves": 25,
+  "moves": 30,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7300, "three_stars": 11300 },
+  "star_thresholds": { "two_stars": 8000, "three_stars": 12400 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
     {"type": "overlay", "id": "vine", "count": 6}

@@ -4,13 +4,13 @@
   "is_boss": true,
   "title": "Босс: Луговая застава",
   "grid_size": [8, 8],
-  "moves": 26,
+  "moves": 30,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 9000, "three_stars": 14000 },
+  "star_thresholds": { "two_stars": 9500, "three_stars": 14700 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 12},
     {"type": "floor", "id": "grass", "count": 14},
-    {"type": "gem", "color": 0, "count": 34}
+    {"type": "gem", "color": 0, "count": 27}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

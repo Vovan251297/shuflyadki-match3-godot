@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Садовый переулок",
   "grid_size": [7, 7],
-  "moves": 18,
+  "moves": 21,
   "gem_colors_count": 4,
-  "star_thresholds": { "two_stars": 5000, "three_stars": 7800 },
+  "star_thresholds": { "two_stars": 5500, "three_stars": 8500 },
   "goals": [
     {"type": "floor", "id": "grass", "count": 8},
-    {"type": "gem", "color": 0, "count": 18}
+    {"type": "gem", "color": 0, "count": 14}
   ],
   "layout": [
     ["0", "G", "1", "1", "1", "G", "0"],

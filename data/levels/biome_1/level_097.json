@@ -4,17 +4,17 @@
   "is_boss": false,
   "title": "Зелёный холм",
   "grid_size": [8, 8],
-  "moves": 24,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 6300, "three_stars": 9800 },
+  "star_thresholds": { "two_stars": 6600, "three_stars": 10200 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 6},
-    {"type": "gem", "color": 5, "count": 24}
+    {"type": "obstacle", "id": "crate", "count": 4},
+    {"type": "gem", "color": 5, "count": 19}
   ],
   "layout": [
     ["1", "1", "1", "0", "1", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
-    ["1", "1", "C2", "1", "1", "C2", "1", "1"],
+    ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["0", "C2", "1", "1", "1", "1", "C2", "0"],
     ["0", "C2", "1", "1", "1", "1", "C2", "0"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],

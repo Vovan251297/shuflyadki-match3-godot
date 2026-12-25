@@ -4,23 +4,23 @@
   "is_boss": true,
   "title": "Босс: Сорняковая чаща",
   "grid_size": [9, 9],
-  "moves": 36,
+  "moves": 41,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 12500, "three_stars": 19400 },
+  "star_thresholds": { "two_stars": 12900, "three_stars": 20000 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 7},
-    {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "gem", "color": 3, "count": 50}
+    {"type": "obstacle", "id": "crate", "count": 9},
+    {"type": "gem", "color": 3, "count": 39}
   ],
   "layout": [
     ["1", "1", "0", "1", "1", "1", "0", "1", "1"],
     ["1", "V", "1", "G", "W", "G", "1", "V", "1"],
     ["1", "C2", "G", "V", "C2", "V", "G", "C2", "1"],
-    ["1", "W", "G", "G", "G", "G", "G", "W", "1"],
+    ["1", "W", "G", "G", "C2", "G", "G", "W", "1"],
     ["1", "W", "G+V", "C2", "1", "C2", "G+V", "W", "1"],
-    ["1", "G", "C2", "W", "1", "W", "C2", "G", "1"],
+    ["1", "G", "W", "1", "1", "1", "W", "G", "1"],
     ["1", "V", "G", "G", "C2", "G", "G", "V", "1"],
-    ["1", "V", "C2", "1", "1", "1", "C2", "V", "1"],
+    ["1", "1", "C2", "1", "1", "1", "C2", "1", "1"],
     ["1", "1", "0", "1", "1", "1", "0", "1", "1"]
   ]
 }

@@ -4,13 +4,13 @@
   "is_boss": true,
   "title": "Босс: Ягодный рубеж",
   "grid_size": [9, 9],
-  "moves": 38,
+  "moves": 44,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 13100, "three_stars": 20300 },
+  "star_thresholds": { "two_stars": 14000, "three_stars": 21700 },
   "goals": [
-    {"type": "obstacle", "id": "weed", "count": 5},
-    {"type": "obstacle", "id": "crate", "count": 18},
-    {"type": "gem", "color": 3, "count": 58}
+    {"type": "obstacle", "id": "weed", "count": 7},
+    {"type": "obstacle", "id": "crate", "count": 17},
+    {"type": "gem", "color": 3, "count": 45}
   ],
   "layout": [
     ["1", "1", "1", "1", "0", "1", "1", "1", "1"],
@@ -19,8 +19,8 @@
     ["1", "1", "G", "C2", "1", "C2", "G", "1", "1"],
     ["0", "1", "1", "V", "1", "V", "1", "1", "0"],
     ["1", "1", "C2", "G", "C2", "G", "C2", "1", "1"],
-    ["1", "W", "G", "C2", "G+V", "C2", "G", "W", "1"],
-    ["1", "C2", "G", "G+V", "1", "G+V", "G", "C2", "1"],
+    ["1", "W", "G", "C2", "C1", "C2", "G", "W", "1"],
+    ["1", "W", "G", "G+V", "1", "G+V", "G", "W", "1"],
     ["1", "1", "1", "1", "0", "1", "1", "1", "1"]
   ]
 }

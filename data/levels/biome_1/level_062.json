@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Ягодный привал",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
+  "star_thresholds": { "two_stars": 7100, "three_stars": 11000 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
     {"type": "overlay", "id": "vine", "count": 4}
@@ -17,7 +17,7 @@
     ["1", "1", "1", "G", "G", "1", "1", "1"],
     ["1", "1", "1", "G+V", "G+V", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
-    ["C1", "G+V", "G", "C1", "C1", "G", "G+V", "C1"],
+    ["C1", "V", "G", "C1", "C1", "G", "V", "C1"],
     ["1", "G", "C1", "1", "1", "C1", "G", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"]
   ]

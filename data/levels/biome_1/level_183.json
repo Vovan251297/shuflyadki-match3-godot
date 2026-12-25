@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Тихий переулок",
   "grid_size": [8, 8],
-  "moves": 25,
+  "moves": 30,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7200, "three_stars": 11200 },
+  "star_thresholds": { "two_stars": 7900, "three_stars": 12200 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "obstacle", "id": "crate", "count": 6}

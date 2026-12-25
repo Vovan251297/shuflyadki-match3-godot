@@ -4,23 +4,23 @@
   "is_boss": true,
   "title": "Босс: Владыка Лугов",
   "grid_size": [9, 9],
-  "moves": 38,
+  "moves": 44,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 13500, "three_stars": 20900 },
+  "star_thresholds": { "two_stars": 14000, "three_stars": 21700 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
-    {"type": "obstacle", "id": "crate", "count": 18},
-    {"type": "gem", "color": 2, "count": 62}
+    {"type": "obstacle", "id": "crate", "count": 16},
+    {"type": "gem", "color": 2, "count": 48}
   ],
   "layout": [
     ["C1", "1", "C1", "1", "1", "1", "C1", "1", "C1"],
     ["1", "G+V", "G+V", "G", "1", "G", "G+V", "G+V", "1"],
-    ["1", "C2", "G+V", "G", "C1", "G", "G+V", "C2", "1"],
-    ["1", "G", "1", "C2", "1", "C2", "1", "G", "1"],
+    ["1", "C2", "C2", "G", "C1", "G", "C2", "C2", "1"],
+    ["1", "G", "1", "V", "1", "V", "1", "G", "1"],
     ["1", "V", "W", "W", "1", "W", "W", "V", "1"],
     ["1", "C2", "C2", "G+V", "G", "G+V", "C2", "C2", "1"],
     ["1", "C2", "G", "1", "W", "1", "G", "C2", "1"],
-    ["1", "G", "C2", "1", "W", "1", "C2", "G", "1"],
+    ["1", "G", "1", "1", "W", "1", "1", "G", "1"],
     ["1", "1", "1", "1", "C1", "1", "1", "1", "1"]
   ]
 }

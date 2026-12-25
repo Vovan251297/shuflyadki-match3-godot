@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Ромашковый склон",
   "grid_size": [9, 9],
-  "moves": 24,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 6200, "three_stars": 9600 },
+  "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
     {"type": "floor", "id": "grass", "count": 15},
-    {"type": "gem", "color": 0, "count": 28}
+    {"type": "gem", "color": 0, "count": 23}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "0", "0"],

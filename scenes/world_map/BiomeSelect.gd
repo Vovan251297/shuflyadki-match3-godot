@@ -115,6 +115,7 @@ var _drag_press_on_action := false
 
 
 func _ready() -> void:
+	AudioManager.play_menu_music()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_bg_viewport = SubViewport.new()
@@ -197,7 +198,7 @@ func _build_top_bar() -> void:
 	var back_btn := Button.new()
 	back_btn.name = "BackButton"
 	back_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UiTheme.style_back_button(back_btn, 96.0)
+	UiTheme.style_back_button(back_btn, 112.0)
 	back_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	back_btn.pressed.connect(_on_back_pressed)
 	_top_bar.add_child(back_btn)
@@ -518,8 +519,8 @@ func _build_card_action(parent: Control, biome: Dictionary) -> void:
 
 	if unlocked and content_ready:
 		action_btn.text = "Открыть"
-		action_btn.custom_minimum_size = Vector2(432.0, 134.0)
-		UiTheme.style_button(action_btn, true, 40)
+		action_btn.custom_minimum_size = Vector2(500.0, 152.0)
+		UiTheme.style_button(action_btn, true, 44)
 		action_btn.disabled = false
 		action_btn.focus_mode = Control.FOCUS_ALL
 		action_btn.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -531,15 +532,15 @@ func _build_card_action(parent: Control, biome: Dictionary) -> void:
 		action_btn.add_theme_stylebox_override("focus", focus_style)
 	elif unlocked:
 		action_btn.text = "Скоро"
-		action_btn.custom_minimum_size = Vector2(432.0, 134.0)
-		_style_biome_action_button(action_btn, BTN_WOOD_TEXTURE, 40)
+		action_btn.custom_minimum_size = Vector2(500.0, 152.0)
+		_style_biome_action_button(action_btn, BTN_WOOD_TEXTURE, 44)
 		action_btn.disabled = true
 		action_btn.focus_mode = Control.FOCUS_NONE
 		action_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	else:
 		action_btn.text = "Закрыто"
-		action_btn.custom_minimum_size = Vector2(432.0, 134.0)
-		_style_biome_action_button(action_btn, BTN_LOCKED_TEXTURE, 40)
+		action_btn.custom_minimum_size = Vector2(500.0, 152.0)
+		_style_biome_action_button(action_btn, BTN_LOCKED_TEXTURE, 44)
 		action_btn.disabled = true
 		action_btn.focus_mode = Control.FOCUS_NONE
 		action_btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -595,17 +596,18 @@ func _refresh_layout() -> void:
 
 
 func _position_header_and_dots() -> void:
-	var viewport_size := _view_size()
-	var view_w := viewport_size.x
-	var view_h := viewport_size.y
+	var metrics := _card_layout_metrics()
+	var view_w := float(metrics.get("view_w", _view_size().x))
+	var view_h := float(metrics.get("view_h", _view_size().y))
+	var card_y := float(metrics.get("card_y", _safe_top + 116.0))
+	var card_h := float(metrics.get("card_h", CARD_HEIGHT))
 
 	if _top_bar != null:
 		_top_bar.position = Vector2(_safe_left, _safe_top)
-		_top_bar.size = Vector2(maxf(1.0, view_w - _safe_left - _safe_right), 96.0)
+		_top_bar.size = Vector2(maxf(1.0, view_w - _safe_left - _safe_right), 112.0)
 
 	if _dots_box != null:
-		var base_y := _safe_top + 96.0
-		var dots_y := base_y + CARD_HEIGHT + 34.0
+		var dots_y := card_y + card_h + 26.0
 		var max_y := view_h - _safe_bottom - 24.0
 		_dots_box.position = Vector2(0.0, minf(dots_y, max_y))
 		_dots_box.size = Vector2(view_w, 12.0)
@@ -618,6 +620,25 @@ func _view_size() -> Vector2:
 	if viewport_size.y <= 0.0:
 		viewport_size.y = 1920.0
 	return viewport_size
+
+
+func _card_layout_metrics() -> Dictionary:
+	var view := _view_size()
+	var view_w := view.x
+	var view_h := view.y
+	var avail_top := _safe_top + 116.0
+	var avail_bottom := view_h - _safe_bottom - 56.0
+	var avail_h := maxf(1200.0, avail_bottom - avail_top)
+	var card_h := clampf(avail_h * 0.94, CARD_HEIGHT, 1920.0)
+	var card_w := minf(view_w - 96.0, 960.0)
+	var card_y := avail_top + (avail_h - card_h) * 0.45
+	return {
+		"view_w": view_w,
+		"view_h": view_h,
+		"card_w": card_w,
+		"card_h": card_h,
+		"card_y": card_y,
+	}
 
 
 func _snap_to_index(index: int, animate: bool = true) -> void:
@@ -640,13 +661,20 @@ func _refresh_deck(animate: bool = true) -> void:
 	if _cards.is_empty():
 		return
 
-	var view_w := _view_size().x
-	var center_x := (view_w - CARD_WIDTH) * 0.5
-	var base_pos := Vector2(center_x, _safe_top + 96.0)
+	var metrics := _card_layout_metrics()
+	var view_w := float(metrics.get("view_w", _view_size().x))
+	var card_w := float(metrics.get("card_w", CARD_WIDTH))
+	var card_h := float(metrics.get("card_h", CARD_HEIGHT))
+	var card_y := float(metrics.get("card_y", _safe_top + 96.0))
+	var center_x := (view_w - card_w) * 0.5
+	var base_pos := Vector2(center_x, card_y)
 	var card_count := _cards.size()
 
 	for idx in range(card_count):
 		var card: Control = _cards[idx]
+		card.custom_minimum_size = Vector2(card_w, card_h)
+		card.size = Vector2(card_w, card_h)
+		card.pivot_offset = Vector2(card_w * 0.5, card_h * 0.5)
 		var offset := idx - _current_index
 		var target_pos := base_pos
 		var target_scale := Vector2.ONE

@@ -4,6 +4,7 @@ const WORLD_MAP_PATH := "res://scenes/world_map/WorldMap.tscn"
 
 
 func _ready() -> void:
+	AudioManager.play_menu_music()
 	_build_ui()
 
 

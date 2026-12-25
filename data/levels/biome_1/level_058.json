@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Садовый переулок",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6200, "three_stars": 9600 },
+  "star_thresholds": { "two_stars": 6800, "three_stars": 10500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 8},
-    {"type": "gem", "color": 1, "count": 20}
+    {"type": "gem", "color": 1, "count": 15}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

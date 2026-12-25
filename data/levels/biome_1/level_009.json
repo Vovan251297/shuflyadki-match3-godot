@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Ветреный простор",
   "grid_size": [7, 7],
-  "moves": 19,
+  "moves": 22,
   "gem_colors_count": 4,
-  "star_thresholds": { "two_stars": 5200, "three_stars": 8100 },
+  "star_thresholds": { "two_stars": 5600, "three_stars": 8700 },
   "goals": [
     {"type": "floor", "id": "grass", "count": 9},
-    {"type": "gem", "color": 0, "count": 14}
+    {"type": "gem", "color": 0, "count": 11}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1"],

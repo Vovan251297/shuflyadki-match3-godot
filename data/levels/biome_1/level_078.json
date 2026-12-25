@@ -4,18 +4,18 @@
   "is_boss": false,
   "title": "Деревянный огород",
   "grid_size": [8, 8],
-  "moves": 23,
+  "moves": 27,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6600, "three_stars": 10200 },
+  "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 6},
+    {"type": "obstacle", "id": "crate", "count": 4},
     {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
     ["1", "1", "1", "1", "0", "1", "1", "1"],
     ["1", "V", "1", "C2", "C2", "1", "V", "1"],
     ["1", "1", "1", "V", "V", "1", "1", "1"],
-    ["1", "C2", "C2", "1", "1", "C2", "C2", "1"],
+    ["1", "C2", "1", "1", "1", "1", "C2", "1"],
     ["0", "1", "1", "1", "1", "1", "1", "0"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],

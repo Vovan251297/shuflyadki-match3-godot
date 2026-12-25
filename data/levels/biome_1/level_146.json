@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Полевой заборчик",
   "grid_size": [9, 9],
-  "moves": 24,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7200, "three_stars": 11200 },
+  "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 7},
     {"type": "floor", "id": "grass", "count": 11}

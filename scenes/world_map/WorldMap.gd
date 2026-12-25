@@ -65,6 +65,7 @@ var _shop_rows: Array = []
 
 
 func _ready() -> void:
+	AudioManager.play_menu_music()
 	_biome_id = _resolve_selected_biome_id()
 	_level_count = _get_biome_level_count(_biome_id)
 	_current_level_id = _resolve_current_level()
@@ -239,9 +240,9 @@ func _build_header(parent: VBoxContainer) -> void:
 
 	var back_btn := Button.new()
 	back_btn.name = "BackButton"
-	back_btn.size = Vector2(96.0, 96.0)
+	back_btn.size = Vector2(112.0, 112.0)
 	back_btn.position = Vector2(0.0, 0.0)
-	UiTheme.style_back_button(back_btn, 96.0)
+	UiTheme.style_back_button(back_btn, 112.0)
 	back_btn.pressed.connect(_on_back_to_biomes)
 	left_slot.add_child(back_btn)
 
@@ -321,7 +322,7 @@ func _build_header(parent: VBoxContainer) -> void:
 	_stars_button.name = "StarsButton"
 	_stars_button.text = ""
 	_stars_button.custom_minimum_size = Vector2(152.0, 80.0)
-	_stars_button.position = Vector2(0.0, 8.0)
+	_stars_button.position = Vector2(0.0, 16.0)
 	_stars_button.size = Vector2(152.0, 80.0)
 	_stars_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_stars_button.focus_mode = Control.FOCUS_NONE
@@ -841,7 +842,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	var bottom := HBoxContainer.new()
 	bottom.name = "BottomBar"
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	bottom.custom_minimum_size = Vector2(0.0, 122.0)
+	bottom.custom_minimum_size = Vector2(0.0, 146.0)
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bottom.add_theme_constant_override("separation", 28)
 	parent.add_child(bottom)
@@ -849,10 +850,10 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	var meadow_btn := Button.new()
 	meadow_btn.name = "MeadowButton"
 	meadow_btn.text = ""
-	meadow_btn.custom_minimum_size = Vector2(400.0, 114.0)
+	meadow_btn.custom_minimum_size = Vector2(450.0, 138.0)
 	meadow_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meadow_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(meadow_btn, false, 32)
+	UiTheme.style_button(meadow_btn, false, 36)
 	meadow_btn.pressed.connect(_on_open_meadow)
 	bottom.add_child(meadow_btn)
 
@@ -869,7 +870,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	meadow_icon.texture = UiTheme.get_icon("meadow")
 	meadow_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	meadow_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	meadow_icon.custom_minimum_size = Vector2(42.0, 42.0)
+	meadow_icon.custom_minimum_size = Vector2(48.0, 48.0)
 	meadow_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meadow_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	meadow_row.add_child(meadow_icon)
@@ -882,17 +883,17 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	var nav_font := UiTheme.get_button_font()
 	if nav_font != null:
 		meadow_label.add_theme_font_override("font", nav_font)
-	meadow_label.add_theme_font_size_override("font_size", 32)
+	meadow_label.add_theme_font_size_override("font_size", 36)
 	meadow_label.add_theme_color_override("font_color", Color("#42240F"))
 	meadow_row.add_child(meadow_label)
 
 	var shop_btn := Button.new()
 	shop_btn.name = "ShopButton"
 	shop_btn.text = ""
-	shop_btn.custom_minimum_size = Vector2(400.0, 114.0)
+	shop_btn.custom_minimum_size = Vector2(450.0, 138.0)
 	shop_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shop_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(shop_btn, false, 32)
+	UiTheme.style_button(shop_btn, false, 36)
 	shop_btn.pressed.connect(_open_shop_modal)
 	bottom.add_child(shop_btn)
 
@@ -909,7 +910,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_icon.texture = UiTheme.get_icon("hammer")
 	shop_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shop_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	shop_icon.custom_minimum_size = Vector2(42.0, 42.0)
+	shop_icon.custom_minimum_size = Vector2(48.0, 48.0)
 	shop_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shop_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shop_row.add_child(shop_icon)
@@ -921,7 +922,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if nav_font != null:
 		shop_label.add_theme_font_override("font", nav_font)
-	shop_label.add_theme_font_size_override("font_size", 32)
+	shop_label.add_theme_font_size_override("font_size", 36)
 	shop_label.add_theme_color_override("font_color", Color("#42240F"))
 	shop_row.add_child(shop_label)
 
@@ -1213,6 +1214,7 @@ func _build_track_modal() -> void:
 
 
 func _open_track_modal() -> void:
+	AudioManager.play_sfx_id("drawer_open")
 	_refresh_track_modal()
 	UiTheme.open_modal(_track_overlay)
 
@@ -1480,6 +1482,7 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 	)
 	if not claimed:
 		return
+	AudioManager.play_sfx_id("drawer_open")
 	SettingsManager.vibrate_light()
 	_refresh_track_modal()
 	_refresh_hud()

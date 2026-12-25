@@ -37,6 +37,10 @@ var _piece_nodes: Dictionary = {}
 var _shake_tween: Tween
 var _active_bees: Array[Control] = []
 var _pending_obstacle_changes: Dictionary = {}
+var _step_grass_sfx_played: bool = false
+var _step_crate_sfx_played: bool = false
+var _last_sweep_hit_sfx_ms: int = 0
+var _sweep_hit_chain: int = 0
 
 
 # ---------------------------------------------------------------------------
@@ -1400,12 +1404,14 @@ func _perform_swap(a: Vector2i, b: Vector2i) -> void:
 		return
 	var res := model.try_swap(a, b)
 	if not bool(res.get("valid", false)):
+		AudioManager.play_sfx_id("invalid_swap")
 		await _animate_swap_rollback(a, b, 0.13)
 		if not is_inside_tree():
 			return
 		_is_animating = false
 		_restart_hint_timer()
 		return
+	AudioManager.play_sfx_id("swap")
 	SettingsManager.vibrate_light()
 	_swap_piece_keys(a, b)
 	board_changed.emit()
@@ -1470,7 +1476,7 @@ func _play_super_cross_fx(center: Vector2i, affected: Array) -> void:
 	if _fx_layer == null:
 		return
 	_trigger_board_shake(8.0, 0.22)
-	AudioManager.play_cascade_sfx(null, 2)
+	AudioManager.play_sfx_id("rocket")
 	var center_px := _cell_pixel_center(center)
 	_spawn_starburst_fx(center_px, cell_size * 2.8, Color(1.0, 0.96, 0.72, 1.0))
 	_spawn_sparkle_burst(center_px, 18)
@@ -1520,7 +1526,7 @@ func _play_super_cross_fx(center: Vector2i, affected: Array) -> void:
 
 
 func _play_super_bomb_fx(center: Vector2i) -> void:
-	AudioManager.play_cascade_sfx(null, 3)
+	AudioManager.play_sfx_id("bomb")
 	var center_px := _cell_pixel_center(center)
 	_spawn_bomb_detonation_fx(center_px, 2)
 	_spawn_starburst_fx(center_px, cell_size * 3.8, Color(1.0, 0.88, 0.45, 1.0))
@@ -1539,7 +1545,7 @@ func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 	if _fx_layer == null:
 		return
 	_trigger_board_shake(5.0, 0.16)
-	AudioManager.play_cascade_sfx(null, 2)
+	AudioManager.play_sfx_id("bee")
 	var origin := _cell_pixel_center(center)
 	_spawn_starburst_fx(origin, cell_size * 1.6, Color(1.0, 0.92, 0.55, 1.0))
 	_spawn_sparkle_burst(origin, 12)
@@ -1619,6 +1625,7 @@ func _perform_hammer(pos: Vector2i) -> void:
 		return
 	var pre_cell: CellData = model.get_cell(pos)
 	var had_grass := pre_cell != null and pre_cell.floor_hp > 0
+	var had_vine := pre_cell != null and pre_cell.overlay_hp > 0 and pre_cell.overlay_type == "vine"
 	var pre_obs_type := pre_cell.obstacle_type if (pre_cell != null and pre_cell.entity_type == "obstacle") else "none"
 	var pre_obs_hp := pre_cell.obstacle_hp if pre_cell != null else 0
 	var pre_obs_max := pre_cell.obstacle_max_hp if pre_cell != null else 0
@@ -1629,19 +1636,29 @@ func _perform_hammer(pos: Vector2i) -> void:
 	_is_animating = true
 	_stop_hint()
 	active_tool = ""
+	AudioManager.play_sfx_id("crate_hit")
 	SettingsManager.vibrate_medium()
 	tool_consumed.emit("hammer")
 	_rebuild_all_pieces()
 	_backdrop_layer.queue_redraw()
 	_overlay_layer.queue_redraw()
 	var post_cell: CellData = model.get_cell(pos)
+	var played_grass_pop := false
 	if had_grass and (post_cell == null or post_cell.floor_hp <= 0):
 		_spawn_grass_break_fx(pos, Vector2.ZERO)
 		goal_piece_cleared.emit("grass", -1, _cell_global_center(pos))
+		AudioManager.play_sfx_id("grass_pop", 1.0, -2.0)
+		played_grass_pop = true
+	if had_vine and (post_cell == null or post_cell.overlay_hp <= 0 or post_cell.overlay_type != "vine") and not played_grass_pop:
+		AudioManager.play_sfx_id("grass_pop", 1.0, -2.0)
+		played_grass_pop = true
 	if pre_obs_type != "none":
 		if post_cell == null or post_cell.entity_type != "obstacle" or post_cell.obstacle_hp <= 0:
 			_spawn_obstacle_shatter_fx(pos, pre_obs_type, pre_obs_hp, pre_obs_max, Vector2.ZERO)
 			goal_piece_cleared.emit(pre_obs_type, -1, _cell_global_center(pos))
+			if pre_obs_type == "weed" and not played_grass_pop:
+				AudioManager.play_sfx_id("grass_pop", 1.0, -2.0)
+				played_grass_pop = true
 		elif post_cell.obstacle_hp < pre_obs_hp:
 			_spawn_obstacle_splinters(pos, pre_obs_type, Vector2.ZERO, 12)
 	await _run_resolution_loop()
@@ -1661,6 +1678,7 @@ func _perform_glove(a: Vector2i, b: Vector2i) -> void:
 	active_tool = ""
 	_glove_first_cell = Vector2i(-1, -1)
 	_overlay_layer.queue_redraw()
+	AudioManager.play_sfx_id("swap")
 	await _animate_swap(a, b, 0.14)
 	if not is_inside_tree():
 		return
@@ -1693,6 +1711,30 @@ func _compute_broken_grass(before: Dictionary) -> Dictionary:
 		if cell == null or cell.floor_hp <= 0:
 			broken[pos] = true
 	return broken
+
+
+func _snapshot_vine_cells() -> Dictionary:
+	var result: Dictionary = {}
+	if model == null:
+		return result
+	for r in range(model.rows):
+		for c in range(model.cols):
+			var cell: CellData = model.get_cell(Vector2i(c, r))
+			if cell != null and cell.is_active and cell.overlay_hp > 0 and cell.overlay_type == "vine":
+				result[Vector2i(c, r)] = true
+	return result
+
+
+func _compute_cleared_vines(before: Dictionary) -> Dictionary:
+	var cleared_vines: Dictionary = {}
+	if model == null or before.is_empty():
+		return cleared_vines
+	for key in before.keys():
+		var pos: Vector2i = key as Vector2i
+		var cell: CellData = model.get_cell(pos)
+		if cell == null or cell.overlay_hp <= 0 or cell.overlay_type != "vine":
+			cleared_vines[pos] = true
+	return cleared_vines
 
 
 func _cell_global_center(pos: Vector2i) -> Vector2:
@@ -1766,6 +1808,9 @@ func _pop_grass_at(pos: Vector2i, sweep_dir: Vector2 = Vector2.ZERO) -> void:
 		return
 	_backdrop_layer.pending_grass_cells.erase(pos)
 	_backdrop_layer.queue_redraw()
+	if not _step_grass_sfx_played:
+		AudioManager.play_sfx_id("grass_pop", 1.0, -2.0)
+		_step_grass_sfx_played = true
 	_spawn_grass_break_fx(pos, sweep_dir)
 	goal_piece_cleared.emit("grass", -1, _cell_global_center(pos))
 
@@ -1917,6 +1962,12 @@ func _react_obstacle_at(pos: Vector2i, sweep_dir: Vector2 = Vector2.ZERO) -> boo
 	_pending_obstacle_changes.erase(pos)
 	var state_str := str(info.get("state", ""))
 	var obs_type := str(info.get("type", "crate"))
+	if obs_type == "crate" and not _step_crate_sfx_played:
+		AudioManager.play_sfx_id("crate_hit", 1.0, -2.0)
+		_step_crate_sfx_played = true
+	elif obs_type == "weed" and not _step_grass_sfx_played:
+		AudioManager.play_sfx_id("grass_pop", 1.0, -2.0)
+		_step_grass_sfx_played = true
 	if state_str == "broken":
 		var node: Control = _piece_nodes.get(pos, null) as Control
 		_piece_nodes.erase(pos)
@@ -1953,13 +2004,17 @@ func _react_obstacle_at(pos: Vector2i, sweep_dir: Vector2 = Vector2.ZERO) -> boo
 
 func _run_resolution_loop() -> void:
 	while is_inside_tree():
+		_step_grass_sfx_played = false
+		_step_crate_sfx_played = false
 		var grass_before := _snapshot_grass_cells()
+		var vines_before := _snapshot_vine_cells()
 		var obstacles_before := _snapshot_obstacles()
 		var step := model.resolve_step()
 		var had_changes := bool(step.get("had_changes", false))
 		var cleared: Array = step.get("cleared", [])
 		var damaged: Array = step.get("damaged", [])
 		var broken_grass := _compute_broken_grass(grass_before)
+		var cleared_vines := _compute_cleared_vines(vines_before)
 		_pending_obstacle_changes = _compute_obstacle_changes(obstacles_before)
 
 		if had_changes:
@@ -1969,13 +2024,16 @@ func _run_resolution_loop() -> void:
 			var spawned_boosters: Array = step.get("spawned_boosters", [])
 			_play_fx(fx_list)
 			_vibrate_for_fx(fx_list)
-			AudioManager.play_cascade_sfx(null, model.cascade_step)
+			_play_step_sfx(fx_list, cleared)
 			if _has_animated_fx(fx_list):
 				await _animate_fx_step(fx_list, cleared, damaged, spawned_boosters)
 			else:
 				await _animate_cleared(cleared)
 			if not is_inside_tree():
 				return
+			if not cleared_vines.is_empty() and not _step_grass_sfx_played:
+				AudioManager.play_sfx_id("grass_pop", 1.0, -2.0)
+				_step_grass_sfx_played = true
 			if _backdrop_layer != null and not _backdrop_layer.pending_grass_cells.is_empty():
 				for gpos in _backdrop_layer.pending_grass_cells.keys().duplicate():
 					_pop_grass_at(gpos as Vector2i, Vector2.ZERO)
@@ -2022,6 +2080,31 @@ func _run_resolution_loop() -> void:
 		level_lost.emit()
 	else:
 		_restart_hint_timer()
+
+
+func _play_step_sfx(fx_list: Array, cleared: Array) -> void:
+	var played_rocket := false
+	var played_bomb := false
+	var played_bee := false
+	var played_multiball := false
+	for fx in fx_list:
+		if not (fx is Dictionary):
+			continue
+		var kind := str(fx.get("kind", ""))
+		if not played_multiball and (kind == "multiball" or kind == "screen_clear"):
+			AudioManager.play_sfx_id("multiball")
+			played_multiball = true
+		elif not played_bee and (kind == "rocket_h" or kind == "rocket_v" or kind == "cross"):
+			AudioManager.play_sfx_id("bee")
+			played_bee = true
+		elif not played_rocket and kind == "mega_cross":
+			AudioManager.play_sfx_id("rocket")
+			played_rocket = true
+		elif not played_bomb and (kind == "bomb" or kind == "blast"):
+			AudioManager.play_sfx_id("bomb")
+			played_bomb = true
+	if not played_rocket and not played_bomb and not played_bee and not played_multiball and not cleared.is_empty():
+		AudioManager.play_cascade_sfx_id("match", model.cascade_step)
 
 
 func _play_fx(fx_list: Array) -> void:
@@ -2311,6 +2394,7 @@ func _transform_cell_to_booster_visual(pos: Vector2i, booster_type: String) -> v
 
 
 func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_boosters: Array) -> void:
+	_sweep_hit_chain = 0
 	if model == null or _fx_layer == null:
 		await _animate_cleared(cleared)
 		return
@@ -3204,6 +3288,28 @@ func _hit_damaged_piece_at(pos: Vector2i) -> void:
 func _on_bee_hit_cell(pos: Vector2i, is_clear: bool, sweep_dir: Vector2 = Vector2.ZERO) -> void:
 	if not is_inside_tree():
 		return
+	var had_pending_grass: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
+	var had_pending_crate: bool = false
+	var had_pending_weed: bool = false
+	if _pending_obstacle_changes.has(pos):
+		var obs_info: Dictionary = _pending_obstacle_changes[pos] as Dictionary
+		var obs_type: String = str(obs_info.get("type", ""))
+		had_pending_crate = obs_type == "crate"
+		had_pending_weed = obs_type == "weed"
+	var now_ms: int = Time.get_ticks_msec()
+	if now_ms - _last_sweep_hit_sfx_ms >= 55:
+		if had_pending_crate:
+			AudioManager.play_sfx_id("crate_hit", randf_range(0.95, 1.15), -3.0)
+			_step_crate_sfx_played = true
+			_last_sweep_hit_sfx_ms = now_ms
+		elif had_pending_grass or had_pending_weed:
+			AudioManager.play_sfx_id("grass_pop", randf_range(0.95, 1.15), -3.5)
+			_step_grass_sfx_played = true
+			_last_sweep_hit_sfx_ms = now_ms
+		elif is_clear:
+			AudioManager.play_sfx_id("match", clampf(1.0 + float(_sweep_hit_chain) * 0.06, 1.0, 1.55), -4.0)
+			_sweep_hit_chain += 1
+			_last_sweep_hit_sfx_ms = now_ms
 	_pop_grass_at(pos, sweep_dir)
 	if _react_obstacle_at(pos, sweep_dir):
 		return

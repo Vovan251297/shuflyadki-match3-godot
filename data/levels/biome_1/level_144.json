@@ -4,12 +4,12 @@
   "is_boss": false,
   "title": "Медовый ручей",
   "grid_size": [8, 8],
-  "moves": 24,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7500, "three_stars": 11600 },
+  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
-    {"type": "overlay", "id": "vine", "count": 6}
+    {"type": "overlay", "id": "vine", "count": 4}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],
@@ -17,8 +17,8 @@
     ["1", "1", "W", "G", "G", "W", "1", "1"],
     ["0", "1", "G", "V", "V", "G", "1", "0"],
     ["0", "1", "V", "W", "W", "V", "1", "0"],
-    ["1", "G", "W", "1", "1", "W", "G", "1"],
-    ["1", "1", "1", "V", "V", "1", "1", "1"],
+    ["1", "1", "W", "1", "1", "W", "1", "1"],
+    ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "G", "G", "1", "1", "1"]
   ]
 }
