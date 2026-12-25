@@ -1,0 +1,93 @@
+{
+  "meadow_id": "meadow_1_meadows",
+  "biome": 1,
+  "_balance_note": "Placeholder values for prototype; final prices will be tuned on live gameplay",
+  "buildings": [
+    {
+      "id": "farm_house",
+      "title": "Уютный домик фермера",
+      "styles": [
+        "Деревянный сруб",
+        "Фахверковый коттедж",
+        "Каменный домик с черепицей"
+      ],
+      "cost": 150
+    },
+    {
+      "id": "windmill",
+      "title": "Ветряная мельница",
+      "styles": [
+        "Классическая деревянная",
+        "Каменная с лопастями из полотна",
+        "Покосившаяся старинная"
+      ],
+      "cost": 300
+    },
+    {
+      "id": "fence_bridge",
+      "title": "Деревянный заборчик и мостик через ручей",
+      "styles": [
+        "Светлая сосна",
+        "Тёмный дуб",
+        "Покрытый мхом"
+      ],
+      "cost": 100
+    },
+    {
+      "id": "well_flowers",
+      "title": "Колодец и цветочные клумбы",
+      "styles": [
+        "Классический с деревянным навесом",
+        "Каменный с ведром на цепи",
+        "Расписной с горшками цветов"
+      ],
+      "cost": 200
+    }
+  ],
+  "animals": [
+    {
+      "id": "sheep",
+      "title": "Овечки",
+      "max_count": 4,
+      "cost": 80
+    },
+    {
+      "id": "chicken",
+      "title": "Курочки",
+      "max_count": 4,
+      "cost": 60
+    },
+    {
+      "id": "rabbit",
+      "title": "Кролики",
+      "max_count": 3,
+      "cost": 70
+    }
+  ],
+  "rare_trophies": [
+    {
+      "id": "alpaca",
+      "title": "Альпака",
+      "category": "animal",
+      "source": "shuflyatka"
+    },
+    {
+      "id": "peacock",
+      "title": "Павлин",
+      "category": "animal",
+      "source": "shuflyatka"
+    },
+    {
+      "id": "old_observatory",
+      "title": "Старая обсерватория",
+      "category": "building",
+      "source": "shuflyatka"
+    },
+    {
+      "id": "swing_gazebo",
+      "title": "Беседка с качелями",
+      "category": "building",
+      "source": "shuflyatka"
+    }
+  ]
+}

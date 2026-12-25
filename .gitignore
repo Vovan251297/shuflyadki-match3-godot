@@ -1,0 +1,12 @@
+.godot/
+.import/
+export.cfg
+export_credentials.cfg
+*.translation
+.mono/
+data_*/
+builds/
+*.apk
+*.aab
+.DS_Store
+Thumbs.db

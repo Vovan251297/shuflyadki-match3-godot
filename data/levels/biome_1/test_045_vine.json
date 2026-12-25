@@ -1,0 +1,24 @@
+{
+  "level_id": 945,
+  "biome": 1,
+  "is_boss": false,
+  "title": "Тест 45: Лоза и ящики",
+  "grid_size": [7, 7],
+  "moves": 30,
+  "gem_colors_count": 5,
+  "star_thresholds": { "two_stars": 2000, "three_stars": 3500 },
+  "goals": [
+    { "type": "overlay", "id": "vine", "count": 8 },
+    { "type": "obstacle", "id": "crate", "count": 6 },
+    { "type": "floor", "id": "grass", "count": 4 }
+  ],
+  "layout": [
+    ["1", "1", "1", "1", "1", "1", "1"],
+    ["1", "C1", "1", "1", "1", "C1", "1"],
+    ["1", "1", "G+V", "V", "G+V", "1", "1"],
+    ["1", "V", "C2", "1", "C2", "V", "1"],
+    ["1", "1", "G+V", "V", "G+V", "1", "1"],
+    ["1", "C1", "1", "1", "1", "C1", "1"],
+    ["1", "1", "1", "1", "1", "1", "1"]
+  ]
+}

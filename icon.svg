@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b07a45"/>
+      <stop offset="1" stop-color="#8a5a30"/>
+    </linearGradient>
+    <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c68f57"/>
+      <stop offset="1" stop-color="#a06c3b"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e4522"/>
+      <stop offset="1" stop-color="#593619"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d090"/>
+      <stop offset="1" stop-color="#c9a055"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Drawer body -->
+  <rect x="14" y="30" width="100" height="76" rx="8" fill="url(#wood)" stroke="#5d3a1c" stroke-width="3"/>
+  <!-- Drawer front top edge -->
+  <rect x="14" y="30" width="100" height="14" rx="7" fill="url(#woodTop)"/>
+
+  <!-- Open compartment with gems -->
+  <rect x="24" y="44" width="80" height="46" rx="5" fill="url(#inner)" stroke="#4a2d15" stroke-width="2"/>
+
+  <!-- Gem: green -->
+  <g>
+    <path d="M44 54 L54 54 L59 63 L49 72 L39 63 Z" fill="#5ecb6a" stroke="#2f8a3c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M44 54 L54 54 L49 63 Z" fill="#8fe89a"/>
+  </g>
+  <!-- Gem: blue -->
+  <g>
+    <path d="M64 52 L76 52 L82 63 L70 74 L58 63 Z" fill="#5aa8f5" stroke="#2f6bb8" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M64 52 L76 52 L70 63 Z" fill="#93c9fa"/>
+  </g>
+  <!-- Gem: yellow -->
+  <g>
+    <path d="M84 56 L96 56 L101 65 L92 74 L83 65 Z" fill="#f7cf4a" stroke="#c19a1e" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M84 56 L96 56 L92 65 Z" fill="#fbe795"/>
+  </g>
+
+  <!-- Handle -->
+  <rect x="54" y="96" width="20" height="9" rx="4" fill="url(#handle)" stroke="#7a5222" stroke-width="2"/>
+</svg>
