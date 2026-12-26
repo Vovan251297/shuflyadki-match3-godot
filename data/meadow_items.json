@@ -69,25 +69,25 @@
       "id": "alpaca",
       "title": "Альпака",
       "category": "animal",
-      "source": "shuvlyadka"
+      "source": "shuflyadka"
     },
     {
       "id": "peacock",
       "title": "Павлин",
       "category": "animal",
-      "source": "shuvlyadka"
+      "source": "shuflyadka"
     },
     {
       "id": "old_observatory",
       "title": "Старая обсерватория",
       "category": "building",
-      "source": "shuvlyadka"
+      "source": "shuflyadka"
     },
     {
       "id": "swing_gazebo",
       "title": "Беседка с качелями",
       "category": "building",
-      "source": "shuvlyadka"
+      "source": "shuflyadka"
     }
   ]
 }

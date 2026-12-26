@@ -4,18 +4,18 @@
   "is_boss": false,
   "title": "Тихий дворик",
   "grid_size": [8, 8],
-  "moves": 26,
+  "moves": 25,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 7300, "three_stars": 11300 },
+  "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "overlay", "id": "vine", "count": 6}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "V", "V", "V", "V", "1", "1"],
     ["1", "C2", "1", "C2", "C2", "1", "C2", "1"],
-    ["1", "1", "C2", "1", "1", "C2", "1", "1"],
+    ["1", "V", "C2", "1", "1", "C2", "V", "1"],
     ["1", "1", "C1", "1", "1", "C1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "C1", "C1", "1", "1", "1"],

@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Пчелиный колодец",
   "grid_size": [8, 8],
-  "moves": 30,
+  "moves": 29,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
+  "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "obstacle", "id": "crate", "count": 6}

@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Медовый ручей",
   "grid_size": [8, 8],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
+  "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
     {"type": "overlay", "id": "vine", "count": 4}

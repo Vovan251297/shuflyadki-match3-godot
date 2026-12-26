@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Садовый дворик",
   "grid_size": [8, 8],
-  "moves": 29,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7100, "three_stars": 11000 },
+  "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
     {"type": "floor", "id": "grass", "count": 10}

@@ -10,7 +10,7 @@
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 12},
     {"type": "floor", "id": "grass", "count": 14},
-    {"type": "gem", "color": 0, "count": 27}
+    {"type": "gem", "color": 0, "count": 28}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Деревянный уголок",
   "grid_size": [9, 9],
-  "moves": 29,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 8800, "three_stars": 13600 },
+  "star_thresholds": { "two_stars": 8700, "three_stars": 13500 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 7},
     {"type": "obstacle", "id": "crate", "count": 13}

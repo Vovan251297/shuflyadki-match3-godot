@@ -23,19 +23,19 @@ const BIOME_NAMES := {
 
 const TRACK_MILESTONES := [
 	{ "stars": 10, "title": "Стартовый запас", "reward_text": "+60 серебра", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false },
-	{ "stars": 25, "title": "Шувлядка мастера", "reward_text": "+1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
+	{ "stars": 25, "title": "Шуфлядка мастера", "reward_text": "+1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
 	{ "stars": 45, "title": "Набор фермера", "reward_text": "+1 Перчатка, +40 декора", "silver": 0, "decor": 40, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
 	{ "stars": 70, "title": "Луговая шкатулка", "reward_text": "+100 серебра", "silver": 100, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false },
-	{ "stars": 100, "title": "Супер-Шувлядка I", "reward_text": "+1 Супер-крест, +120 серебра", "silver": 120, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 100, "title": "Супер-Шуфлядка I", "reward_text": "+1 Супер-крест, +120 серебра", "silver": 120, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 130, "title": "Садовый запас", "reward_text": "+1 Молоток, +60 декора", "silver": 0, "decor": 60, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 165, "title": "Звёздная шувлядка", "reward_text": "+120 серебра, +1 Перчатка", "silver": 120, "decor": 0, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 200, "title": "Супер-Шувлядка II", "reward_text": "+1 Мега-бомба, +150 серебра", "silver": 150, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 165, "title": "Звёздная шуфлядка", "reward_text": "+120 серебра, +1 Перчатка", "silver": 120, "decor": 0, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
+	{ "stars": 200, "title": "Супер-Шуфлядка II", "reward_text": "+1 Мега-бомба, +150 серебра", "silver": 150, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 250, "title": "Путь в Джунгли", "reward_text": "Открывает Биом 2: Джунгли! +150 серебра", "silver": 150, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 2, "is_super": false },
-	{ "stars": 300, "title": "Супер-Шувлядка III", "reward_text": "+1 Пчелиный рой, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 300, "title": "Супер-Шуфлядка III", "reward_text": "+1 Пчелиный рой, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 350, "title": "Набор садовода", "reward_text": "+1 Молоток, +100 серебра", "silver": 100, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 400, "title": "Супер-Шувлядка IV", "reward_text": "+1 Супер-крест, +180 серебра", "silver": 180, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 400, "title": "Супер-Шуфлядка IV", "reward_text": "+1 Супер-крест, +180 серебра", "silver": 180, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 450, "title": "Золотой урожай", "reward_text": "+200 серебра, +100 декора, +1 Перчатка", "silver": 200, "decor": 100, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 500, "title": "Супер-Шувлядка V", "reward_text": "+1 Мега-бомба, +200 серебра", "silver": 200, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 500, "title": "Супер-Шуфлядка V", "reward_text": "+1 Мега-бомба, +200 серебра", "silver": 200, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 540, "title": "Главный трофей Лугов", "reward_text": "Главный трофей Лугов, +250 серебра, +250 декора", "silver": 250, "decor": 250, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": true },
 ]
 

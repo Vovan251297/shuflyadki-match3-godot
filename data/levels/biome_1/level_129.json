@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Тихий холм",
   "grid_size": [9, 9],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
+  "star_thresholds": { "two_stars": 7600, "three_stars": 11800 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "overlay", "id": "vine", "count": 6}

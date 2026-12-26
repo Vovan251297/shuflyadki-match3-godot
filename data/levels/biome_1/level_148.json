@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Деревянный колодец",
   "grid_size": [8, 8],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7200, "three_stars": 11200 },
+  "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "overlay", "id": "vine", "count": 4}

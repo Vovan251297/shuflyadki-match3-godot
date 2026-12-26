@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Тихий уголок",
   "grid_size": [8, 8],
-  "moves": 26,
+  "moves": 25,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 6500, "three_stars": 10100 },
+  "star_thresholds": { "two_stars": 6300, "three_stars": 9800 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 4},
     {"type": "floor", "id": "grass", "count": 8}

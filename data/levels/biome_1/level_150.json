@@ -4,13 +4,13 @@
   "is_boss": true,
   "title": "Босс: Медовый бастион",
   "grid_size": [9, 9],
-  "moves": 44,
+  "moves": 43,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 14200, "three_stars": 22000 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 9},
-    {"type": "obstacle", "id": "crate", "count": 15},
-    {"type": "gem", "color": 4, "count": 42}
+    {"type": "obstacle", "id": "crate", "count": 17},
+    {"type": "gem", "color": 4, "count": 43}
   ],
   "layout": [
     ["0", "G", "1", "1", "1", "1", "1", "G", "0"],
@@ -21,6 +21,6 @@
     ["G", "V", "W", "C2", "1", "C2", "W", "V", "G"],
     ["1", "G", "1", "1", "1", "1", "1", "G", "1"],
     ["C1", "C2", "G", "1", "G", "1", "G", "C2", "C1"],
-    ["0", "C1", "1", "1", "C1", "1", "1", "C1", "0"]
+    ["0", "C1", "1", "C1", "C1", "C1", "1", "C1", "0"]
   ]
 }

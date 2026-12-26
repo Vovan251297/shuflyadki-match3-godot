@@ -104,7 +104,7 @@ func _build_main_layout() -> void:
 
 	var version := Label.new()
 	version.name = "VersionLabel"
-	version.text = "v0.4.0 • Godot 4.7"
+	version.text = "v0.5.1 • Godot 4.7"
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTheme.style_label(version, 24, Color(0.99, 0.96, 0.88, 0.72), 4, Color(0.20, 0.12, 0.06, 0.45))
 	version_pill.add_child(version)
@@ -207,7 +207,7 @@ func _build_about_modal() -> void:
 
 	var info := Label.new()
 	info.name = "Info"
-	info.text = "«Шувлядки» — уютная казуальная игра «три в ряд».\n\nВерсия: 0.1.0 (Прототип)\nАвтор: VSDev\nДвижок: Godot 4 (GDScript)\n\nБез жизней, таймеров ожидания и внутриигровых покупок."
+	info.text = "«Шуфлядки» — уютная казуальная игра «три в ряд».\n\nВерсия: 0.1.0 (Прототип)\nАвтор: VSDev\nДвижок: Godot 4 (GDScript)\n\nБез жизней, таймеров ожидания и внутриигровых покупок."
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTheme.style_label(info, 30, UiTheme.COL_TEXT_DARK)

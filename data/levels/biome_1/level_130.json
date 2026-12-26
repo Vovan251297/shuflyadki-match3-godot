@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Лесной покос",
   "grid_size": [8, 8],
-  "moves": 27,
+  "moves": 26,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 8100, "three_stars": 12600 },
+  "star_thresholds": { "two_stars": 8000, "three_stars": 12400 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
     {"type": "obstacle", "id": "crate", "count": 6}

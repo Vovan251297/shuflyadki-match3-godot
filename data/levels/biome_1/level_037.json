@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Солнечный привал",
   "grid_size": [8, 8],
-  "moves": 26,
+  "moves": 25,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
+  "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 8},
     {"type": "floor", "id": "grass", "count": 8}

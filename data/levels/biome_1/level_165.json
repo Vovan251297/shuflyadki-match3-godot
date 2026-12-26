@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Солнечный склон",
   "grid_size": [8, 8],
-  "moves": 29,
+  "moves": 28,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7900, "three_stars": 12200 },
+  "star_thresholds": { "two_stars": 7800, "three_stars": 12100 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "overlay", "id": "vine", "count": 6}

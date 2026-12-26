@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Полевой привал",
   "grid_size": [9, 9],
-  "moves": 27,
+  "moves": 26,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 7200, "three_stars": 11200 },
+  "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
     {"type": "overlay", "id": "vine", "count": 4}

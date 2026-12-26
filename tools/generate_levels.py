@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedural Match-3 level generator for Shuvlyadki (Godot 4).
+"""Procedural Match-3 level generator for Shuflyadki (Godot 4).
 
 Generates JSON level files compatible with scenes/gameplay/LevelData.gd:
 - Protects handcrafted levels in LOCKED_LEVELS (default: 1..5).
@@ -616,6 +616,7 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
         density = max(0.16, base_density - 0.10)
     elif hard_beat:
         density = min(0.46, base_density + 0.05)
+    density = min(0.52, density * 1.02)
 
     active_count = len(active_positions)
     budget = int(round(active_count * density))
@@ -717,7 +718,7 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
         chosen_colors = rng.sample(range(gem_colors), k=gem_slots)
         chapter = level_id // BOSS_INTERVAL  # 1..8
         for idx, col in enumerate(chosen_colors):
-            base_gem = 24 + chapter * 3 - idx * 3
+            base_gem = int(round((24 + chapter * 3 - idx * 3) * 1.02))
             goals.append({"type": "gem", "color": col, "count": base_gem})
     else:
         desired_total_goals = 2 if (breather or len(goals) >= 2) else (3 if hard_beat and rng.random() < 0.5 else 2)
@@ -728,24 +729,26 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
                 gem_target = 11 + (level_id // 22) * 2 + (3 if hard_beat else 0)
                 if breather:
                     gem_target = max(10, gem_target - 3)
-                goals.append({"type": "gem", "color": col, "count": min(25, gem_target)})
+                gem_target = int(round(gem_target * 1.02))
+                goals.append({"type": "gem", "color": col, "count": min(26, gem_target)})
         elif len(goals) == 1 and rng.random() < 0.7:
             col = rng.randrange(gem_colors)
             gem_target = 12 + (level_id // 24) * 2
-            goals.append({"type": "gem", "color": col, "count": min(22, gem_target)})
+            gem_target = int(round(gem_target * 1.02))
+            goals.append({"type": "gem", "color": col, "count": min(23, gem_target)})
 
     # Calculate moves from obstacle weight + gem targets + pacing modifier
     gem_weight = sum(g["count"] * 0.24 for g in goals if g["type"] == "gem")
-    raw_moves = int(round(13.5 + obstacle_weight * 0.48 + gem_weight * 0.65))
+    raw_moves = int(round((13.5 + obstacle_weight * 0.48 + gem_weight * 0.65) * 0.98))
     min_m, max_m = moves_rng
     if boss:
-        moves = max(min_m + 3, min(max_m + 4, raw_moves + 2))
+        moves = max(min_m + 2, min(max_m + 3, raw_moves + 2))
     elif breather:
-        moves = max(min_m, min(max_m, raw_moves + 3))
+        moves = max(min_m - 1, min(max_m, raw_moves + 3))
     elif hard_beat:
-        moves = max(min_m - 1, min(max_m, raw_moves - 1))
+        moves = max(min_m - 2, min(max_m, raw_moves - 1))
     else:
-        moves = max(min_m, min(max_m, raw_moves))
+        moves = max(min_m - 1, min(max_m, raw_moves))
 
     # Star thresholds scaled smoothly with moves & board complexity
     two_stars = int(round((2200 + moves * 140 + obstacle_weight * 90 + (1200 if boss else 0)) / 100.0)) * 100
@@ -815,7 +818,7 @@ def render_ascii(level: Dict) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Match-3 JSON levels for Shuvlyadki.")
+    parser = argparse.ArgumentParser(description="Generate Match-3 JSON levels for Shuflyadki.")
     parser.add_argument("--biome", type=int, default=1, help="Biome ID (default: 1)")
     parser.add_argument("--seed", type=int, default=202604, help="Random seed (default: 202604)")
     parser.add_argument("--from", dest="start_id", type=int, default=1, help="First level ID (default: 1)")

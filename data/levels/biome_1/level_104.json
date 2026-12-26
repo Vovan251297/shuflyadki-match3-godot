@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Ромашковый привал",
   "grid_size": [9, 9],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
+  "star_thresholds": { "two_stars": 7300, "three_stars": 11300 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 7},
     {"type": "floor", "id": "grass", "count": 10}

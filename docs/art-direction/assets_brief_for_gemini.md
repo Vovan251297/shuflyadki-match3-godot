@@ -1,8 +1,8 @@
-# Бриф по графике для проекта «Шувлядки» (для Gemini / Neon)
+# Бриф по графике для проекта «Шуфлядки» (для Gemini / Neon)
 
 Привет, коллега! 👋
 
-Спасибо, что берёшься за графику. Ниже — практичный бриф по ассетам для **«Шувлядок»**: казуальной Match-3 игры для Android на **Godot 4.7**, портретное разрешение **1080 × 1920**, режим растяжения `canvas_items + expand` (важно, чтобы картинка красиво жила и на вытянутых экранах 20:9 / 21:9).
+Спасибо, что берёшься за графику. Ниже — практичный бриф по ассетам для **«Шуфлядок»**: казуальной Match-3 игры для Android на **Godot 4.7**, портретное разрешение **1080 × 1920**, режим растяжения `canvas_items + expand` (важно, чтобы картинка красиво жила и на вытянутых экранах 20:9 / 21:9).
 
 ## Контекст проекта
 
@@ -37,17 +37,17 @@
 
 - **Файл:** `assets/ui/backgrounds/bg_main_menu.webp`
 - **Размер:** `1080×1920`
-- **Референс:** `docs/art-direction/ui-concepts/Shuvlyadki-main-menu-small-cottage.png`
-- **Что нарисовать:** дерево слева с открытой деревянной шувлядкой и камешками, уютный домик на полке, овечка справа внизу, солнечное небо и зелёный луг.
-- **НЕ рисовать:** логотип «Шувлядки», кнопки «Играть / Настройки / О приложении». Нижние **35%** экрана оставить спокойной травой — туда встанут кнопки.
+- **Референс:** `docs/art-direction/ui-concepts/Shuflyadki-main-menu-small-cottage.png`
+- **Что нарисовать:** дерево слева с открытой деревянной шуфлядкой и камешками, уютный домик на полке, овечка справа внизу, солнечное небо и зелёный луг.
+- **НЕ рисовать:** логотип «Шуфлядки», кнопки «Играть / Настройки / О приложении». Нижние **35%** экрана оставить спокойной травой — туда встанут кнопки.
 
 ### 2. Логотип
 
 - **Файл:** `assets/ui/logo_shuflyatki.png`
 - **Размер:** ~`960×340`
 - **Фон:** прозрачный (или `#FF00FF`)
-- **Референс:** `Shuvlyadki-main-menu-small-cottage.png`
-- **Что нарисовать:** резная облачно-деревянная вывеска с чёткой кириллической надписью **«Шувлядки»** и зелёными веточками по бокам.
+- **Референс:** `Shuflyadki-main-menu-small-cottage.png`
+- **Что нарисовать:** резная облачно-деревянная вывеска с чёткой кириллической надписью **«Шуфлядки»** и зелёными веточками по бокам.
 
 ### 3. Карточки 4 биомов
 
@@ -55,10 +55,10 @@
 
 | Файл | Референс |
 | --- | --- |
-| `assets/ui/backgrounds/card_biome_1_meadows.webp` | `Shuvlyadki-01-Meadows-unified-plaque.png` |
-| `assets/ui/backgrounds/card_biome_2_jungle.webp` | `Shuvlyadki-02-Jungle-unified-plaque.png` |
-| `assets/ui/backgrounds/card_biome_3_winter.webp` | `Shuvlyadki-03-Winter-unified-plaque.png` |
-| `assets/ui/backgrounds/card_biome_4_desert.webp` | `Shuvlyadki-04-Desert-unified-plaque.png` |
+| `assets/ui/backgrounds/card_biome_1_meadows.webp` | `Shuflyadki-01-Meadows-unified-plaque.png` |
+| `assets/ui/backgrounds/card_biome_2_jungle.webp` | `Shuflyadki-02-Jungle-unified-plaque.png` |
+| `assets/ui/backgrounds/card_biome_3_winter.webp` | `Shuflyadki-03-Winter-unified-plaque.png` |
+| `assets/ui/backgrounds/card_biome_4_desert.webp` | `Shuflyadki-04-Desert-unified-plaque.png` |
 
 - **НЕ рисовать:** плашки с названиями биомов, счётчики звёзд, замки, стрелки карусели и точки-индикаторы снизу.
 
@@ -66,7 +66,7 @@
 
 - **Файл:** `assets/ui/backgrounds/bg_gameplay_meadows.webp`
 - **Размер:** `1080×1920`
-- **Референс:** `Shuvlyadki-gameplay-01-Meadows.webp`
+- **Референс:** `Shuflyadki-gameplay-01-Meadows.webp`
 - **Что нарисовать:** чистое голубое небо с мягкими облаками, спокойный зелёный луг и ромашки вдоль нижнего края. **Центральная зона должна быть максимально тихой и однородной** — под игровое поле.
 - **НЕ рисовать:** сетку `8×8`, верхний HUD, ходы и нижние кнопки.
 
@@ -96,7 +96,7 @@
 
 Каждый элемент — **ОТДЕЛЬНЫМ файлом `256×256`** с полями ~15% на прозрачном фоне или `#FF00FF`, строго **вид спереди**.
 
-Шесть зафиксированных силуэтов (как на `Shuvlyadki-gameplay-01-Meadows.webp`):
+Шесть зафиксированных силуэтов (как на `Shuflyadki-gameplay-01-Meadows.webp`):
 
 | Файл | Описание |
 | --- | --- |
@@ -127,7 +127,7 @@
 | `assets/board_frames/meadows_frame_straight.png` | `128×128` | Прямой сегмент дубовой бортовой планки |
 | `assets/board_frames/meadows_frame_corner_outer.png` | `128×128` | Внешний скруглённый угол рамки |
 | `assets/board_frames/meadows_frame_corner_inner.png` | `128×128` | Внутренний угол рамки для вырезов/дыр |
-| `assets/board_frames/meadows_drawer_handle.png` | `256×96` | Ручка выдвижного ящика-шувлядки для нижней кромки |
+| `assets/board_frames/meadows_drawer_handle.png` | `256×96` | Ручка выдвижного ящика-шуфлядки для нижней кромки |
 
 Препятствия (`assets/obstacles/`, `256×256` с полями ~15%):
 

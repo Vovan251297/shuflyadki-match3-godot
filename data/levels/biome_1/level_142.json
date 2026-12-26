@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Ягодный холм",
   "grid_size": [9, 9],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 8100, "three_stars": 12600 },
+  "star_thresholds": { "two_stars": 8000, "three_stars": 12400 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
     {"type": "obstacle", "id": "crate", "count": 6}

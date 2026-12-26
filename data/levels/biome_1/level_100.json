@@ -4,13 +4,13 @@
   "is_boss": true,
   "title": "Босс: Лозовый лабиринт",
   "grid_size": [9, 9],
-  "moves": 41,
+  "moves": 40,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 13300, "three_stars": 20600 },
+  "star_thresholds": { "two_stars": 13200, "three_stars": 20500 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 9},
     {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "gem", "color": 0, "count": 36}
+    {"type": "gem", "color": 0, "count": 37}
   ],
   "layout": [
     ["1", "G", "1", "1", "1", "1", "1", "G", "1"],

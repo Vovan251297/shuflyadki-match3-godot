@@ -2083,6 +2083,8 @@ func _run_resolution_loop() -> void:
 
 
 func _play_step_sfx(fx_list: Array, cleared: Array) -> void:
+	if _has_animated_fx(fx_list):
+		return
 	var played_rocket := false
 	var played_bomb := false
 	var played_bee := false
@@ -2449,6 +2451,7 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 				for dx in [-1, 0, 1]:
 					if center.x + dx >= 0 and center.x + dx < model.cols:
 						lanes.append({"lane": center.x + dx, "vertical": true})
+			var lane_idx: int = 0
 			for lspec in lanes:
 				var lane: int = int(lspec["lane"])
 				var vertical: bool = bool(lspec["vertical"])
@@ -2505,7 +2508,10 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 					"lane_cells": lane_cells,
 					"dash_dur": dash_per_cell * float(lane_cells.size() + 1),
 					"start_delay": 0.0,
+					"source_kind": kind,
+					"lane_index": lane_idx,
 				})
+				lane_idx += 1
 		elif kind == "blast":
 			var center_val: Variant = fx_dict.get("center", Vector2i(-1, -1))
 			if center_val is Vector2i:
@@ -2605,6 +2611,8 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 	var aura_tex := UiTheme.load_tex("res://assets/vfx/vfx_aura_ring.webp")
 	var sparkle_tex := UiTheme.load_tex("res://assets/vfx/vfx_sparkle.webp")
 
+	var played_mega_cross_centers: Dictionary = {}
+	var bee_swarm_index: int = 0
 	for ev in events:
 		var ev_type: String = str(ev["type"])
 		var center: Vector2i = ev["center"] as Vector2i
@@ -2619,6 +2627,48 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 			var initial_angle: float = float(ev["initial_angle"])
 			var lane_cells: Array = ev["lane_cells"]
 			var dash_dur: float = float(ev["dash_dur"])
+			var source_kind: String = str(ev.get("source_kind", ""))
+			var lane_idx: int = int(ev.get("lane_index", 0))
+			if source_kind == "mega_cross":
+				if not played_mega_cross_centers.has(center):
+					played_mega_cross_centers[center] = true
+					var mega_tw: Tween = create_tween()
+					if start_delay > 0.001:
+						mega_tw.tween_interval(start_delay)
+					mega_tw.tween_callback(func() -> void:
+						if not is_inside_tree():
+							return
+						AudioManager.play_sfx_id("rocket", 0.92, -3.5)
+						AudioManager.play_sfx_id("bee", 0.90, -2.5)
+					)
+					mega_tw.tween_interval(0.065)
+					mega_tw.tween_callback(func() -> void:
+						if is_inside_tree():
+							AudioManager.play_sfx_id("bee", 1.02, -2.5)
+					)
+					mega_tw.tween_interval(0.065)
+					mega_tw.tween_callback(func() -> void:
+						if is_inside_tree():
+							AudioManager.play_sfx_id("bee", 1.14, -2.5)
+					)
+					mega_tw.tween_interval(0.065)
+					mega_tw.tween_callback(func() -> void:
+						if is_inside_tree():
+							AudioManager.play_sfx_id("bee", 1.26, -2.5)
+					)
+			else:
+				var swarm_pitch: float = clampf(0.92 + float(bee_swarm_index % 6) * 0.06, 0.90, 1.32)
+				bee_swarm_index += 1
+				var sfx_extra_delay: float = 0.07 if (source_kind == "cross" and lane_idx > 0) else 0.0
+				if start_delay <= 0.001 and sfx_extra_delay <= 0.001:
+					AudioManager.play_sfx_id("bee", swarm_pitch, -1.5)
+				else:
+					var bee_sfx_tw: Tween = create_tween()
+					bee_sfx_tw.tween_interval(start_delay + sfx_extra_delay)
+					bee_sfx_tw.tween_callback(func() -> void:
+						if is_inside_tree():
+							AudioManager.play_sfx_id("bee", swarm_pitch, -2.0)
+					)
 
 			var bee := BumblebeeFlyer.new()
 			bee.bee_size = cell_size
@@ -2730,6 +2780,7 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 						bnode.queue_free()
 				_pop_grass_at(center, Vector2.ZERO)
 				_spawn_bomb_detonation_fx(center_px, radius)
+				AudioManager.play_sfx_id("bomb", randf_range(0.95, 1.06), 0.0)
 			)
 
 			# Ring-by-ring blast wave hits cells radially outward
@@ -2763,6 +2814,7 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 			charge_tw.tween_callback(func() -> void:
 				if not is_inside_tree():
 					return
+				AudioManager.play_sfx_id("multiball", 1.0, 0.0)
 				var onode: Control = _piece_nodes.get(center, null) as Control
 				_piece_nodes.erase(center)
 				if onode != null and is_instance_valid(onode):
@@ -2910,6 +2962,7 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 			sctw.tween_callback(func() -> void:
 				if not is_inside_tree():
 					return
+				AudioManager.play_sfx_id("multiball", 0.92, 0.0)
 				_spawn_sparkle_burst(center_px, 28)
 				if aura_tex != null:
 					var big_ring := TextureRect.new()
@@ -2934,6 +2987,7 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 			sctw.tween_callback(func() -> void:
 				if not is_inside_tree():
 					return
+				AudioManager.play_sfx_id("bomb", 0.85, -1.0)
 				_trigger_board_shake(12.0, 0.28)
 				SettingsManager.vibrate_heavy()
 				_spawn_starburst_fx(center_px, cell_size * 4.6, Color(1.0, 0.94, 0.65, 1.0))

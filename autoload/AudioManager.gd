@@ -1,6 +1,6 @@
 extends Node
 
-const SFX_POOL_SIZE: int = 8
+const SFX_POOL_SIZE: int = 16
 const MUSIC_MENU_PATH := "res://assets/audio/music/meadow_tale.ogg"
 const MUSIC_GAMEPLAY_PATH := "res://assets/audio/music/meadow_puzzle.ogg"
 const MUSIC_VOLUME_DB := -6.0

@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Утренний сад",
   "grid_size": [9, 9],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7300, "three_stars": 11300 },
+  "star_thresholds": { "two_stars": 7200, "three_stars": 11200 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
     {"type": "floor", "id": "grass", "count": 11}

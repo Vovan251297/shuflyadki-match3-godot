@@ -94,7 +94,7 @@ func _ready() -> void:
 		_play_intro()
 	elif get_tree() != null and get_tree().current_scene == self:
 		show_reward(
-			"Супер-Шувлядка I",
+			"Супер-Шуфлядка I",
 			["+1 Супер-крест", "+120 серебра"],
 			"star"
 		)

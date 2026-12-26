@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Утренний сад",
   "grid_size": [8, 8],
-  "moves": 27,
+  "moves": 26,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 6800, "three_stars": 10500 },
+  "star_thresholds": { "two_stars": 6600, "three_stars": 10200 },
   "goals": [
     {"type": "overlay", "id": "vine", "count": 4},
     {"type": "floor", "id": "grass", "count": 10}

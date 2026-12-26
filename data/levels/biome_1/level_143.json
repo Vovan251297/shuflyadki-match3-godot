@@ -4,9 +4,9 @@
   "is_boss": false,
   "title": "Садовый уголок",
   "grid_size": [8, 8],
-  "moves": 28,
+  "moves": 27,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7500, "three_stars": 11600 },
+  "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
     {"type": "overlay", "id": "vine", "count": 4}
