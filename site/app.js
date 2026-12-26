@@ -299,7 +299,7 @@
     meadows: {
       img: "assets/bg/card_biome_1_meadows.webp",
       alt: "Иллюстрация биома Зелёные Поляны",
-      status: "Доступно в сборке v0.3",
+      status: "Доступно в актуальной сборке",
       name: "Зелёные Поляны (Луга)",
       desc: "Солнечные парящие острова с сочной травой, полевыми цветами и деревянными мостиками. Стартовый мир знакомит с основами игры и первыми преградами.",
       obstacles: "Газон, деревянные ящики (1 и 2 касания), садовая лоза поверх фишек, разрастающийся сорняк",
@@ -448,4 +448,81 @@
       if (drawer) drawer.classList.toggle("is-open", !isExpanded);
     });
   });
+
+  // 6. Auto-fetch Latest GitHub Release APK
+  const REPO_LATEST_API =
+    "https://api.github.com/repos/Vovan251297/shuflyadki-match3-godot/releases/latest";
+
+  function formatMb(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return "";
+    return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} МБ`;
+  }
+
+  async function syncLatestRelease() {
+    try {
+      const response = await fetch(REPO_LATEST_API, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!response.ok) return;
+
+      const release = await response.json();
+      const tag = typeof release.tag_name === "string" ? release.tag_name.trim() : "";
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const apk = assets.find(
+        (item) => typeof item.name === "string" && item.name.toLowerCase().endsWith(".apk")
+      );
+
+      const downloadUrl = apk?.browser_download_url || release.html_url;
+      const sizeLabel = apk ? formatMb(apk.size) : "";
+
+      if (tag) {
+        const navLink = document.querySelector("[data-release-nav]");
+        if (navLink) navLink.textContent = `Скачать ${tag}`;
+
+        const factEl = document.querySelector("[data-release-fact]");
+        if (factEl) factEl.textContent = `Актуальная сборка ${tag} (Луга, музыка и SFX)`;
+
+        const roadmapEl = document.querySelector("[data-release-roadmap]");
+        if (roadmapEl) roadmapEl.textContent = `Сборка ${tag} (актуальная):`;
+
+        const headingEl = document.querySelector("[data-release-heading]");
+        if (headingEl) headingEl.textContent = `Шуфлятки ${tag}`;
+
+        BIOMES.meadows.status = `Доступно в сборке ${tag}`;
+        const meadowsTab = document.getElementById("tab-meadows");
+        if (meadowsTab?.classList.contains("is-active") && biomeStatus) {
+          biomeStatus.textContent = BIOMES.meadows.status;
+        }
+      }
+
+      if (sizeLabel) {
+        const metaEl = document.querySelector("[data-release-meta]");
+        if (metaEl) {
+          metaEl.textContent = `APK для Android · ${sizeLabel} · Godot 4`;
+        }
+      }
+
+      if (downloadUrl) {
+        const heroBtn = document.querySelector('[data-release-link="hero"]');
+        if (heroBtn) {
+          heroBtn.href = downloadUrl;
+          heroBtn.textContent = tag ? `Скачать APK ${tag}` : "Скачать последнюю APK";
+        }
+
+        const cardBtn = document.querySelector('[data-release-link="card"]');
+        if (cardBtn) {
+          cardBtn.href = downloadUrl;
+          if (apk?.name && sizeLabel) {
+            cardBtn.textContent = `Скачать ${apk.name} (${sizeLabel})`;
+          } else if (apk?.name) {
+            cardBtn.textContent = `Скачать ${apk.name}`;
+          }
+        }
+      }
+    } catch {
+      // Fallback links to /releases/latest stay active if GitHub API is unreachable.
+    }
+  }
+
+  syncLatestRelease();
 })();
