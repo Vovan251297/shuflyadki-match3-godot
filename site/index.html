@@ -3,463 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Шуфлятки | Казуальный «три в ряд» на Godot 4 для Android</title>
-  <meta name="description" content="«Шуфлятки»: уютная мобильная игра «три в ряд» на Godot 4 с четырьмя биомами, наградными ящиками-шуфлятками, декоративной лужайкой и честной игрой без доната.">
-  <meta property="og:title" content="Шуфлятки | «Три в ряд» на Godot 4">
-  <meta property="og:description" content="Четыре тематических биома, выдвижные ящики с трофеями, уютная лужайка и никаких pay-to-win механик.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/bg/card_biome_1_meadows.webp">
+  <title>Шуфлятки | Уютный «три в ряд» для Android</title>
+  <meta name="description" content="Уютная мобильная игра «три в ряд» на Godot 4 для Android без доната.">
   <link rel="icon" type="image/png" href="assets/ui/app_icon.png">
-  <link rel="apple-touch-icon" href="assets/ui/app_icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="#top" aria-label="Шуфлятки, наверх">
-        <img src="assets/ui/logo_shuflyatki.webp" alt="Логотип Шуфлятки" width="160" height="58" class="brand-logo">
-      </a>
-
-      <button
-        type="button"
-        class="menu-toggle"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Открыть меню навигации"
-      >
-        <span class="menu-toggle-bar" aria-hidden="true"></span>
-        <span class="menu-toggle-bar" aria-hidden="true"></span>
-        <span class="menu-toggle-bar" aria-hidden="true"></span>
-      </button>
-
-      <nav id="primary-nav" class="primary-nav" aria-label="Основная навигация">
-        <ul class="nav-list">
-          <li><a href="#demo">Мини-поле</a></li>
-          <li><a href="#biomes">Биомы</a></li>
-          <li><a href="#mechanics">Бонусы</a></li>
-          <li><a href="#shuflyatki">Шуфлятки</a></li>
-          <li><a href="#download" data-release-nav>Скачать APK</a></li>
-          <li>
-            <a
-              class="nav-github"
-              href="https://github.com/Vovan251297/shuflyadki-match3-godot"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
   <main id="main-content">
-    <!-- Hero -->
-    <section id="top" class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img
-          src="assets/bg/bg_menu_base.webp"
-          alt=""
-          width="1080"
-          height="1920"
-          fetchpriority="high"
-          class="hero-bg-img"
-        >
-        <div class="hero-scrim"></div>
-      </div>
-
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-meta">Android · Godot 4 · Без доната</p>
-          <img
-            src="assets/ui/logo_shuflyatki.webp"
-            alt="Шуфлятки"
-            width="520"
-            height="188"
-            fetchpriority="high"
-            class="hero-logo"
-          >
-          <h1 class="hero-title">Уютный «три в ряд» с выдвижными ящичками наград и своей лужайкой</h1>
-          <p class="hero-lead">
-            Проходите уровни в четырёх мирах, открывайте резные шуфлятки с редкими животными и обустраивайте свою усадьбу в спокойном ритме.
-          </p>
-          <div class="hero-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/Vovan251297/shuflyadki-match3-godot/releases/latest"
-              data-release-link="hero"
-            >
-              Скачать последнюю APK
-            </a>
-            <a class="btn btn-secondary" href="#demo">
-              Сыграть на мини-поле
-            </a>
-          </div>
-          <ul class="hero-facts" aria-label="Ключевые факты о текущей версии">
-            <li data-release-fact>Актуальная сборка для Android на GitHub Releases</li>
-            <li>4 биома в плане развития</li>
-            <li>Деликатные подсказки можно отключить</li>
-          </ul>
+    <div class="layout">
+      <div class="col col-left">
+        <p class="platform-line">
+          <img src="assets/ui/app_icon.png" alt="" width="48" height="48" class="platform-icon">
+          Android · Godot 4 · Без доната
+        </p>
+        <img src="assets/ui/logo_shuflyatki.webp" alt="Логотип «Шуфлятки»" width="520" height="188" fetchpriority="high" class="logo">
+        <h1>Уютный «три в ряд» для Android</h1>
+        <p class="lead">
+          Казуальная головоломка на Godot 4 с уровнями Лугов, препятствиями, бустерами, музыкой, звуковыми эффектами и своей лужайкой. Игра без доната и навязчивой рекламы.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Vovan251297/shuflyadki-match3-godot/releases/latest" data-release-link="primary">Скачать последнюю APK</a>
+          <a class="btn btn-secondary" href="https://github.com/Vovan251297/shuflyadki-match3-godot" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
-
-        <div class="hero-showcase" aria-hidden="true">
-          <div class="phone-frame">
-            <img
-              src="assets/bg/card_biome_1_meadows.webp"
-              alt=""
-              width="540"
-              height="960"
-              class="phone-screen-img"
-            >
-            <div class="phone-gems-strip">
-              <img src="assets/gems/gem_0_red_circle.webp" alt="" width="56" height="56">
-              <img src="assets/gems/gem_1_blue_drop.webp" alt="" width="56" height="56">
-              <img src="assets/gems/gem_2_yellow_hex.webp" alt="" width="56" height="56">
-              <img src="assets/gems/gem_3_green_tri.webp" alt="" width="56" height="56">
-              <img src="assets/gems/gem_4_purple_diamond.webp" alt="" width="56" height="56">
-            </div>
-          </div>
+        <div class="release-row">
+          <p class="release-meta" data-release-meta>Актуальная сборка подтягивается с GitHub Releases</p>
+          <a class="release-link" href="https://github.com/Vovan251297/shuflyadki-match3-godot/releases">Все релизы</a>
         </div>
       </div>
-    </section>
 
-    <!-- Interactive Match-3 Mini Board -->
-    <section id="demo" class="section section-demo">
-      <div class="container demo-layout">
-        <div class="demo-info">
-          <h2 class="section-title">Попробуйте фишки прямо здесь</h2>
-          <p class="section-lead">
-            Выберите две соседние фишки кликом или стрелками с клавиатуры, чтобы собрать ряд из трёх одинаковых камешков. В самой игре поле дополняют препятствия, каскады и тематические бонусы.
-          </p>
-
-          <div class="demo-stats" aria-live="polite">
-            <div class="stat-pill">
-              <span class="stat-label">Собрано фишек</span>
-              <strong id="demo-score" class="stat-value">0</strong>
-            </div>
-            <div class="stat-pill">
-              <span class="stat-label">Ходов сделано</span>
-              <strong id="demo-moves" class="stat-value">0</strong>
-            </div>
-          </div>
-
-          <div class="demo-controls">
-            <button type="button" id="btn-hint" class="btn btn-wood">
-              Показать подсказку
-            </button>
-            <button type="button" id="btn-shuffle" class="btn btn-outline">
-              Перемешать поле
-            </button>
-          </div>
-
-          <p id="demo-status" class="demo-status" role="status" aria-live="polite">
-            Нажмите на любую фишку, затем на соседнюю по горизонтали или вертикали.
-          </p>
-
-          <div class="hint-note">
-            <strong>Комфорт без навязчивости:</strong> в игре подсказка мягко подсвечивает тонкой рамкой пару клеток и полностью отключается в настройках.
-          </div>
+      <div class="col col-right">
+        <div class="phone-frame">
+          <img id="screen-main" src="assets/screenshots/screen_gameplay.webp" alt="Геймплей" width="540" height="960" fetchpriority="high">
         </div>
-
-        <div class="drawer-board-shell">
-          <div class="drawer-board-header">
-            <span>Ящичек Лугов · 6 × 6</span>
-          </div>
-          <div
-            id="match-board"
-            class="match-board"
-            role="grid"
-            aria-label="Интерактивное мини-поле три в ряд 6 на 6"
-          ></div>
-          <div class="drawer-handle" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 Biomes -->
-    <section id="biomes" class="section section-biomes">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Четыре мира с мягким стартом</h2>
-          <p class="section-lead">
-            Каждый биом открывается по звёздной дорожке предыдущего и начинается со спокойных вводных уровней, чтобы без спешки познакомиться с новыми препятствиями.
-          </p>
-        </div>
-
-        <div class="biome-tabs" role="tablist" aria-label="Выбор биома">
-          <button type="button" role="tab" id="tab-meadows" aria-selected="true" aria-controls="panel-biome" data-biome="meadows" class="biome-tab is-active">
-            1. Зелёные Поляны
+        <div class="screen-tabs" role="tablist" aria-label="Выбор скриншота">
+          <button type="button" role="tab" id="tab-gameplay" data-src="assets/screenshots/screen_gameplay.webp" data-alt="Геймплей" aria-selected="true" class="screen-tab is-active">
+            <img class="screen-thumb" src="assets/screenshots/screen_gameplay.webp" alt="" width="56" height="99">
+            <span>Геймплей</span>
           </button>
-          <button type="button" role="tab" id="tab-jungle" aria-selected="false" aria-controls="panel-biome" data-biome="jungle" class="biome-tab">
-            2. Изумрудные Дебри
+          <button type="button" role="tab" id="tab-levels" data-src="assets/screenshots/screen_map.webp" data-alt="Уровни" aria-selected="false" class="screen-tab">
+            <img class="screen-thumb" src="assets/screenshots/screen_map.webp" alt="" width="56" height="99">
+            <span>Уровни</span>
           </button>
-          <button type="button" role="tab" id="tab-winter" aria-selected="false" aria-controls="panel-biome" data-biome="winter" class="biome-tab">
-            3. Морозные Вершины
-          </button>
-          <button type="button" role="tab" id="tab-desert" aria-selected="false" aria-controls="panel-biome" data-biome="desert" class="biome-tab">
-            4. Песчаные Дюны
+          <button type="button" role="tab" id="tab-menu" data-src="assets/screenshots/screen_menu.webp" data-alt="Меню" aria-selected="false" class="screen-tab">
+            <img class="screen-thumb" src="assets/screenshots/screen_menu.webp" alt="" width="56" height="99">
+            <span>Меню</span>
           </button>
         </div>
-
-        <div id="panel-biome" role="tabpanel" aria-labelledby="tab-meadows" class="biome-stage">
-          <div class="biome-artwork">
-            <img
-              id="biome-img"
-              src="assets/bg/card_biome_1_meadows.webp"
-              alt="Иллюстрация биома Зелёные Поляны"
-              width="540"
-              height="960"
-              loading="lazy"
-            >
-          </div>
-          <div class="biome-details">
-            <span id="biome-status" class="biome-tag">Доступно в актуальной сборке</span>
-            <h3 id="biome-name" class="biome-name">Зелёные Поляны (Луга)</h3>
-            <p id="biome-desc" class="biome-desc">
-              Солнечные парящие острова с сочной травой, полевыми цветами и деревянными мостиками. Стартовый мир знакомит с основами игры и первыми преградами.
-            </p>
-
-            <dl class="biome-specs">
-              <div class="spec-row">
-                <dt>Препятствия мира</dt>
-                <dd id="biome-obstacles">Газон, деревянные ящики (1 и 2 касания), садовая лоза поверх фишек, разрастающийся сорняк</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Ящик-шуфлятка</dt>
-                <dd id="biome-drawer">Резной дубовый ящик с цветочной резьбой</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Редкие животные</dt>
-                <dd id="biome-animals">Альпака, павлин (распускает хвост по нажатию)</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Редкие постройки</dt>
-                <dd id="biome-buildings">Старая обсерватория, беседка с качелями</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
       </div>
-    </section>
-
-    <!-- Boosters & Combinations -->
-    <section id="mechanics" class="section section-mechanics">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Бонусы и цепные сочетания</h2>
-          <p class="section-lead">
-            Во всех биомах работают три базовых бонуса в тематическом оформлении. Смешивайте соседние бонусы между собой для усиленного эффекта.
-          </p>
-        </div>
-
-        <div class="boosters-row">
-          <article class="booster-card">
-            <img src="assets/gems/booster_rocket_h.webp" alt="Ракета-пчела" width="112" height="112" loading="lazy">
-            <div>
-              <h3>Ракета</h3>
-              <p class="booster-recipe">4 одинаковые фишки в линию</p>
-              <p>Пролетает через весь ряд или столбец в зависимости от направления и расчищает препятствия по пути.</p>
-            </div>
-          </article>
-
-          <article class="booster-card">
-            <img src="assets/gems/booster_bomb.webp" alt="Бомба" width="112" height="112" loading="lazy">
-            <div>
-              <h3>Бомба</h3>
-              <p class="booster-recipe">5 фишек в форме Г или Т</p>
-              <p>Взрывает область 3 × 3 клетки, снимая слой прочности с ящиков, лозы и газона вокруг.</p>
-            </div>
-          </article>
-
-          <article class="booster-card">
-            <img src="assets/gems/booster_multiball_bees.webp" alt="Мультишар" width="112" height="112" loading="lazy">
-            <div>
-              <h3>Мультишар</h3>
-              <p class="booster-recipe">5 одинаковых фишек по прямой</p>
-              <p>При обмене с цветной фишкой уничтожает все камешки этого цвета на поле. При тапе выбирает самый частый цвет.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="combo-lab">
-          <div class="combo-lab-head">
-            <h3>Лаборатория сочетаний</h3>
-            <p>Выберите два бонуса, чтобы посмотреть результат их слияния на поле:</p>
-          </div>
-          <div class="combo-picker">
-            <fieldset class="combo-group">
-              <legend>Первый бонус</legend>
-              <div class="combo-buttons" data-slot="first">
-                <button type="button" class="combo-btn is-selected" data-val="rocket">Ракета</button>
-                <button type="button" class="combo-btn" data-val="bomb">Бомба</button>
-                <button type="button" class="combo-btn" data-val="multi">Мультишар</button>
-              </div>
-            </fieldset>
-            <span class="combo-plus" aria-hidden="true">+</span>
-            <fieldset class="combo-group">
-              <legend>Второй бонус</legend>
-              <div class="combo-buttons" data-slot="second">
-                <button type="button" class="combo-btn" data-val="rocket">Ракета</button>
-                <button type="button" class="combo-btn is-selected" data-val="bomb">Бомба</button>
-                <button type="button" class="combo-btn" data-val="multi">Мультишар</button>
-              </div>
-            </fieldset>
-          </div>
-          <div class="combo-result" aria-live="polite">
-            <strong id="combo-title">Ракета + Бомба</strong>
-            <p id="combo-desc">Очищает сразу три ряда и три столбца крестом от точки слияния.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Shuflyatki Drawers & Cozy Meadow -->
-    <section id="shuflyatki" class="section section-drawers">
-      <div class="container drawers-grid">
-        <div class="drawers-cabinet">
-          <h2 class="section-title">Выдвижные шуфлятки и «Умный дроп»</h2>
-          <p class="section-lead">
-            Вместо шаблонных сундуков награды прячутся в резных выдвижных ящичках. Нажмите на любой ящик, чтобы заглянуть внутрь.
-          </p>
-
-          <div class="cabinet-list">
-            <div class="cabinet-drawer is-open">
-              <button type="button" class="drawer-trigger" aria-expanded="true" aria-controls="drawer-card">
-                <span class="drawer-label">Карточная шуфлятка</span>
-                <span class="drawer-knob" aria-hidden="true"></span>
-              </button>
-              <div id="drawer-card" class="drawer-content">
-                <p>Ждёт на тропинке карты биома. Открывается один раз при достижении отметки и приносит серебро и тактический инструмент («Молоток» или «Перчатку»).</p>
-              </div>
-            </div>
-
-            <div class="cabinet-drawer">
-              <button type="button" class="drawer-trigger" aria-expanded="false" aria-controls="drawer-star">
-                <span class="drawer-label">Звёздная шуфлятка</span>
-                <span class="drawer-knob" aria-hidden="true"></span>
-              </button>
-              <div id="drawer-star" class="drawer-content" hidden>
-                <p>Находится на звёздной дорожке биома. Считаются только впервые заработанные звёзды. Внутри серебро, тактические инструменты и шанс получить редкий трофей для лужайки.</p>
-              </div>
-            </div>
-
-            <div class="cabinet-drawer">
-              <button type="button" class="drawer-trigger" aria-expanded="false" aria-controls="drawer-boss">
-                <span class="drawer-label">Босс-шуфлятка</span>
-                <span class="drawer-knob" aria-hidden="true"></span>
-              </button>
-              <div id="drawer-boss" class="drawer-content" hidden>
-                <p>Выдаётся за переходные босс-уровни (уровни 6, 12, 25 и далее). Содержит 100% гарантию нового редкого животного или постройки текущего биома без дубликатов.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="meadow-card">
-          <div class="meadow-card-header">
-            <img src="assets/ui/icon_meadow.webp" alt="" width="56" height="56" loading="lazy">
-            <h3>Уютная лужайка</h3>
-          </div>
-          <p>
-            Помимо головоломок, в игре есть своя интерактивная усадьба. Обустройство носит строго декоративный характер и не даёт бонусов на поле Match-3, поэтому баланс уровней остаётся честным.
-          </p>
-          <ul class="meadow-list">
-            <li>Возводите домики, мельницы, колодцы, заборы и кормушки.</li>
-            <li>Меняйте визуальные стили построек в любой момент.</li>
-            <li>Заселяйте лужайку животными, которые гуляют и реагируют на нажатия.</li>
-            <li>Серебро идёт на «Молоток», «Перчатку» и доп. ходы; отдельная валюта развивает усадьбу.</li>
-          </ul>
-          <div class="tools-strip">
-            <div class="tool-chip">
-              <img src="assets/ui/icon_hammer.webp" alt="" width="36" height="36" loading="lazy">
-              <span>Молоток</span>
-            </div>
-            <div class="tool-chip">
-              <img src="assets/ui/icon_glove.webp" alt="" width="36" height="36" loading="lazy">
-              <span>Перчатка</span>
-            </div>
-            <div class="tool-chip">
-              <img src="assets/ui/icon_silver.webp" alt="" width="36" height="36" loading="lazy">
-              <span>Серебро</span>
-            </div>
-            <div class="tool-chip">
-              <img src="assets/ui/icon_star_full.webp" alt="" width="36" height="36" loading="lazy">
-              <span>Звёзды биома</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Roadmap & Download -->
-    <section id="download" class="section section-download">
-      <div class="container download-panel">
-        <div class="download-copy">
-          <h2 class="section-title">Этапы разработки и сборка Android</h2>
-          <p class="section-lead">
-            Проект разрабатывается на Godot 4 (GDScript) под портретный экран Android без доната. Первую играбельную сборку уже можно установить и проверить на телефоне.
-          </p>
-
-          <ol class="roadmap-list">
-            <li class="roadmap-item is-current">
-              <strong data-release-roadmap>Актуальная сборка:</strong> Луга с обновлённым балансом уровней, фоновой музыкой и звуковыми эффектами (SFX), новой иконкой приложения, переходными боссами и стартовым подарком для лужайки.
-            </li>
-            <li class="roadmap-item">
-              <strong>Первая публичная версия (MVP):</strong> по 100 уровней в каждом из четырёх биомов (400 уровней всего) и полная прогрессия переходов.
-            </li>
-            <li class="roadmap-item">
-              <strong>Полная версия:</strong> по 200 уровней в каждом биоме (800 всего) и комбинированные головоломки после 120 уровня.
-            </li>
-          </ol>
-        </div>
-
-        <div class="download-box">
-          <div class="download-box-head">
-            <img src="assets/ui/app_icon.png" alt="Иконка приложения Шуфлятки" width="64" height="64" loading="lazy" class="app-icon-img">
-            <div>
-              <h3 data-release-heading>Шуфлятки</h3>
-              <p class="download-meta" data-release-meta>APK для Android · Godot 4 · Портретный режим</p>
-            </div>
-          </div>
-          <a
-            class="btn btn-primary btn-block"
-            href="https://github.com/Vovan251297/shuflyadki-match3-godot/releases/latest"
-            data-release-link="card"
-          >
-            Скачать последнюю версию APK
-          </a>
-          <a
-            class="btn btn-outline btn-block"
-            href="https://github.com/Vovan251297/shuflyadki-match3-godot"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Исходный код и GDD на GitHub
-          </a>
-          <p class="download-hint">
-            Для установки APK на Android может потребоваться разрешить установку из неизвестных источников.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/ui/logo_shuflyatki.webp" alt="Шуфлятки" width="128" height="46" loading="lazy">
-        <p>Казуальная игра «три в ряд» на Godot 4. Сделано с любовью к уютным деталям.</p>
-      </div>
-      <nav class="footer-links" aria-label="Ссылки проекта">
-        <a href="https://github.com/Vovan251297/shuflyadki-match3-godot" target="_blank" rel="noopener noreferrer">Репозиторий GitHub</a>
-        <a href="https://github.com/Vovan251297/shuflyadki-match3-godot/releases" target="_blank" rel="noopener noreferrer">Релизы APK</a>
-        <a href="https://github.com/Vovan251297/shuflyadki-match3-godot/tree/master/docs/gdd" target="_blank" rel="noopener noreferrer">Дизайн-документы (GDD)</a>
-      </nav>
     </div>
-  </footer>
+  </main>
 
   <script src="app.js" defer></script>
 </body>
