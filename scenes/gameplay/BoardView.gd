@@ -251,7 +251,16 @@ class BoardOverlay extends Control:
 	func _draw_vine(cell_origin: Vector2, cs: float) -> void:
 		var vine_tex := UiTheme.load_tex("res://assets/obstacles/meadows_vine.webp")
 		if vine_tex != null:
-			draw_texture_rect(vine_tex, Rect2(cell_origin, Vector2(cs, cs)), false)
+			var frame_rect := Rect2(cell_origin, Vector2(cs, cs)).grow(-cs * 0.03)
+			BoardView._stroke_round_rect(self, frame_rect, Color(0.08, 0.24, 0.06, 0.72), cs * 0.12, maxf(7.0, cs * 0.095))
+			BoardView._stroke_round_rect(self, frame_rect, Color(0.28, 0.64, 0.18, 0.58), cs * 0.12, maxf(3.5, cs * 0.048))
+			var pad_out: float = cs * 0.07
+			var outer_rect := Rect2(cell_origin - Vector2(pad_out, pad_out), Vector2(cs + pad_out * 2.0, cs + pad_out * 2.0))
+			var inset: float = cs * 0.045
+			var inner_rect := Rect2(cell_origin + Vector2(inset, inset), Vector2(cs - inset * 2.0, cs - inset * 2.0))
+			draw_texture_rect(vine_tex, Rect2(outer_rect.position + Vector2(0.0, 2.5), outer_rect.size), false, Color(0.04, 0.12, 0.03, 0.55))
+			draw_texture_rect(vine_tex, inner_rect, false, Color(0.86, 1.0, 0.78, 0.94))
+			draw_texture_rect(vine_tex, outer_rect, false, Color(1.0, 1.04, 0.94, 1.0))
 			return
 		var dark := Color(0.18, 0.48, 0.18, 1.0)
 		var light := Color(0.32, 0.70, 0.26, 1.0)
@@ -1458,13 +1467,13 @@ func _perform_super_booster(tool_id: String, pos: Vector2i) -> void:
 	var affected: Array = res.get("cells", [])
 	match tool_id:
 		"super_cross":
-			_play_super_cross_fx(pos, affected)
+			await _play_super_cross_fx(pos, affected)
 		"super_bomb_5x5":
-			_play_super_bomb_fx(pos)
+			await _play_super_bomb_fx(pos, affected)
 		"super_swarm":
 			await _play_super_swarm_fx(pos, affected)
-			if not is_inside_tree():
-				return
+	if not is_inside_tree():
+		return
 
 	_rebuild_all_pieces()
 	_backdrop_layer.queue_redraw()
@@ -1475,15 +1484,34 @@ func _perform_super_booster(tool_id: String, pos: Vector2i) -> void:
 func _play_super_cross_fx(center: Vector2i, affected: Array) -> void:
 	if _fx_layer == null:
 		return
-	_trigger_board_shake(8.0, 0.22)
-	AudioManager.play_sfx_id("rocket")
 	var center_px := _cell_pixel_center(center)
-	_spawn_starburst_fx(center_px, cell_size * 2.8, Color(1.0, 0.96, 0.72, 1.0))
-	_spawn_sparkle_burst(center_px, 18)
-	# Beams/flashes along 3 rows + 3 cols.
+	# Phase 1 (0.00s -> 0.22s, charge-up at center_px)
+	AudioManager.play_sfx_id("multiball", 1.15, -4.0)
+	_spawn_starburst_fx(center_px, cell_size * 2.4, Color(1.0, 0.96, 0.72, 1.0))
+	_spawn_sparkle_burst(center_px, 16)
+	var charge_tw := create_tween()
+	charge_tw.tween_interval(0.22)
+	await charge_tw.finished
+	if not is_inside_tree():
+		return
+	# Phase 2 (0.22s -> 0.72s, 3x3 cross beams + staggered bee/rocket SFX + outward cell pop wave)
+	_trigger_board_shake(8.0, 0.30)
+	AudioManager.play_sfx_id("rocket", 0.90, -1.5)
+	AudioManager.play_sfx_id("bee", 0.92, -2.5)
+	var volley_tw := create_tween()
+	volley_tw.tween_interval(0.11)
+	volley_tw.tween_callback(func() -> void:
+		if is_inside_tree():
+			AudioManager.play_sfx_id("bee", 1.06, -2.5)
+	)
+	volley_tw.tween_interval(0.11)
+	volley_tw.tween_callback(func() -> void:
+		if is_inside_tree():
+			AudioManager.play_sfx_id("bee", 1.20, -2.5)
+	)
 	for dy in range(-1, 2):
 		var row: int = center.y + dy
-		if row < 0 or row >= model.rows:
+		if row < 0 or model == null or row >= model.rows:
 			continue
 		var y: float = _cell_pixel_center(Vector2i(0, row)).y
 		var beam := ColorRect.new()
@@ -1492,13 +1520,16 @@ func _play_super_cross_fx(center: Vector2i, affected: Array) -> void:
 		beam.size = Vector2(cell_size * float(model.cols) + 24.0, cell_size * 0.55)
 		beam.position = Vector2(grid_origin.x - 12.0, y - beam.size.y * 0.5)
 		_fx_layer.add_child(beam)
+		var delay := 0.07 if dy != 0 else 0.0
 		var btw := beam.create_tween()
-		btw.tween_property(beam, "color:a", 0.85, 0.05)
-		btw.tween_property(beam, "color:a", 0.0, 0.28)
+		btw.tween_interval(delay)
+		btw.tween_property(beam, "color:a", 0.85, 0.10)
+		btw.tween_interval(0.22)
+		btw.tween_property(beam, "color:a", 0.0, 0.30)
 		btw.tween_callback(beam.queue_free)
 	for dx in range(-1, 2):
 		var col: int = center.x + dx
-		if col < 0 or col >= model.cols:
+		if col < 0 or model == null or col >= model.cols:
 			continue
 		var x: float = _cell_pixel_center(Vector2i(col, 0)).x
 		var beam := ColorRect.new()
@@ -1507,48 +1538,107 @@ func _play_super_cross_fx(center: Vector2i, affected: Array) -> void:
 		beam.size = Vector2(cell_size * 0.55, cell_size * float(model.rows) + 24.0)
 		beam.position = Vector2(x - beam.size.x * 0.5, grid_origin.y - 12.0)
 		_fx_layer.add_child(beam)
+		var delay := 0.07 if dx != 0 else 0.0
 		var btw := beam.create_tween()
-		btw.tween_property(beam, "color:a", 0.85, 0.05)
-		btw.tween_property(beam, "color:a", 0.0, 0.28)
+		btw.tween_interval(delay)
+		btw.tween_property(beam, "color:a", 0.85, 0.10)
+		btw.tween_interval(0.22)
+		btw.tween_property(beam, "color:a", 0.0, 0.30)
 		btw.tween_callback(beam.queue_free)
-	# Flashes on affected cells (sparse to avoid overload).
-	var flash_step := maxi(1, int(affected.size() / 18))
-	var idx := 0
 	for v in affected:
 		if not (v is Vector2i):
 			continue
-		if idx % flash_step != 0:
-			idx += 1
-			continue
-		idx += 1
 		var p: Vector2i = v as Vector2i
-		_spawn_starburst_fx(_cell_pixel_center(p), cell_size * 0.9, Color(1.0, 0.95, 0.70, 0.9))
+		var dist: int = maxi(absi(p.x - center.x), absi(p.y - center.y))
+		var pop_tw := create_tween()
+		pop_tw.tween_interval(float(dist) * 0.055)
+		pop_tw.tween_callback(func() -> void:
+			if not is_inside_tree():
+				return
+			_pop_cleared_piece_at(p)
+			_spawn_starburst_fx(_cell_pixel_center(p), cell_size * 0.85, Color(1.0, 0.95, 0.70, 0.88))
+		)
+	# Phase 3
+	var end_tw := create_tween()
+	end_tw.tween_interval(0.72)
+	await end_tw.finished
 
 
-func _play_super_bomb_fx(center: Vector2i) -> void:
-	AudioManager.play_sfx_id("bomb")
+func _play_super_bomb_fx(center: Vector2i, affected: Array = []) -> void:
+	if _fx_layer == null:
+		return
 	var center_px := _cell_pixel_center(center)
+	# Phase 1 (0.00s -> 0.32s, fuse charge-up at center_px)
+	AudioManager.play_sfx_id("multiball", 0.80, -5.0)
+	var bomb_tex := UiTheme.load_tex("res://assets/gems/booster_bomb.webp")
+	if bomb_tex != null:
+		var bomb_visual := TextureRect.new()
+		bomb_visual.texture = bomb_tex
+		bomb_visual.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		bomb_visual.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		bomb_visual.custom_minimum_size = Vector2(cell_size * 1.15, cell_size * 1.15)
+		bomb_visual.size = Vector2(cell_size * 1.15, cell_size * 1.15)
+		bomb_visual.position = center_px - bomb_visual.size * 0.5
+		bomb_visual.pivot_offset = bomb_visual.size * 0.5
+		bomb_visual.scale = Vector2(0.65, 0.65)
+		bomb_visual.modulate = Color(1.5, 1.15, 0.75, 1.0)
+		bomb_visual.z_index = 20
+		bomb_visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_fx_layer.add_child(bomb_visual)
+		var bomb_tw := bomb_visual.create_tween()
+		bomb_tw.tween_property(bomb_visual, "scale", Vector2(1.48, 1.48), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		bomb_tw.tween_property(bomb_visual, "scale", Vector2(0.85, 0.85), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		bomb_tw.tween_callback(bomb_visual.queue_free)
+	else:
+		_spawn_starburst_fx(center_px, cell_size * 1.6, Color(1.0, 0.88, 0.45, 1.0))
+	var charge_tw := create_tween()
+	charge_tw.tween_interval(0.32)
+	await charge_tw.finished
+	if not is_inside_tree():
+		return
+	# Phase 2 (0.32s -> 0.78s, detonation + ring-by-ring 5x5 blast wave)
+	AudioManager.play_sfx_id("bomb", 0.88, 0.0)
 	_spawn_bomb_detonation_fx(center_px, 2)
-	_spawn_starburst_fx(center_px, cell_size * 3.8, Color(1.0, 0.88, 0.45, 1.0))
-	_spawn_sparkle_burst(center_px, 24)
-	# Extra ring flashes around 5x5 area.
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
-			if absi(dx) != 2 and absi(dy) != 2:
-				continue
-			var p := Vector2i(center.x + dx, center.y + dy)
-			if model != null and model.in_bounds(p):
+	_spawn_starburst_fx(center_px, cell_size * 4.0, Color(1.0, 0.88, 0.45, 1.0))
+	_spawn_sparkle_burst(center_px, 26)
+	var boom_tw := create_tween()
+	boom_tw.tween_interval(0.16)
+	boom_tw.tween_callback(func() -> void:
+		if is_inside_tree():
+			AudioManager.play_sfx_id("bomb", 0.76, -3.5)
+	)
+	_pop_cleared_piece_at(center)
+	for v in affected:
+		if not (v is Vector2i):
+			continue
+		var p: Vector2i = v as Vector2i
+		if p == center:
+			continue
+		var ring_dist: int = maxi(absi(p.x - center.x), absi(p.y - center.y))
+		var delay: float = float(ring_dist) * 0.09
+		var pop_tw := create_tween()
+		pop_tw.tween_interval(delay)
+		pop_tw.tween_callback(func() -> void:
+			if not is_inside_tree():
+				return
+			_pop_cleared_piece_at(p)
+			if ring_dist >= 2:
 				_spawn_starburst_fx(_cell_pixel_center(p), cell_size * 0.95, Color(1.0, 0.82, 0.40, 0.85))
+		)
+	# Phase 3
+	var end_tw := create_tween()
+	end_tw.tween_interval(0.62)
+	await end_tw.finished
 
 
 func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 	if _fx_layer == null:
 		return
-	_trigger_board_shake(5.0, 0.16)
-	AudioManager.play_sfx_id("bee")
 	var origin := _cell_pixel_center(center)
-	_spawn_starburst_fx(origin, cell_size * 1.6, Color(1.0, 0.92, 0.55, 1.0))
-	_spawn_sparkle_burst(origin, 12)
+	_trigger_board_shake(5.0, 0.22)
+	AudioManager.play_sfx_id("multiball", 1.05, -3.5)
+	_spawn_starburst_fx(origin, cell_size * 1.8, Color(1.0, 0.92, 0.55, 1.0))
+	_spawn_sparkle_burst(origin, 14)
 
 	# Limit bees for performance.
 	var targets: Array[Vector2i] = []
@@ -1562,7 +1652,7 @@ func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 			flight_targets.append(t)
 	if flight_targets.is_empty():
 		flight_targets = targets.duplicate()
-	var max_bees := mini(8, flight_targets.size())
+	var max_bees := mini(10, flight_targets.size())
 	var step := 1
 	if flight_targets.size() > max_bees and max_bees > 0:
 		step = int(ceil(float(flight_targets.size()) / float(max_bees)))
@@ -1570,7 +1660,6 @@ func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 	var bees: Array[BumblebeeFlyer] = []
 	var tw := create_tween()
 	tw.set_parallel(true)
-	var idx := 0
 	var launched := 0
 	for i in range(flight_targets.size()):
 		if i % step != 0:
@@ -1585,14 +1674,23 @@ func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 		bee.flight_angle = (target_px - origin).angle()
 		bee.buzz_strength = 1.0
 		bee.lift_height = 0.2
+		bee.visible = false
+		bee.set_trail_emitting(false)
 		_fx_layer.add_child(bee)
 		_active_bees.append(bee)
 		bees.append(bee)
-		bee.set_trail_emitting(true)
 
 		var mid := (origin + target_px) * 0.5 + Vector2(randf_range(-40.0, 40.0), randf_range(-70.0, -20.0))
-		var dur := 0.18 + float(launched) * 0.02
-		var delay := float(launched) * 0.03
+		var delay := 0.14 + float(launched) * 0.075
+		var dur := 0.36 + float(launched % 3) * 0.04
+		var launch_idx := launched
+		tw.tween_callback(func() -> void:
+			if not is_inside_tree() or not is_instance_valid(bee):
+				return
+			bee.visible = true
+			bee.set_trail_emitting(true)
+			AudioManager.play_sfx_id("bee", clampf(0.90 + float(launch_idx) * 0.045, 0.90, 1.32), -2.5)
+		).set_delay(delay)
 		var fly_step: Callable = func(t: float) -> void:
 			if not is_instance_valid(bee):
 				return
@@ -1602,23 +1700,25 @@ func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 			bee.position = pos_now
 			if tangent.length_squared() > 0.01:
 				bee.flight_angle = tangent.angle()
-		tw.tween_method(fly_step, 0.0, 1.0, dur).set_delay(delay).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_method(fly_step, 0.0, 1.0, dur).set_delay(delay).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tw.tween_callback(func() -> void:
-			if is_instance_valid(bee):
-				bee.set_trail_emitting(false)
-				_spawn_starburst_fx(target_px, cell_size * 0.75, Color(1.0, 0.92, 0.60, 0.9))
+			if not is_instance_valid(bee):
+				return
+			bee.set_trail_emitting(false)
+			_spawn_starburst_fx(target_px, cell_size * 0.85, Color(1.0, 0.92, 0.60, 0.9))
+			_pop_cleared_piece_at(target)
+			if is_inside_tree():
+				AudioManager.play_sfx_id("match", clampf(1.0 + float(launch_idx) * 0.05, 1.0, 1.45), -4.0)
 		).set_delay(delay + dur)
 		launched += 1
-		idx += 1
 
 	var wait_tw := create_tween()
-	wait_tw.tween_interval(0.28 + float(max_bees) * 0.03)
+	wait_tw.tween_interval(0.14 + float(maxi(1, launched)) * 0.075 + 0.48)
 	await wait_tw.finished
 	for bee in bees:
 		if bee != null and is_instance_valid(bee):
 			bee.queue_free()
 	_clear_active_bees()
-
 
 func _perform_hammer(pos: Vector2i) -> void:
 	if model == null:

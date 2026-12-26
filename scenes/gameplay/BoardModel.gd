@@ -1626,8 +1626,8 @@ func compute_stars() -> int:
 	var stars := 1
 	if level != null:
 		var total_moves: int = maxi(1, level.moves)
-		var two_star_moves: int = maxi(2, ceili(float(total_moves) * 0.15))
-		var three_star_moves: int = maxi(5, ceili(float(total_moves) * 0.35))
+		var two_star_moves: int = maxi(5, ceili(float(total_moves) * 0.25))
+		var three_star_moves: int = maxi(9, ceili(float(total_moves) * 0.45))
 		if moves_left >= two_star_moves:
 			stars = 2
 		if moves_left >= three_star_moves:

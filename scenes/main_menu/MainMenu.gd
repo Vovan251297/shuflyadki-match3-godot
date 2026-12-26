@@ -104,7 +104,7 @@ func _build_main_layout() -> void:
 
 	var version := Label.new()
 	version.name = "VersionLabel"
-	version.text = "v0.5.1 • Godot 4.7"
+	version.text = "v0.5.2 • Godot 4.7"
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiTheme.style_label(version, 24, Color(0.99, 0.96, 0.88, 0.72), 4, Color(0.20, 0.12, 0.06, 0.45))
 	version_pill.add_child(version)
