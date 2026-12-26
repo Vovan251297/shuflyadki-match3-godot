@@ -1114,6 +1114,43 @@ def run_pipeline(qa_dir: Path | None = None) -> None:
     se_w = stars_empty_rgba.shape[1]
     emit_rgba("level_select/star_mini_empty.webp", finalize_centered_square(stars_empty_rgba[:, int(se_w * 0.355) : int(se_w * 0.645)].copy(), canvas_size=64, fit_ratio=0.90))
 
+    # 8. Reward Drawers (5 RGBA WebP)
+    cab_closed = bleed_rgb_edges(magenta_flood(load_rgb("reward_drawers/cabinet_closed.jpg")), passes=4)
+    cab_open = bleed_rgb_edges(magenta_flood(load_rgb("reward_drawers/cabinet_open.jpg")), passes=4)
+    union_fg = (cab_closed[..., 3] > 0) | (cab_open[..., 3] > 0)
+    ys, xs = np.nonzero(union_fg)
+    if len(ys) > 0:
+        y0, y1 = int(ys.min()), int(ys.max()) + 1
+        x0, x1 = int(xs.min()), int(xs.max()) + 1
+        cab_closed = cab_closed[y0:y1, x0:x1].copy()
+        cab_open = cab_open[y0:y1, x0:x1].copy()
+    max_side = 768
+    pad = 4
+    inner_max = max_side - 2 * pad
+    ch, cw = cab_closed.shape[:2]
+    if max(cw, ch) > inner_max:
+        scale = inner_max / max(cw, ch)
+        nw = max(1, int(round(cw * scale)))
+        nh = max(1, int(round(ch * scale)))
+        cab_closed = resize_premultiplied_rgba(cab_closed, nw, nh)
+        cab_open = resize_premultiplied_rgba(cab_open, nw, nh)
+    cab_closed = bleed_rgb_edges(pad_rgba(cab_closed, 4), passes=3)
+    cab_open = bleed_rgb_edges(pad_rgba(cab_open, 4), passes=3)
+    emit_rgba("ui/drawers/cabinet_closed.webp", cab_closed)
+    emit_rgba("ui/drawers/cabinet_open.webp", cab_open)
+
+    drawers_rgb = load_rgb("reward_drawers/sheet_drawer_icons.jpg")
+    d_rows, d_cols = find_gap_bands(drawers_rgb, expected_rows=1, expected_cols=3)
+    for c_idx, rel_out in [
+        (0, "ui/drawers/drawer_common.webp"),
+        (1, "ui/drawers/drawer_star.webp"),
+        (2, "ui/drawers/drawer_boss.webp"),
+    ]:
+        y0, y1 = d_rows[0]
+        x0, x1 = d_cols[c_idx]
+        rgba = magenta_flood(drawers_rgb[y0:y1, x0:x1])
+        emit_rgba(rel_out, finalize_max_side(rgba, max_side=256, pad=4))
+
     if qa_dir is not None:
         render_qa_contact_sheets(qa_items, qa_dir)
 

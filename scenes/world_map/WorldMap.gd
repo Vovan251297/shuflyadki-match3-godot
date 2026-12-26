@@ -3,6 +3,12 @@ extends Control
 const BIOME_SELECT_PATH := "res://scenes/world_map/BiomeSelect.tscn"
 const MEADOW_PATH := "res://scenes/meadow/MeadowScene.tscn"
 const GAMEPLAY_PATH := "res://scenes/gameplay/GameplayScene.tscn"
+const DRAWER_OPEN_POPUP_SCRIPT := preload("res://scenes/common/DrawerOpenPopup.gd")
+const DRAWER_TIER_ICON_PATHS := {
+	"common": "res://assets/ui/drawers/drawer_common.webp",
+	"star": "res://assets/ui/drawers/drawer_star.webp",
+	"boss": "res://assets/ui/drawers/drawer_boss.webp",
+}
 
 const DEFAULT_LEVEL_COUNT := 200
 const LEVELS_PER_PAGE := 25
@@ -17,19 +23,19 @@ const BIOME_NAMES := {
 
 const TRACK_MILESTONES := [
 	{ "stars": 10, "title": "Стартовый запас", "reward_text": "+60 серебра", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false },
-	{ "stars": 25, "title": "Шуфлятка мастера", "reward_text": "+1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
+	{ "stars": 25, "title": "Шувлядка мастера", "reward_text": "+1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
 	{ "stars": 45, "title": "Набор фермера", "reward_text": "+1 Перчатка, +40 декора", "silver": 0, "decor": 40, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
 	{ "stars": 70, "title": "Луговая шкатулка", "reward_text": "+100 серебра", "silver": 100, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false },
-	{ "stars": 100, "title": "Супер-Шуфлятка I", "reward_text": "+1 Супер-крест, +120 серебра", "silver": 120, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 100, "title": "Супер-Шувлядка I", "reward_text": "+1 Супер-крест, +120 серебра", "silver": 120, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 130, "title": "Садовый запас", "reward_text": "+1 Молоток, +60 декора", "silver": 0, "decor": 60, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 165, "title": "Звёздная шуфлятка", "reward_text": "+120 серебра, +1 Перчатка", "silver": 120, "decor": 0, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 200, "title": "Супер-Шуфлятка II", "reward_text": "+1 Мега-бомба, +150 серебра", "silver": 150, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 165, "title": "Звёздная шувлядка", "reward_text": "+120 серебра, +1 Перчатка", "silver": 120, "decor": 0, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
+	{ "stars": 200, "title": "Супер-Шувлядка II", "reward_text": "+1 Мега-бомба, +150 серебра", "silver": 150, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 250, "title": "Путь в Джунгли", "reward_text": "Открывает Биом 2: Джунгли! +150 серебра", "silver": 150, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 2, "is_super": false },
-	{ "stars": 300, "title": "Супер-Шуфлятка III", "reward_text": "+1 Пчелиный рой, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 300, "title": "Супер-Шувлядка III", "reward_text": "+1 Пчелиный рой, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 350, "title": "Набор садовода", "reward_text": "+1 Молоток, +100 серебра", "silver": 100, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 400, "title": "Супер-Шуфлятка IV", "reward_text": "+1 Супер-крест, +180 серебра", "silver": 180, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 400, "title": "Супер-Шувлядка IV", "reward_text": "+1 Супер-крест, +180 серебра", "silver": 180, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 450, "title": "Золотой урожай", "reward_text": "+200 серебра, +100 декора, +1 Перчатка", "silver": 200, "decor": 100, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 500, "title": "Супер-Шуфлятка V", "reward_text": "+1 Мега-бомба, +200 серебра", "silver": 200, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
+	{ "stars": 500, "title": "Супер-Шувлядка V", "reward_text": "+1 Мега-бомба, +200 серебра", "silver": 200, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
 	{ "stars": 540, "title": "Главный трофей Лугов", "reward_text": "Главный трофей Лугов, +250 серебра, +250 декора", "silver": 250, "decor": 250, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": true },
 ]
 
@@ -1399,8 +1405,15 @@ func _make_track_row(milestone: Dictionary, idx: int, total_count: int, claimed:
 	hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(hbox)
 
-	var icon := UiTheme.make_icon_rect(_resolve_milestone_icon(milestone), 64)
+	var tier := _resolve_milestone_tier(milestone)
+	var icon := TextureRect.new()
+	icon.name = "DrawerIcon"
+	icon.texture = UiTheme.load_tex(str(DRAWER_TIER_ICON_PATHS.get(tier, DRAWER_TIER_ICON_PATHS["common"])))
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(82.0, 74.0)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hbox.add_child(icon)
 
 	var info := VBoxContainer.new()
@@ -1488,6 +1501,28 @@ func _make_track_row(milestone: Dictionary, idx: int, total_count: int, claimed:
 	return row
 
 
+func _resolve_milestone_tier(milestone: Dictionary) -> String:
+	if int(milestone.get("unlock_biome", 0)) > 0 or int(milestone.get("stars", 0)) >= 500:
+		return "boss"
+	if bool(milestone.get("is_super", false)):
+		return "star"
+	return "common"
+
+
+func _build_milestone_reward_lines(milestone: Dictionary) -> Array[String]:
+	var lines: Array[String] = []
+	var raw := str(milestone.get("reward_text", "")).strip_edges()
+	if raw == "":
+		return lines
+	for part in raw.split(","):
+		var clean := part.strip_edges()
+		if clean != "":
+			lines.append(clean)
+	if lines.is_empty():
+		lines.append(raw)
+	return lines
+
+
 func _on_claim_pressed(milestone: Dictionary) -> void:
 	var claimed := GameManager.claim_track_reward(
 		_biome_id,
@@ -1500,10 +1535,17 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 	)
 	if not claimed:
 		return
-	AudioManager.play_sfx_id("drawer_open")
-	SettingsManager.vibrate_light()
 	_refresh_track_modal()
 	_refresh_hud()
+	var popup: CanvasLayer = DRAWER_OPEN_POPUP_SCRIPT.new()
+	add_child(popup)
+	var title_text := str(milestone.get("title", "Награда получена"))
+	var reward_lines := _build_milestone_reward_lines(milestone)
+	var tier := _resolve_milestone_tier(milestone)
+	popup.show_reward(title_text, reward_lines, tier, func() -> void:
+		_refresh_track_modal()
+		_refresh_hud()
+	)
 
 
 func _build_shop_modal() -> void:

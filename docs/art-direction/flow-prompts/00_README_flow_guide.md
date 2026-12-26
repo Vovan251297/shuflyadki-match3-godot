@@ -1,6 +1,6 @@
 # Руководство по генерации графики в Google Flow (Nano Banana Pro)
 
-Все старые черновики и концепты из `docs/art-direction/ui-concepts/` полностью очищены. Вся графика проекта **«Шуфлятки»** (Godot 4.7, `1080×1920`) генерируется заново с нуля по единой **цепочке референсов (Bootstrap Chain)** от **двух единственных стартовых эталонов**:
+Все старые черновики и концепты из `docs/art-direction/ui-concepts/` полностью очищены. Вся графика проекта **«Шувлядки»** (Godot 4.7, `1080×1920`) генерируется заново с нуля по единой **цепочке референсов (Bootstrap Chain)** от **двух единственных стартовых эталонов**:
 
 - `assets/ui/backgrounds/card_biome_2_jungle.jpg` *(готово `[x]`)*
 - `assets/ui/backgrounds/card_biome_3_winter.jpg` *(готово `[x]`)*
@@ -75,7 +75,7 @@
 | [ ] | `btn_green.png` | `16:9` | Зелёная кнопка в деревянной раме | [`03_ui_kit_and_logo.md`](03_ui_kit_and_logo.md) |
 | [ ] | `btn_cream.png` | `16:9` | Кремовая кнопка в деревянной раме | [`03_ui_kit_and_logo.md`](03_ui_kit_and_logo.md) |
 | [ ] | `btn_octagon.png` | `1:1` | Универсальный деревянный восьмиугольник | [`03_ui_kit_and_logo.md`](03_ui_kit_and_logo.md) |
-| [ ] | `logo_shuflyatki.png` | `16:9` | Логотип «Шуфлятки» | [`03_ui_kit_and_logo.md`](03_ui_kit_and_logo.md) |
+| [ ] | `logo_shuflyatki.png` | `16:9` | Логотип «Шувлядки» | [`03_ui_kit_and_logo.md`](03_ui_kit_and_logo.md) |
 | [ ] | `sheet_ui_icons.png` | `1:1` | `icon_star_full.png`, `icon_star_empty.png`, `icon_lock.png`, `icon_silver.png`, `icon_hammer.png`, `icon_glove.png`, `icon_meadow.png` | [`03_ui_kit_and_logo.md`](03_ui_kit_and_logo.md) |
 | [ ] | `sheet_gems_5_colors.png` | `1:1` | `gem_0_red_circle.png`, `gem_1_blue_stone.png`, `gem_2_yellow_hex.png`, `gem_3_green_tri.png`, `gem_5_orange_square.png` *(цветные природные камешки)* | [`04_gems_and_boosters_1x1.md`](04_gems_and_boosters_1x1.md) |
 | [ ] | `gem_4_purple_diamond.png` | `1:1` | Фиолетовый природный камушек-ромб (хромакей **`#00FF00`**!) | [`04_gems_and_boosters_1x1.md`](04_gems_and_boosters_1x1.md) |

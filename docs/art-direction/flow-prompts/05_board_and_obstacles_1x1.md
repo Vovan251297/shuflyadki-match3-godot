@@ -20,7 +20,7 @@ Keep both tile surfaces calm, matte, and low-contrast so colorful gems placed on
 
 ---
 
-## 2. Модульная рамка доски и ручка шуфлятки (сетка 2×2)
+## 2. Модульная рамка доски и ручка шувлядки (сетка 2×2)
 
 - **Целевые файлы:** `sheet_meadows_board_frame.png` -> Python-скрипт нарежет сетку `2×2` в `meadows_frame_straight.png`, `meadows_frame_corner_outer.png`, `meadows_frame_corner_inner.png`, `meadows_drawer_handle.png`
 - **Формат кадра (Aspect Ratio):** `1:1`
@@ -32,7 +32,7 @@ Cleanly aligned 2x2 sprite sheet grid of 4 modular oak-wood game board frame pie
 Top Left: seamless straight horizontal tileable segment of a chamfered warm golden-oak wood border rail with subtle ink wood-grain lines.
 Top Right: outer rounded 90-degree top-left corner piece of the exact same warm oak wood border rail.
 Bottom Left: inner cutout 90-degree corner piece of the exact same warm oak wood border rail for board holes and notches.
-Bottom Right: carved warm oak-wood and brushed brass pull-out drawer handle ("shuflyatka" pull) for the bottom edge of the wooden board.
+Bottom Right: carved warm oak-wood and brushed brass pull-out drawer handle ("shuvlyadka" pull) for the bottom edge of the wooden board.
 Strictly NO leaves, NO flowers, NO text, and NO grid lines. Isolated on a flat solid pure magenta chroma-key background (#FF00FF), completely uniform #FF00FF background from edge to edge, NO checkerboard pattern, NO transparency grid, NO cast shadow on the background, generous ~15% empty #FF00FF margin around each object.
 ```
 

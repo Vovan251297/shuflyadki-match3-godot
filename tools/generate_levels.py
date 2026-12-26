@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedural Match-3 level generator for Shuflyatki (Godot 4).
+"""Procedural Match-3 level generator for Shuvlyadki (Godot 4).
 
 Generates JSON level files compatible with scenes/gameplay/LevelData.gd:
 - Protects handcrafted levels in LOCKED_LEVELS (default: 1..5).
@@ -815,7 +815,7 @@ def render_ascii(level: Dict) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Match-3 JSON levels for Shuflyatki.")
+    parser = argparse.ArgumentParser(description="Generate Match-3 JSON levels for Shuvlyadki.")
     parser.add_argument("--biome", type=int, default=1, help="Biome ID (default: 1)")
     parser.add_argument("--seed", type=int, default=202604, help="Random seed (default: 202604)")
     parser.add_argument("--from", dest="start_id", type=int, default=1, help="First level ID (default: 1)")

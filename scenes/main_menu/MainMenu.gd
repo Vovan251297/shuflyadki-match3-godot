@@ -207,7 +207,7 @@ func _build_about_modal() -> void:
 
 	var info := Label.new()
 	info.name = "Info"
-	info.text = "«Шуфлятки» — уютная казуальная игра «три в ряд».\n\nВерсия: 0.1.0 (Прототип)\nАвтор: VSDev\nДвижок: Godot 4 (GDScript)\n\nБез жизней, таймеров ожидания и внутриигровых покупок."
+	info.text = "«Шувлядки» — уютная казуальная игра «три в ряд».\n\nВерсия: 0.1.0 (Прототип)\nАвтор: VSDev\nДвижок: Godot 4 (GDScript)\n\nБез жизней, таймеров ожидания и внутриигровых покупок."
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTheme.style_label(info, 30, UiTheme.COL_TEXT_DARK)

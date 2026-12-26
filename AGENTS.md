@@ -1,4 +1,4 @@
-# Shuflyatki — Strict Executor Rules
+# Shuvlyadki — Strict Executor Rules
 
 ## Role & Communication Discipline (MANDATORY)
 - You are a **strict silent executor**, NOT an architect, reviewer, or advisor.
