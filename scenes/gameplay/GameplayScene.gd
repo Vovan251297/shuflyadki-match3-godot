@@ -52,6 +52,23 @@ func _ready() -> void:
 	_start_regular_level(biome_id, level_id)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _super_popup != null and _super_popup.visible:
+			_close_super_popup()
+			_refresh_toolbar()
+		elif _pause_modal.has("overlay") and (_pause_modal["overlay"] as Control).visible:
+			_on_resume_pressed()
+		elif _win_modal.has("overlay") and (_win_modal["overlay"] as Control).visible:
+			_on_back_to_map_pressed()
+		elif _lose_modal.has("overlay") and (_lose_modal["overlay"] as Control).visible:
+			_on_back_to_map_pressed()
+		elif _board_view != null and _board_view.active_tool != "":
+			_on_cancel_tool_pressed()
+		else:
+			_on_pause_pressed()
+
+
 func _build_ui() -> void:
 	_bg_tex = TextureRect.new()
 	_bg_tex.name = "BgImage"
@@ -479,28 +496,28 @@ func _build_modals() -> void:
 
 	var resume_btn := Button.new()
 	resume_btn.text = "Продолжить"
-	resume_btn.custom_minimum_size = Vector2(440.0, 106.0)
+	resume_btn.custom_minimum_size = Vector2(540.0, 144.0)
 	resume_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	resume_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(resume_btn, true, 34)
+	UiTheme.style_button(resume_btn, true, 46)
 	resume_btn.pressed.connect(_on_resume_pressed)
 	pause_content.add_child(resume_btn)
 
 	var restart_btn := Button.new()
 	restart_btn.text = "Начать заново"
-	restart_btn.custom_minimum_size = Vector2(420.0, 128.0)
+	restart_btn.custom_minimum_size = Vector2(540.0, 144.0)
 	restart_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	restart_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(restart_btn, false, 32)
+	UiTheme.style_button(restart_btn, false, 44)
 	restart_btn.pressed.connect(_on_restart_pressed)
 	pause_content.add_child(restart_btn)
 
 	var map_btn := Button.new()
-	map_btn.text = "← На карту"
-	map_btn.custom_minimum_size = Vector2(420.0, 128.0)
+	map_btn.custom_minimum_size = Vector2(540.0, 144.0)
 	map_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	map_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(map_btn, false, 32)
+	UiTheme.style_button(map_btn, false, 44)
+	UiTheme.attach_back_label(map_btn, "На карту", false, 44)
 	map_btn.pressed.connect(_on_back_to_map_pressed)
 	pause_content.add_child(map_btn)
 
@@ -662,11 +679,11 @@ func _show_missing_level_state(biome_id: int, _level_id: int) -> void:
 	content.add_child(msg)
 
 	var back_btn := Button.new()
-	back_btn.text = "← На карту"
 	back_btn.custom_minimum_size = Vector2(440.0, 106.0)
 	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back_btn.focus_mode = Control.FOCUS_NONE
 	UiTheme.style_button(back_btn, true, 34)
+	UiTheme.attach_back_label(back_btn, "На карту", true, 34)
 	back_btn.pressed.connect(_on_back_to_map_pressed)
 	content.add_child(back_btn)
 
@@ -1507,11 +1524,11 @@ func _on_level_won(result: Dictionary) -> void:
 	content.add_child(replay_btn)
 
 	var map_btn := Button.new()
-	map_btn.text = "← На карту"
 	map_btn.custom_minimum_size = Vector2(420.0, 128.0)
 	map_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	map_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(map_btn, false, 32)
+	UiTheme.style_button(map_btn, false, 36)
+	UiTheme.attach_back_label(map_btn, "На карту", false, 36)
 	map_btn.pressed.connect(_on_back_to_map_pressed)
 	content.add_child(map_btn)
 
@@ -1577,11 +1594,11 @@ func _on_level_lost() -> void:
 	content.add_child(retry_btn)
 
 	var map_btn := Button.new()
-	map_btn.text = "← На карту"
 	map_btn.custom_minimum_size = Vector2(420.0, 128.0)
 	map_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	map_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(map_btn, false, 32)
+	UiTheme.style_button(map_btn, false, 36)
+	UiTheme.attach_back_label(map_btn, "На карту", false, 36)
 	map_btn.pressed.connect(_on_back_to_map_pressed)
 	content.add_child(map_btn)
 

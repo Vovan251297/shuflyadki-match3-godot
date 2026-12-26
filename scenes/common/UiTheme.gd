@@ -581,6 +581,8 @@ static func style_octagon_button(btn: Button, font_size: int = 40) -> void:
 class _ChevronIcon extends Control:
 	var direction: int = -1
 	var icon_size: float = 28.0
+	var ink_color: Color = Color(0.26, 0.14, 0.06, 1.0)
+	var bevel_color: Color = Color(0.99, 0.91, 0.72, 0.55)
 
 	func _draw() -> void:
 		var c: Vector2 = size * 0.5
@@ -593,18 +595,16 @@ class _ChevronIcon extends Control:
 		var stroke: float = maxf(5.5, icon_size * 0.24)
 		var cap_r: float = stroke * 0.5
 		var bevel_off := Vector2(0.0, 2.0)
-		var bevel_col := Color(0.99, 0.91, 0.72, 0.55)
-		var ink_col := Color(0.26, 0.14, 0.06, 1.0)
-		draw_line(p_top + bevel_off, p_tip + bevel_off, bevel_col, stroke, true)
-		draw_line(p_tip + bevel_off, p_bot + bevel_off, bevel_col, stroke, true)
-		draw_circle(p_top + bevel_off, cap_r, bevel_col)
-		draw_circle(p_tip + bevel_off, cap_r, bevel_col)
-		draw_circle(p_bot + bevel_off, cap_r, bevel_col)
-		draw_line(p_top, p_tip, ink_col, stroke, true)
-		draw_line(p_tip, p_bot, ink_col, stroke, true)
-		draw_circle(p_top, cap_r, ink_col)
-		draw_circle(p_tip, cap_r, ink_col)
-		draw_circle(p_bot, cap_r, ink_col)
+		draw_line(p_top + bevel_off, p_tip + bevel_off, bevel_color, stroke, true)
+		draw_line(p_tip + bevel_off, p_bot + bevel_off, bevel_color, stroke, true)
+		draw_circle(p_top + bevel_off, cap_r, bevel_color)
+		draw_circle(p_tip + bevel_off, cap_r, bevel_color)
+		draw_circle(p_bot + bevel_off, cap_r, bevel_color)
+		draw_line(p_top, p_tip, ink_color, stroke, true)
+		draw_line(p_tip, p_bot, ink_color, stroke, true)
+		draw_circle(p_top, cap_r, ink_color)
+		draw_circle(p_tip, cap_r, ink_color)
+		draw_circle(p_bot, cap_r, ink_color)
 
 
 static func attach_chevron_icon(btn: Button, direction: int = -1, icon_size: float = 28.0) -> void:
@@ -621,6 +621,52 @@ static func attach_chevron_icon(btn: Button, direction: int = -1, icon_size: flo
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	btn.add_child(icon)
+
+
+static func attach_back_label(btn: Button, label_text: String, is_primary: bool = false, font_size: int = 44) -> void:
+	if btn == null:
+		return
+	btn.text = ""
+	var existing := btn.get_node_or_null("BackLabelRow")
+	if existing != null:
+		existing.queue_free()
+
+	var row := HBoxContainer.new()
+	row.name = "BackLabelRow"
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(row)
+
+	var chevron := _ChevronIcon.new()
+	chevron.name = "BackChevron"
+	chevron.direction = -1
+	chevron.icon_size = clampf(float(font_size) * 0.68, 22.0, 34.0)
+	chevron.custom_minimum_size = Vector2(chevron.icon_size * 0.9, chevron.icon_size * 1.1)
+	chevron.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if is_primary:
+		chevron.ink_color = Color(0.99, 0.92, 0.67, 1.0)
+		chevron.bevel_color = Color(0.24, 0.14, 0.05, 0.90)
+	else:
+		chevron.ink_color = Color(0.26, 0.14, 0.06, 1.0)
+		chevron.bevel_color = Color(0.99, 0.91, 0.72, 0.55)
+	row.add_child(chevron)
+
+	var lbl := Label.new()
+	lbl.name = "BackText"
+	lbl.text = label_text
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bf: Font = get_button_font()
+	if bf != null:
+		lbl.add_theme_font_override("font", bf)
+	if is_primary:
+		style_label(lbl, font_size, Color(0.99, 0.92, 0.67, 1.0), 6, Color(0.24, 0.14, 0.05, 0.96))
+	else:
+		style_label(lbl, font_size, Color(0.26, 0.14, 0.06, 1.0), 1, Color(0.99, 0.91, 0.74, 0.38))
+	row.add_child(lbl)
 
 
 static func make_wood_plaque_panel(tex_path: String = PATH_BTN_CREAM, pad_h: float = 48.0, pad_v: float = 12.0) -> StyleBox:

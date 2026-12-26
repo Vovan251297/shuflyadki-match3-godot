@@ -8,6 +8,11 @@ func _ready() -> void:
 	_build_ui()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_on_back_pressed()
+
+
 func _build_ui() -> void:
 	var bg := TextureRect.new()
 	bg.name = "Background"
@@ -52,7 +57,7 @@ func _build_top_bar(parent: VBoxContainer) -> void:
 
 	var back := Button.new()
 	back.name = "BackButton"
-	UiTheme.style_back_button(back, 96.0)
+	UiTheme.style_back_button(back, 144.0)
 	back.pressed.connect(_on_back_pressed)
 	top.add_child(back)
 

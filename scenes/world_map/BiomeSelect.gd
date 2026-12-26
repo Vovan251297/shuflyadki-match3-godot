@@ -186,6 +186,8 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if _drag_active:
 			_cancel_deck_drag()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_on_back_pressed()
 
 
 func _build_top_bar() -> void:
@@ -198,7 +200,7 @@ func _build_top_bar() -> void:
 	var back_btn := Button.new()
 	back_btn.name = "BackButton"
 	back_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UiTheme.style_back_button(back_btn, 112.0)
+	UiTheme.style_back_button(back_btn, 144.0)
 	back_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	back_btn.pressed.connect(_on_back_pressed)
 	_top_bar.add_child(back_btn)
@@ -599,12 +601,12 @@ func _position_header_and_dots() -> void:
 	var metrics := _card_layout_metrics()
 	var view_w := float(metrics.get("view_w", _view_size().x))
 	var view_h := float(metrics.get("view_h", _view_size().y))
-	var card_y := float(metrics.get("card_y", _safe_top + 116.0))
+	var card_y := float(metrics.get("card_y", _safe_top + 148.0))
 	var card_h := float(metrics.get("card_h", CARD_HEIGHT))
 
 	if _top_bar != null:
 		_top_bar.position = Vector2(_safe_left, _safe_top)
-		_top_bar.size = Vector2(maxf(1.0, view_w - _safe_left - _safe_right), 112.0)
+		_top_bar.size = Vector2(maxf(1.0, view_w - _safe_left - _safe_right), 144.0)
 
 	if _dots_box != null:
 		var dots_y := card_y + card_h + 26.0
@@ -626,7 +628,7 @@ func _card_layout_metrics() -> Dictionary:
 	var view := _view_size()
 	var view_w := view.x
 	var view_h := view.y
-	var avail_top := _safe_top + 116.0
+	var avail_top := _safe_top + 148.0
 	var avail_bottom := view_h - _safe_bottom - 56.0
 	var avail_h := maxf(1200.0, avail_bottom - avail_top)
 	var card_h := clampf(avail_h * 0.94, CARD_HEIGHT, 1920.0)

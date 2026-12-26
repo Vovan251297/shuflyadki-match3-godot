@@ -36,6 +36,7 @@ var selected_level_id: int = 1
 
 
 func _ready() -> void:
+	get_tree().quit_on_go_back = false
 	load_game()
 
 

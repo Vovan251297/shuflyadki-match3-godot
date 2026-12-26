@@ -56,6 +56,7 @@ var _tab_buttons: Array[Button] = []
 var _drawer_grid: GridContainer
 
 var _track_overlay: Control
+var _track_scroll: ScrollContainer
 var _track_list: VBoxContainer
 var _track_progress_fill: Control
 var _track_progress_label: Label
@@ -83,6 +84,16 @@ func _ready() -> void:
 	GameManager.biome_stars_changed.connect(_on_biome_stars_changed)
 	GameManager.biome_unlocked.connect(_on_biome_unlocked)
 	_refresh_hud()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _track_overlay != null and _track_overlay.visible:
+			_close_track_modal()
+		elif _shop_overlay != null and _shop_overlay.visible:
+			_close_shop_modal()
+		else:
+			_on_back_to_biomes()
 
 
 func _resolve_selected_biome_id() -> int:
@@ -174,11 +185,11 @@ func _build_unavailable_state() -> void:
 	vbox.add_child(message)
 
 	var back_btn := Button.new()
-	back_btn.text = "← К выбору биома"
 	back_btn.custom_minimum_size = Vector2(440.0, 106.0)
 	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back_btn.focus_mode = Control.FOCUS_NONE
 	UiTheme.style_button(back_btn, true, 34)
+	UiTheme.attach_back_label(back_btn, "К выбору биома", true, 34)
 	back_btn.pressed.connect(_on_back_to_biomes)
 	vbox.add_child(back_btn)
 
@@ -227,29 +238,29 @@ func _build_ui() -> void:
 func _build_header(parent: VBoxContainer) -> void:
 	var header := HBoxContainer.new()
 	header.name = "Header"
-	header.custom_minimum_size = Vector2(0.0, 128.0)
+	header.custom_minimum_size = Vector2(0.0, 152.0)
 	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_theme_constant_override("separation", 12)
 	parent.add_child(header)
 
 	var left_slot := Control.new()
 	left_slot.name = "LeftSlot"
-	left_slot.custom_minimum_size = Vector2(152.0, 128.0)
+	left_slot.custom_minimum_size = Vector2(204.0, 152.0)
 	left_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(left_slot)
 
 	var back_btn := Button.new()
 	back_btn.name = "BackButton"
-	back_btn.size = Vector2(112.0, 112.0)
-	back_btn.position = Vector2(0.0, 0.0)
-	UiTheme.style_back_button(back_btn, 112.0)
+	back_btn.size = Vector2(144.0, 144.0)
+	back_btn.position = Vector2(0.0, 4.0)
+	UiTheme.style_back_button(back_btn, 144.0)
 	back_btn.pressed.connect(_on_back_to_biomes)
 	left_slot.add_child(back_btn)
 
 	var center := Control.new()
 	center.name = "BannerCenter"
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.custom_minimum_size = Vector2(0.0, 128.0)
+	center.custom_minimum_size = Vector2(0.0, 152.0)
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(center)
 
@@ -314,20 +325,20 @@ func _build_header(parent: VBoxContainer) -> void:
 
 	var right_slot := Control.new()
 	right_slot.name = "RightSlot"
-	right_slot.custom_minimum_size = Vector2(152.0, 128.0)
+	right_slot.custom_minimum_size = Vector2(204.0, 152.0)
 	right_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(right_slot)
 
 	_stars_button = Button.new()
 	_stars_button.name = "StarsButton"
 	_stars_button.text = ""
-	_stars_button.custom_minimum_size = Vector2(152.0, 80.0)
-	_stars_button.position = Vector2(0.0, 16.0)
-	_stars_button.size = Vector2(152.0, 80.0)
+	_stars_button.custom_minimum_size = Vector2(204.0, 114.0)
+	_stars_button.position = Vector2(0.0, 19.0)
+	_stars_button.size = Vector2(204.0, 114.0)
 	_stars_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_stars_button.focus_mode = Control.FOCUS_NONE
 	_stars_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	UiTheme.style_nav_button(_stars_button, 30, false)
+	UiTheme.style_nav_button(_stars_button, 38, false)
 	_stars_button.pressed.connect(_open_track_modal)
 	right_slot.add_child(_stars_button)
 
@@ -336,14 +347,14 @@ func _build_header(parent: VBoxContainer) -> void:
 	stars_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stars_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	stars_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	stars_row.add_theme_constant_override("separation", 8)
+	stars_row.add_theme_constant_override("separation", 10)
 	_stars_button.add_child(stars_row)
 
 	var star_icon := TextureRect.new()
 	star_icon.texture = UiTheme.load_tex("res://assets/level_select/star_mini_full.webp")
 	star_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	star_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	star_icon.custom_minimum_size = Vector2(28.0, 28.0)
+	star_icon.custom_minimum_size = Vector2(40.0, 40.0)
 	star_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stars_row.add_child(star_icon)
 
@@ -355,7 +366,7 @@ func _build_header(parent: VBoxContainer) -> void:
 	var stars_font := UiTheme.get_button_font()
 	if stars_font != null:
 		_stars_label.add_theme_font_override("font", stars_font)
-	_stars_label.add_theme_font_size_override("font_size", 30)
+	_stars_label.add_theme_font_size_override("font_size", 38)
 	_stars_label.add_theme_color_override("font_color", Color("#42240F"))
 	stars_row.add_child(_stars_label)
 
@@ -853,7 +864,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	meadow_btn.custom_minimum_size = Vector2(450.0, 138.0)
 	meadow_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meadow_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(meadow_btn, false, 36)
+	UiTheme.style_button(meadow_btn, false, 50)
 	meadow_btn.pressed.connect(_on_open_meadow)
 	bottom.add_child(meadow_btn)
 
@@ -862,7 +873,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	meadow_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	meadow_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	meadow_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	meadow_row.add_theme_constant_override("separation", 12)
+	meadow_row.add_theme_constant_override("separation", 14)
 	meadow_btn.add_child(meadow_row)
 
 	var meadow_icon := TextureRect.new()
@@ -870,7 +881,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	meadow_icon.texture = UiTheme.get_icon("meadow")
 	meadow_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	meadow_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	meadow_icon.custom_minimum_size = Vector2(48.0, 48.0)
+	meadow_icon.custom_minimum_size = Vector2(62.0, 62.0)
 	meadow_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meadow_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	meadow_row.add_child(meadow_icon)
@@ -883,7 +894,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	var nav_font := UiTheme.get_button_font()
 	if nav_font != null:
 		meadow_label.add_theme_font_override("font", nav_font)
-	meadow_label.add_theme_font_size_override("font_size", 36)
+	meadow_label.add_theme_font_size_override("font_size", 50)
 	meadow_label.add_theme_color_override("font_color", Color("#42240F"))
 	meadow_row.add_child(meadow_label)
 
@@ -893,7 +904,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_btn.custom_minimum_size = Vector2(450.0, 138.0)
 	shop_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shop_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(shop_btn, false, 36)
+	UiTheme.style_button(shop_btn, false, 50)
 	shop_btn.pressed.connect(_open_shop_modal)
 	bottom.add_child(shop_btn)
 
@@ -902,7 +913,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shop_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shop_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	shop_row.add_theme_constant_override("separation", 12)
+	shop_row.add_theme_constant_override("separation", 14)
 	shop_btn.add_child(shop_row)
 
 	var shop_icon := TextureRect.new()
@@ -910,7 +921,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_icon.texture = UiTheme.get_icon("hammer")
 	shop_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shop_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	shop_icon.custom_minimum_size = Vector2(48.0, 48.0)
+	shop_icon.custom_minimum_size = Vector2(62.0, 62.0)
 	shop_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shop_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shop_row.add_child(shop_icon)
@@ -922,7 +933,7 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if nav_font != null:
 		shop_label.add_theme_font_override("font", nav_font)
-	shop_label.add_theme_font_size_override("font_size", 36)
+	shop_label.add_theme_font_size_override("font_size", 50)
 	shop_label.add_theme_color_override("font_color", Color("#42240F"))
 	shop_row.add_child(shop_label)
 
@@ -1191,14 +1202,17 @@ func _build_track_modal() -> void:
 	scroll.name = "TrackScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.scroll_deadzone = 12
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.custom_minimum_size = Vector2(820.0, 760.0)
 	root_vbox.add_child(scroll)
+	_track_scroll = scroll
 
 	_track_list = VBoxContainer.new()
 	_track_list.name = "TrackList"
 	_track_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_track_list.mouse_filter = Control.MOUSE_FILTER_PASS
 	_track_list.add_theme_constant_override("separation", 16)
 	scroll.add_child(_track_list)
 
@@ -1216,6 +1230,8 @@ func _build_track_modal() -> void:
 func _open_track_modal() -> void:
 	AudioManager.play_sfx_id("drawer_open")
 	_refresh_track_modal()
+	if _track_scroll != null:
+		_track_scroll.scroll_vertical = 0
 	UiTheme.open_modal(_track_overlay)
 
 
@@ -1356,6 +1372,7 @@ func _make_track_row(milestone: Dictionary, idx: int, total_count: int, claimed:
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	card.custom_minimum_size = Vector2(0.0, 126.0)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bubble_tex := UiTheme.load_tex("res://assets/reward_track/reward_card_bubble.webp")
 	if bubble_tex != null:
 		var bsb := StyleBoxTexture.new()
@@ -1424,6 +1441,7 @@ func _make_track_row(milestone: Dictionary, idx: int, total_count: int, claimed:
 		claim.custom_minimum_size = Vector2(160.0, 78.0)
 		claim.focus_mode = Control.FOCUS_NONE
 		claim.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		claim.mouse_filter = Control.MOUSE_FILTER_PASS
 		claim.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var gold_path := "res://assets/reward_track/btn_gold.webp"
 		claim.add_theme_stylebox_override("normal", _make_texture_style(gold_path))
