@@ -10,3 +10,7 @@ builds/
 *.aab
 .DS_Store
 Thumbs.db
+animals/
+Arrange_buildings_on_map_*.jpg
+Arrange_buildings_on_map_*.jpg.import
+__pycache__/

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/meadow/biomes/MeadowBiome1.gd" id="1_biome1"]
+
+[node name="MeadowBiome1" type="Node2D"]
+script = ExtResource("1_biome1")

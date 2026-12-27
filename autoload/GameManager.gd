@@ -1,15 +1,23 @@
 extends Node
 
 const DEFAULT_SILVER: int = 100
-const DEFAULT_DECOR_CURRENCY: int = 50
+const DEFAULT_DECOR_CURRENCY: int = 40
 const MEADOW_GIFT_BIOME_ID: int = 1
-const MEADOW_GIFT_ID: String = "sheep"
+const MEADOW_GIFT_ID: String = "pushelepen"
 const MEADOW_GIFT_LEVEL_ID: int = 3
 const BOSS_INTERVAL: int = 25
 const DEFAULT_SILVER_PER_NEW_STAR: int = 10
-const DEFAULT_DECOR_PER_NEW_STAR: int = 8
+const DEFAULT_DECOR_PER_NEW_STAR: int = 7
 const BOSS_FIRST_CLEAR_SILVER: int = 100
-const BOSS_FIRST_CLEAR_DECOR: int = 40
+const BOSS_FIRST_CLEAR_DECOR: int = 50
+const LEGACY_CREATURE_ID_MAP := { "florik": "umerchik", "sapun": "sonechka", "rosik": "fufachka" }
+const BIOME_RARE_BUILDING_POOLS := {
+	1: [
+		"cafe:0", "cafe:1", "cafe:2",
+		"wonder_plaza:0", "wonder_plaza:1", "wonder_plaza:2",
+		"bathhouse:0", "bathhouse:1", "bathhouse:2",
+	],
+}
 
 signal currencies_changed(silver: int, decor_currency: int)
 signal booster_count_changed(booster_id: String, new_count: int)
@@ -27,6 +35,7 @@ var biome_stars: Dictionary = { 1: 0, 2: 0, 3: 0, 4: 0 }
 var claimed_track_rewards: Dictionary = { 1: [], 2: [], 3: [], 4: [] }
 var claimed_map_drawers: Dictionary = { 1: [], 2: [], 3: [], 4: [] }
 var rare_trophies: Dictionary = { 1: [], 2: [], 3: [], 4: [] }
+var last_claimed_rare_building: Dictionary = {}
 var meadow_gift_received: bool = false
 var meadow_tutorial_completed: bool = false
 var pending_meadow_gift: String = ""
@@ -80,9 +89,10 @@ func is_track_reward_claimed(biome_id: int, milestone_stars: int) -> bool:
 	return false
 
 
-func claim_track_reward(biome_id: int, milestone_stars: int, silver_reward: int = 0, decor_reward: int = 0, booster_id: String = "", booster_count: int = 0, unlock_next_biome_id: int = 0) -> bool:
+func claim_track_reward(biome_id: int, milestone_stars: int, silver_reward: int = 0, decor_reward: int = 0, booster_id: String = "", booster_count: int = 0, unlock_next_biome_id: int = 0, rare_slot_pool: String = "", unlock_creature_id: String = "") -> bool:
 	if get_biome_stars(biome_id) < milestone_stars or is_track_reward_claimed(biome_id, milestone_stars):
 		return false
+	last_claimed_rare_building = {}
 	var claimed: Array = claimed_track_rewards.get(biome_id, [])
 	claimed.append(milestone_stars)
 	claimed_track_rewards[biome_id] = claimed
@@ -101,6 +111,11 @@ func claim_track_reward(biome_id: int, milestone_stars: int, silver_reward: int 
 	if unlock_next_biome_id >= 1 and not (unlock_next_biome_id in unlocked_biomes):
 		unlocked_biomes.append(unlock_next_biome_id)
 		unlocked_now = true
+	if not rare_slot_pool.is_empty():
+		var slot_filter: String = "" if rare_slot_pool == "any" else rare_slot_pool
+		last_claimed_rare_building = grant_smart_drop_rare_building(biome_id, slot_filter)
+	if not unlock_creature_id.is_empty():
+		unlock_creature_free(biome_id, unlock_creature_id)
 	save_game()
 	track_reward_claimed.emit(biome_id, milestone_stars)
 	if currencies_updated:
@@ -132,6 +147,7 @@ func record_level_victory(biome_id: int, level_id: int, raw_stars: int, bought_e
 	var boss_silver_bonus: int = 0
 	var boss_decor_bonus: int = 0
 	var boss_booster_id: String = ""
+	var boss_rare_building: Dictionary = {}
 	if new_stars > 0:
 		level_records[make_level_key(biome_id, level_id)] = earned_stars
 		recalculate_biome_stars(biome_id)
@@ -149,6 +165,7 @@ func record_level_victory(biome_id: int, level_id: int, raw_stars: int, bought_e
 		var chapter: int = int(level_id / BOSS_INTERVAL)
 		boss_booster_id = "hammer" if chapter % 2 == 1 else "glove"
 		boosters[boss_booster_id] = get_booster_count(boss_booster_id) + 1
+		boss_rare_building = grant_smart_drop_rare_building(biome_id)
 	var gift_triggered: bool = false
 	if biome_id == MEADOW_GIFT_BIOME_ID and level_id >= MEADOW_GIFT_LEVEL_ID and not meadow_gift_received:
 		_grant_starter_gift()
@@ -170,6 +187,7 @@ func record_level_victory(biome_id: int, level_id: int, raw_stars: int, bought_e
 		"boss_silver_bonus": boss_silver_bonus,
 		"boss_decor_bonus": boss_decor_bonus,
 		"boss_booster_id": boss_booster_id,
+		"boss_rare_building": boss_rare_building,
 	}
 
 
@@ -341,6 +359,72 @@ func _normalize_meadow_gift_state() -> void:
 		save_game()
 
 
+func _migrate_legacy_creature_ids() -> bool:
+	var changed: bool = false
+	for key in meadows.keys():
+		var meadow_value: Variant = meadows[key]
+		if not (meadow_value is Dictionary):
+			continue
+		var meadow: Dictionary = meadow_value
+		var animals_value: Variant = meadow.get("unlocked_animals", [])
+		if not (animals_value is Array):
+			continue
+		var animals: Array = animals_value
+		var migrated_animals: Array = []
+		var meadow_changed: bool = false
+		for item in animals:
+			if item is Dictionary:
+				var animal_id: String = str(item.get("id", ""))
+				if LEGACY_CREATURE_ID_MAP.has(animal_id):
+					var mapped_id: String = str(LEGACY_CREATURE_ID_MAP[animal_id])
+					var already_present: bool = false
+					for existing_animal in animals:
+						if existing_animal is Dictionary and str(existing_animal.get("id", "")) == mapped_id:
+							already_present = true
+							break
+					if not already_present:
+						for existing_migrated in migrated_animals:
+							if existing_migrated is Dictionary and str(existing_migrated.get("id", "")) == mapped_id:
+								already_present = true
+								break
+					meadow_changed = true
+					if already_present:
+						continue
+					var new_item: Dictionary = (item as Dictionary).duplicate(true)
+					new_item["id"] = mapped_id
+					migrated_animals.append(new_item)
+					continue
+			migrated_animals.append(item)
+		if meadow_changed:
+			meadow["unlocked_animals"] = migrated_animals
+			meadows[key] = meadow
+			changed = true
+	if is_track_reward_claimed(1, 30) and not is_track_reward_claimed(1, 450) and meadows.has("meadow_1_meadows"):
+		var m1: Dictionary = meadows["meadow_1_meadows"]
+		var m1_animals: Array = _get_meadow_animals("meadow_1_meadows").duplicate(true)
+		var fixed_animals: Array = []
+		var had_early_fufachka: bool = false
+		var has_umerchik: bool = false
+		for item in m1_animals:
+			if item is Dictionary and str((item as Dictionary).get("id", "")) == "umerchik":
+				has_umerchik = true
+		for item in m1_animals:
+			if item is Dictionary and str((item as Dictionary).get("id", "")) == "fufachka":
+				had_early_fufachka = true
+				if not has_umerchik:
+					var repl: Dictionary = (item as Dictionary).duplicate(true)
+					repl["id"] = "umerchik"
+					fixed_animals.append(repl)
+					has_umerchik = true
+				continue
+			fixed_animals.append(item)
+		if had_early_fufachka:
+			m1["unlocked_animals"] = fixed_animals
+			meadows["meadow_1_meadows"] = m1
+			changed = true
+	return changed
+
+
 func get_booster_count(booster_id: String) -> int:
 	return maxi(0, int(boosters.get(booster_id, 0)))
 
@@ -407,6 +491,330 @@ func grant_smart_drop_trophy(biome_id: int, candidate_pool: Array[String]) -> St
 	rare_trophies[biome_id] = owned
 	save_game()
 	return chosen
+
+
+func grant_smart_drop_rare_building(biome_id: int, preferred_slot_id: String = "") -> Dictionary:
+	var pool: Array = BIOME_RARE_BUILDING_POOLS.get(biome_id, [])
+	if pool.is_empty():
+		return {}
+	var available: Array[String] = []
+	for entry in pool:
+		var key: String = str(entry)
+		if not preferred_slot_id.is_empty() and not key.begins_with("%s:" % preferred_slot_id):
+			continue
+		var parts: PackedStringArray = key.split(":")
+		if parts.size() != 2:
+			continue
+		var slot_id: String = parts[0]
+		var style_idx: int = int(parts[1])
+		var st: Dictionary = get_slot_state(biome_id, slot_id)
+		var owned: Array = st.get("owned_styles", [])
+		if not owned.has(style_idx):
+			available.append(key)
+	if available.is_empty():
+		return {}
+	var chosen: String = available.pick_random()
+	var chosen_parts: PackedStringArray = chosen.split(":")
+	var slot_id: String = chosen_parts[0]
+	var style_idx: int = int(chosen_parts[1])
+	unlock_slot_style_free(biome_id, slot_id, style_idx, true)
+	return { "slot_id": slot_id, "style_index": style_idx, "key": chosen }
+
+
+func is_creature_unlocked(biome_id: int, creature_id: String) -> bool:
+	return get_creature_count(biome_id, creature_id) > 0
+
+
+func unlock_creature_free(biome_id: int, creature_id: String) -> bool:
+	if biome_id < 1 or creature_id.is_empty() or is_creature_unlocked(biome_id, creature_id):
+		return false
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty():
+		return false
+	if not meadows.has(meadow_key) or not (meadows[meadow_key] is Dictionary):
+		meadows[meadow_key] = { "unlocked_buildings": [], "unlocked_animals": [] }
+	var meadow: Dictionary = meadows[meadow_key]
+	var animals: Array = _get_meadow_animals(meadow_key).duplicate(true)
+	animals.append({ "id": creature_id, "count": 1, "active": true })
+	meadow["unlocked_animals"] = animals
+	meadows[meadow_key] = meadow
+	save_game()
+	meadow_updated.emit(biome_id)
+	return true
+
+
+func is_creature_active(biome_id: int, creature_id: String) -> bool:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	var animals: Array = _get_meadow_animals(meadow_key)
+	for item in animals:
+		if item is Dictionary and str(item.get("id", "")) == creature_id:
+			return bool((item as Dictionary).get("active", true))
+	return false
+
+
+func set_creature_active(biome_id: int, creature_id: String, active: bool) -> bool:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	var index: int = _meadow_animal_index(meadow_key, creature_id)
+	if index < 0:
+		return false
+	var meadow: Dictionary = meadows[meadow_key]
+	var animals: Array = _get_meadow_animals(meadow_key).duplicate(true)
+	var item_value: Variant = animals[index]
+	var item: Dictionary = {}
+	if item_value is Dictionary:
+		item = (item_value as Dictionary).duplicate(true)
+	item["active"] = active
+	animals[index] = item
+	meadow["unlocked_animals"] = animals
+	meadows[meadow_key] = meadow
+	save_game()
+	meadow_updated.emit(biome_id)
+	return true
+
+
+func _get_meadow_buildings(meadow_key: String) -> Array:
+	if meadow_key.is_empty() or not meadows.has(meadow_key):
+		return []
+	var meadow_value: Variant = meadows[meadow_key]
+	if not (meadow_value is Dictionary):
+		return []
+	var meadow: Dictionary = meadow_value
+	var buildings_value: Variant = meadow.get("unlocked_buildings", [])
+	if buildings_value is Array:
+		return buildings_value
+	return []
+
+
+func _meadow_building_index(meadow_key: String, slot_id: String) -> int:
+	var buildings: Array = _get_meadow_buildings(meadow_key)
+	for i in range(buildings.size()):
+		var item: Variant = buildings[i]
+		if item is Dictionary and str(item.get("id", "")) == slot_id:
+			return i
+	return -1
+
+
+func get_meadow_state(biome_id: int) -> Dictionary:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty():
+		return {}
+	if not meadows.has(meadow_key) or not (meadows[meadow_key] is Dictionary):
+		meadows[meadow_key] = { "unlocked_buildings": [], "unlocked_animals": [] }
+		save_game()
+	return meadows[meadow_key]
+
+
+func get_slot_state(biome_id: int, slot_id: String) -> Dictionary:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty() or slot_id.is_empty():
+		return { "unlocked": false, "selected_style": -1, "owned_styles": [] }
+	var buildings: Array = _get_meadow_buildings(meadow_key)
+	var index: int = _meadow_building_index(meadow_key, slot_id)
+	if index < 0:
+		return { "unlocked": false, "selected_style": -1, "owned_styles": [] }
+	var item_value: Variant = buildings[index]
+	if not (item_value is Dictionary):
+		return { "unlocked": false, "selected_style": -1, "owned_styles": [] }
+	var item: Dictionary = item_value
+	var owned_styles: Array = []
+	var raw_owned: Variant = item.get("owned_styles", [])
+	if raw_owned is Array:
+		for s in raw_owned:
+			var style_index: int = int(s)
+			if style_index >= 0 and not owned_styles.has(style_index):
+				owned_styles.append(style_index)
+	var selected_style: int = int(item.get("selected_style", -1))
+	if owned_styles.is_empty() and selected_style >= 0:
+		owned_styles.append(selected_style)
+	if selected_style >= 0 and not owned_styles.has(selected_style):
+		owned_styles.append(selected_style)
+	var unlocked: bool = not owned_styles.is_empty()
+	return {
+		"unlocked": unlocked,
+		"selected_style": selected_style,
+		"owned_styles": owned_styles,
+	}
+
+
+func select_owned_slot_style(biome_id: int, slot_id: String, style_index: int) -> bool:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty() or slot_id.is_empty() or style_index < 0:
+		return false
+	var buildings: Array = _get_meadow_buildings(meadow_key)
+	var index: int = _meadow_building_index(meadow_key, slot_id)
+	if index < 0:
+		return false
+	var item_value: Variant = buildings[index]
+	if not (item_value is Dictionary):
+		return false
+	var item: Dictionary = (item_value as Dictionary).duplicate(true)
+	var owned_styles: Array = []
+	var raw_owned: Variant = item.get("owned_styles", [])
+	if raw_owned is Array:
+		for s in raw_owned:
+			var owned_index: int = int(s)
+			if owned_index >= 0 and not owned_styles.has(owned_index):
+				owned_styles.append(owned_index)
+	if not owned_styles.has(style_index):
+		return false
+	item["id"] = slot_id
+	item["selected_style"] = style_index
+	item["owned_styles"] = owned_styles
+	buildings[index] = item
+	var meadow: Dictionary = meadows[meadow_key]
+	meadow["unlocked_buildings"] = buildings
+	meadows[meadow_key] = meadow
+	save_game()
+	meadow_updated.emit(biome_id)
+	return true
+
+
+func unlock_slot_style_free(biome_id: int, slot_id: String, style_index: int, auto_select: bool = true) -> bool:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty() or slot_id.is_empty() or style_index < 0:
+		return false
+	if not meadows.has(meadow_key) or not (meadows[meadow_key] is Dictionary):
+		meadows[meadow_key] = { "unlocked_buildings": [], "unlocked_animals": [] }
+	var meadow: Dictionary = meadows[meadow_key]
+	var buildings: Array = _get_meadow_buildings(meadow_key)
+	var index: int = _meadow_building_index(meadow_key, slot_id)
+	var item: Dictionary = {}
+	var owned_styles: Array = []
+	var selected_style: int = -1
+	if index >= 0:
+		var item_value: Variant = buildings[index]
+		if item_value is Dictionary:
+			item = (item_value as Dictionary).duplicate(true)
+		var raw_owned: Variant = item.get("owned_styles", [])
+		if raw_owned is Array:
+			for s in raw_owned:
+				var owned_index: int = int(s)
+				if owned_index >= 0 and not owned_styles.has(owned_index):
+					owned_styles.append(owned_index)
+		selected_style = int(item.get("selected_style", -1))
+		if owned_styles.is_empty() and selected_style >= 0:
+			owned_styles.append(selected_style)
+	if not owned_styles.has(style_index):
+		owned_styles.append(style_index)
+	var was_closed: bool = selected_style < 0 or owned_styles.size() == 0
+	if auto_select or was_closed or selected_style < 0:
+		selected_style = style_index
+	item["id"] = slot_id
+	item["selected_style"] = selected_style
+	item["owned_styles"] = owned_styles
+	if index >= 0:
+		buildings[index] = item
+	else:
+		buildings.append(item)
+	meadow["unlocked_buildings"] = buildings
+	meadows[meadow_key] = meadow
+	save_game()
+	meadow_updated.emit(biome_id)
+	return true
+
+
+func buy_or_select_slot_style(biome_id: int, slot_id: String, style_index: int, cost: int) -> bool:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty() or slot_id.is_empty() or style_index < 0:
+		return false
+	if not meadows.has(meadow_key) or not (meadows[meadow_key] is Dictionary):
+		meadows[meadow_key] = { "unlocked_buildings": [], "unlocked_animals": [] }
+	var meadow: Dictionary = meadows[meadow_key]
+	var buildings: Array = _get_meadow_buildings(meadow_key)
+	var index: int = _meadow_building_index(meadow_key, slot_id)
+	var item: Dictionary = {}
+	var owned_styles: Array = []
+	var selected_style: int = -1
+	if index >= 0:
+		var item_value: Variant = buildings[index]
+		if item_value is Dictionary:
+			item = (item_value as Dictionary).duplicate(true)
+		var raw_owned: Variant = item.get("owned_styles", [])
+		if raw_owned is Array:
+			for s in raw_owned:
+				var owned_index: int = int(s)
+				if owned_index >= 0 and not owned_styles.has(owned_index):
+					owned_styles.append(owned_index)
+		selected_style = int(item.get("selected_style", -1))
+		if owned_styles.is_empty() and selected_style >= 0:
+			owned_styles.append(selected_style)
+	if owned_styles.has(style_index):
+		item["id"] = slot_id
+		item["selected_style"] = style_index
+		item["owned_styles"] = owned_styles
+		if index >= 0:
+			buildings[index] = item
+		else:
+			buildings.append(item)
+		meadow["unlocked_buildings"] = buildings
+		meadows[meadow_key] = meadow
+		save_game()
+		meadow_updated.emit(biome_id)
+		return true
+	if cost < 0 or decor_currency < cost:
+		return false
+	decor_currency -= cost
+	owned_styles.append(style_index)
+	selected_style = style_index
+	item["id"] = slot_id
+	item["selected_style"] = selected_style
+	item["owned_styles"] = owned_styles
+	if index >= 0:
+		buildings[index] = item
+	else:
+		buildings.append(item)
+	meadow["unlocked_buildings"] = buildings
+	meadows[meadow_key] = meadow
+	save_game()
+	currencies_changed.emit(silver, decor_currency)
+	meadow_updated.emit(biome_id)
+	return true
+
+
+func get_creature_count(biome_id: int, creature_id: String) -> int:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty() or creature_id.is_empty():
+		return 0
+	var animals: Array = _get_meadow_animals(meadow_key)
+	for item in animals:
+		if item is Dictionary and str(item.get("id", "")) == creature_id:
+			return maxi(0, int(item.get("count", 0)))
+	return 0
+
+
+func buy_creature(biome_id: int, creature_id: String, cost: int, max_count: int) -> bool:
+	var meadow_key: String = _meadow_key_for_biome(biome_id)
+	if meadow_key.is_empty() or creature_id.is_empty():
+		return false
+	if max_count < 0 or cost < 0:
+		return false
+	var current: int = get_creature_count(biome_id, creature_id)
+	if current >= max_count:
+		return false
+	if decor_currency < cost:
+		return false
+	if not meadows.has(meadow_key) or not (meadows[meadow_key] is Dictionary):
+		meadows[meadow_key] = { "unlocked_buildings": [], "unlocked_animals": [] }
+	var meadow: Dictionary = meadows[meadow_key]
+	var animals: Array = _get_meadow_animals(meadow_key).duplicate(true)
+	var index: int = _meadow_animal_index(meadow_key, creature_id)
+	decor_currency -= cost
+	if index >= 0:
+		var item_value: Variant = animals[index]
+		var item: Dictionary = {}
+		if item_value is Dictionary:
+			item = (item_value as Dictionary).duplicate(true)
+		item["id"] = creature_id
+		item["count"] = maxi(0, int(item.get("count", 0))) + 1
+		animals[index] = item
+	else:
+		animals.append({ "id": creature_id, "count": 1 })
+	meadow["unlocked_animals"] = animals
+	meadows[meadow_key] = meadow
+	save_game()
+	currencies_changed.emit(silver, decor_currency)
+	meadow_updated.emit(biome_id)
+	return true
 
 
 func to_dict() -> Dictionary:
@@ -521,12 +929,25 @@ func load_game() -> void:
 						if item is Dictionary:
 							var building_id: String = str(item.get("id", ""))
 							if not building_id.is_empty():
+								var selected_style: int = int(item.get("selected_style", 0))
+								var owned_styles: Array = []
+								var raw_owned: Variant = item.get("owned_styles", [])
+								if raw_owned is Array:
+									for s in raw_owned:
+										var style_index: int = int(s)
+										if style_index >= 0 and not owned_styles.has(style_index):
+											owned_styles.append(style_index)
+								if owned_styles.is_empty():
+									owned_styles.append(selected_style)
+								if selected_style >= 0 and not owned_styles.has(selected_style):
+									owned_styles.append(selected_style)
 								buildings.append({
 									"id": building_id,
-									"selected_style": int(item.get("selected_style", 0)),
+									"selected_style": selected_style,
+									"owned_styles": owned_styles,
 								})
 						elif item is String:
-							buildings.append({ "id": str(item), "selected_style": 0 })
+							buildings.append({ "id": str(item), "selected_style": 0, "owned_styles": [0] })
 				if raw_meadow.has("unlocked_animals") and raw_meadow["unlocked_animals"] is Array:
 					for item in raw_meadow["unlocked_animals"]:
 						if item is Dictionary:
@@ -535,11 +956,14 @@ func load_game() -> void:
 								animals.append({
 									"id": animal_id,
 									"count": maxi(1, int(item.get("count", 1))),
+									"active": bool(item.get("active", true)),
 								})
 						elif item is String:
-							animals.append({ "id": str(item), "count": 1 })
+							animals.append({ "id": str(item), "count": 1, "active": true })
 				meadows[key] = {
 					"unlocked_buildings": buildings,
 					"unlocked_animals": animals,
 				}
 	_normalize_meadow_gift_state()
+	if _migrate_legacy_creature_ids():
+		save_game()

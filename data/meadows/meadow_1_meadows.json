@@ -1,0 +1,573 @@
+{
+  "meadow_id": "meadow_1_meadows",
+  "biome": 1,
+  "title": "ЛУЖАЙКА · ЛУГА",
+  "world_size": [
+    2000,
+    1125
+  ],
+  "default_camera_pos": [
+    1000,
+    562
+  ],
+  "background": "res://assets/meadow/biome_1/bg_meadow_1.webp",
+  "slots": [
+    {
+      "id": "windmill",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 180,
+      "title": "Ветряная мельница",
+      "sign_label": "Мельница",
+      "pos": [
+        726,
+        352
+      ],
+      "scale": 0.87,
+      "styles": [
+        {
+          "title": "С ручьём",
+          "cost": 130,
+          "sprite": "res://assets/meadow/biome_1/windmill_0.webp"
+        },
+        {
+          "title": "Пекарня",
+          "cost": 190,
+          "sprite": "res://assets/meadow/biome_1/windmill_1.webp"
+        },
+        {
+          "title": "Кристальная",
+          "cost": 260,
+          "sprite": "res://assets/meadow/biome_1/windmill_2.webp"
+        },
+        {
+          "title": "Медный купол",
+          "cost": 340,
+          "sprite": "res://assets/meadow/biome_1/windmill_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "cottage",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 360,
+      "title": "Уютный коттедж",
+      "sign_label": "Коттедж",
+      "pos": [
+        504,
+        576
+      ],
+      "scale": 0.79,
+      "styles": [
+        {
+          "title": "С прудом кои",
+          "cost": 150,
+          "sprite": "res://assets/meadow/biome_1/cottage_0.webp"
+        },
+        {
+          "title": "Мини-гольф",
+          "cost": 220,
+          "sprite": "res://assets/meadow/biome_1/cottage_1.webp"
+        },
+        {
+          "title": "Кристальный",
+          "cost": 290,
+          "sprite": "res://assets/meadow/biome_1/cottage_2.webp"
+        },
+        {
+          "title": "Сруб и сад",
+          "cost": 360,
+          "sprite": "res://assets/meadow/biome_1/cottage_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "burrow_house",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 15,
+      "title": "Домик-нора",
+      "sign_label": "Домик",
+      "pos": [
+        449,
+        826
+      ],
+      "scale": 0.65,
+      "styles": [
+        {
+          "title": "Землянка",
+          "cost": 80,
+          "sprite": "res://assets/meadow/biome_1/burrow_house_0.webp"
+        },
+        {
+          "title": "Плетёный",
+          "cost": 120,
+          "sprite": "res://assets/meadow/biome_1/burrow_house_1.webp"
+        },
+        {
+          "title": "Грибной",
+          "cost": 170,
+          "sprite": "res://assets/meadow/biome_1/burrow_house_2.webp"
+        },
+        {
+          "title": "Лесной",
+          "cost": 230,
+          "sprite": "res://assets/meadow/biome_1/burrow_house_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "apiary",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 120,
+      "title": "Пасека",
+      "sign_label": "Пасека",
+      "pos": [
+        1545,
+        340
+      ],
+      "scale": 0.66,
+      "styles": [
+        {
+          "title": "Ульи на пнях",
+          "cost": 110,
+          "sprite": "res://assets/meadow/biome_1/apiary_0.webp"
+        },
+        {
+          "title": "Домик с лавандой",
+          "cost": 160,
+          "sprite": "res://assets/meadow/biome_1/apiary_1.webp"
+        },
+        {
+          "title": "Медовые шишки",
+          "cost": 220,
+          "sprite": "res://assets/meadow/biome_1/apiary_2.webp"
+        },
+        {
+          "title": "Цветочная арка",
+          "cost": 290,
+          "sprite": "res://assets/meadow/biome_1/apiary_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 260,
+      "title": "Смотровая башня",
+      "sign_label": "Башня",
+      "pos": [
+        1574,
+        656
+      ],
+      "scale": 1.07,
+      "styles": [
+        {
+          "title": "Дерево-вышка",
+          "cost": 140,
+          "sprite": "res://assets/meadow/biome_1/tower_0.webp"
+        },
+        {
+          "title": "Голубятня",
+          "cost": 210,
+          "sprite": "res://assets/meadow/biome_1/tower_1.webp"
+        },
+        {
+          "title": "Музыка ветра",
+          "cost": 280,
+          "sprite": "res://assets/meadow/biome_1/tower_2.webp"
+        },
+        {
+          "title": "Обсерватория",
+          "cost": 350,
+          "sprite": "res://assets/meadow/biome_1/tower_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "mailbox",
+      "category": "decor",
+      "is_rare": false,
+      "unlock_stars": 6,
+      "title": "Почтовый уголок",
+      "sign_label": "Почта",
+      "pos": [
+        724,
+        703
+      ],
+      "scale": 0.52,
+      "styles": [
+        {
+          "title": "Ящик на столбе",
+          "cost": 50,
+          "sprite": "res://assets/meadow/biome_1/mailbox_0.webp"
+        },
+        {
+          "title": "Комодик с цветком",
+          "cost": 80,
+          "sprite": "res://assets/meadow/biome_1/mailbox_1.webp"
+        },
+        {
+          "title": "Почтовый домик",
+          "cost": 120,
+          "sprite": "res://assets/meadow/biome_1/mailbox_2.webp"
+        },
+        {
+          "title": "Тумба с колокольчиком",
+          "cost": 150,
+          "sprite": "res://assets/meadow/biome_1/mailbox_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "alley_pond",
+      "category": "decor",
+      "is_rare": false,
+      "unlock_stars": 75,
+      "title": "Аллея и пруд",
+      "sign_label": "Аллея",
+      "pos": [
+        894,
+        842
+      ],
+      "scale": 0.88,
+      "styles": [
+        {
+          "title": "Ромашки",
+          "cost": 90,
+          "sprite": "res://assets/meadow/biome_1/alley_pond_0.webp"
+        },
+        {
+          "title": "Одуванчики",
+          "cost": 140,
+          "sprite": "res://assets/meadow/biome_1/alley_pond_1.webp"
+        },
+        {
+          "title": "Пруд с кувшинками",
+          "cost": 200,
+          "sprite": "res://assets/meadow/biome_1/alley_pond_2.webp"
+        },
+        {
+          "title": "Грибы и кристаллы",
+          "cost": 250,
+          "sprite": "res://assets/meadow/biome_1/alley_pond_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "rest_nook",
+      "category": "decor",
+      "is_rare": false,
+      "unlock_stars": 35,
+      "title": "Уголок отдыха",
+      "sign_label": "Отдых",
+      "pos": [
+        1297,
+        866
+      ],
+      "scale": 0.6,
+      "styles": [
+        {
+          "title": "Гнездо из сена",
+          "cost": 80,
+          "sprite": "res://assets/meadow/biome_1/rest_nook_0.webp"
+        },
+        {
+          "title": "Корзинка с подушками",
+          "cost": 130,
+          "sprite": "res://assets/meadow/biome_1/rest_nook_1.webp"
+        },
+        {
+          "title": "Пушистый гамак",
+          "cost": 180,
+          "sprite": "res://assets/meadow/biome_1/rest_nook_2.webp"
+        },
+        {
+          "title": "Шатёр-балдахин",
+          "cost": 230,
+          "sprite": "res://assets/meadow/biome_1/rest_nook_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "wonder_plaza",
+      "category": "trophy",
+      "is_rare": true,
+      "unlock_stars": 0,
+      "title": "Площадь чудес",
+      "sign_label": "Редкий трофей",
+      "pos": [
+        1134,
+        334
+      ],
+      "scale": 0.5,
+      "styles": [
+        {
+          "title": "Автомат шариков",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/wonder_plaza_0.webp"
+        },
+        {
+          "title": "Сказочная карусель",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/wonder_plaza_1.webp"
+        },
+        {
+          "title": "Музыкальная шкатулка",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/wonder_plaza_2.webp"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "category": "trophy",
+      "is_rare": true,
+      "unlock_stars": 50,
+      "title": "Поляна угощений",
+      "sign_label": "Редкий трофей",
+      "pos": [
+        946,
+        550
+      ],
+      "scale": 0.67,
+      "styles": [
+        {
+          "title": "Самовар и ягоды",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/cafe_0.webp"
+        },
+        {
+          "title": "Тележка-пекарня",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/cafe_1.webp"
+        },
+        {
+          "title": "Грибной стол",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/cafe_2.webp"
+        }
+      ]
+    },
+    {
+      "id": "bathhouse",
+      "category": "trophy",
+      "is_rare": true,
+      "unlock_stars": 0,
+      "title": "Источник и купель",
+      "sign_label": "Редкий трофей",
+      "pos": [
+        1276,
+        596
+      ],
+      "scale": 0.68,
+      "styles": [
+        {
+          "title": "Деревянная купель",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/bathhouse_0.webp"
+        },
+        {
+          "title": "Каменный источник",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/bathhouse_1.webp"
+        },
+        {
+          "title": "Ракушечная купель",
+          "cost": 0,
+          "source": "shuflyadka",
+          "sprite": "res://assets/meadow/biome_1/bathhouse_2.webp"
+        }
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "id": "pushelepen",
+      "title": "Пушелепень",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/pushelepen.webp",
+      "color": "#F2E6D0",
+      "unlock_stars": 0,
+      "walk_front": "res://assets/meadow/creatures/pushelepen_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/pushelepen_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/pushelepen_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Весёлый прыжок!"
+    },
+    {
+      "id": "umerchik",
+      "title": "Умерчик",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/umerchik.webp",
+      "color": "#7CC7C2",
+      "unlock_stars": 30,
+      "walk_front": "res://assets/meadow/creatures/umerchik_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/umerchik_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/umerchik_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": -1,
+      "walk_facing_back": -1,
+      "emote_title": "Мёртвая петля!"
+    },
+    {
+      "id": "nebus",
+      "title": "Небус",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/nebus.webp",
+      "color": "#8AC6E8",
+      "unlock_stars": 90,
+      "walk_front": "res://assets/meadow/creatures/nebus_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/nebus_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/nebus_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": 1,
+      "emote_title": "Облачный привет!"
+    },
+    {
+      "id": "sherstehod",
+      "title": "Шерстеход",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/sherstehod.webp",
+      "color": "#D6B28B",
+      "unlock_stars": 160,
+      "walk_front": "res://assets/meadow/creatures/sherstehod_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/sherstehod_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/sherstehod_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": 1,
+      "emote_title": "Пушистый отдых!"
+    },
+    {
+      "id": "pyltsehvost",
+      "title": "Пыльцехвост",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/pyltsehvost.webp",
+      "color": "#F0C954",
+      "unlock_stars": 240,
+      "walk_front": "res://assets/meadow/creatures/pyltsehvost_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/pyltsehvost_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/pyltsehvost_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": -1,
+      "walk_facing_back": -1,
+      "emote_title": "Охота за хвостом!"
+    },
+    {
+      "id": "sonechka",
+      "title": "Сапун",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/sonechka.webp",
+      "color": "#A3C7B8",
+      "unlock_stars": 330,
+      "walk_front": "res://assets/meadow/creatures/sonechka_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/sonechka_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/sonechka_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": 1,
+      "emote_title": "Сладкий зевок!"
+    },
+    {
+      "id": "fufachka",
+      "title": "Фуфачка",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/fufachka.webp",
+      "color": "#9DD3EA",
+      "unlock_stars": 450,
+      "walk_front": "res://assets/meadow/creatures/fufachka_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/fufachka_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/fufachka_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": 1,
+      "emote_title": "Плюх-блинчик!"
+    },
+    {
+      "id": "shuflyak",
+      "title": "Шуфляк",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/shuflyak.webp",
+      "color": "#E38C5B",
+      "unlock_stars": 550,
+      "walk_front": "res://assets/meadow/creatures/shuflyak_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/shuflyak_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/shuflyak_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": 1,
+      "emote_title": "Поклон путешественника!"
+    }
+  ]
+}

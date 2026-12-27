@@ -1,19 +1,33 @@
 extends Control
 
 const WORLD_MAP_PATH := "res://scenes/world_map/WorldMap.tscn"
+const BIOME_SCENES := {
+	1: "res://scenes/meadow/biomes/MeadowBiome1.tscn",
+}
+
+var _is_placeholder: bool = false
 
 
 func _ready() -> void:
+	var biome_id: int = GameManager.selected_biome_id
+	if BIOME_SCENES.has(biome_id):
+		var packed := ResourceLoader.load(str(BIOME_SCENES[biome_id])) as PackedScene
+		if packed != null:
+			mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var instance := packed.instantiate()
+			add_child(instance)
+			return
+	_is_placeholder = true
 	AudioManager.play_menu_music()
-	_build_ui()
+	_build_placeholder_ui()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _is_placeholder:
 		_on_back_pressed()
 
 
-func _build_ui() -> void:
+func _build_placeholder_ui() -> void:
 	var bg := TextureRect.new()
 	bg.name = "Background"
 	bg.texture = UiTheme.load_tex("res://assets/ui/backgrounds/card_biome_1_meadows.webp")
@@ -83,13 +97,22 @@ func _build_content(parent: VBoxContainer) -> void:
 
 	var subtitle := Label.new()
 	subtitle.name = "Subtitle"
-	subtitle.text = "Лужайка появится в одном из следующих обновлений"
+	subtitle.text = "Лужайка этого биома появится в следующих обновлениях"
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	subtitle.custom_minimum_size = Vector2(760, 0)
 	subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiTheme.style_label(subtitle, 30, Color(0.96, 0.92, 0.84, 0.92), 4, Color(0.14, 0.09, 0.05, 0.72))
 	content.add_child(subtitle)
+
+	var back_btn := Button.new()
+	back_btn.name = "BackAction"
+	back_btn.text = "Назад"
+	back_btn.custom_minimum_size = Vector2(280, 96)
+	back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	UiTheme.style_button(back_btn, true, 34)
+	back_btn.pressed.connect(_on_back_pressed)
+	content.add_child(back_btn)
 
 
 func _on_back_pressed() -> void:

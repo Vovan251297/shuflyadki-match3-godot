@@ -50,6 +50,7 @@ var _stage_sharp: TextureRect
 var _modal_center: CenterContainer
 var _modal_panel: PanelContainer
 var _tier_icon: TextureRect
+var _card_preview: TextureRect = null
 var _title_label: Label
 var _lines_box: VBoxContainer
 var _claim_btn: Button
@@ -71,6 +72,8 @@ var _pending_title: String = ""
 var _pending_lines: Array[String] = []
 var _pending_tier: String = "common"
 var _pending_callback: Callable = Callable()
+var _pending_icon_path: String = ""
+var _pending_card_path: String = ""
 var _has_pending: bool = false
 
 static var _cached_sunburst_tex: Texture2D = null
@@ -101,11 +104,13 @@ func _ready() -> void:
 		_play_intro()
 
 
-func show_reward(reward_title: String, reward_lines: Array[String], drawer_tier: String = "common", on_closed: Callable = Callable()) -> void:
+func show_reward(reward_title: String, reward_lines: Array[String], drawer_tier: String = "common", on_closed: Callable = Callable(), custom_icon_path: String = "", card_texture_path: String = "") -> void:
 	_pending_title = reward_title
 	_pending_lines = reward_lines.duplicate()
 	_pending_tier = drawer_tier
 	_pending_callback = on_closed
+	_pending_icon_path = custom_icon_path
+	_pending_card_path = card_texture_path
 	_has_pending = true
 	if is_node_ready():
 		_play_intro()
@@ -320,6 +325,16 @@ func _build_modal() -> void:
 	_tier_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(_tier_icon)
 
+	_card_preview = TextureRect.new()
+	_card_preview.name = "CardPreview"
+	_card_preview.visible = false
+	_card_preview.custom_minimum_size = Vector2(340.0, 438.0)
+	_card_preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_card_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_card_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_card_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(_card_preview)
+
 	_title_label = Label.new()
 	_title_label.name = "TitleLabel"
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -363,7 +378,7 @@ func _play_intro() -> void:
 	_halo_pulse_enabled = false
 	_on_closed = _pending_callback
 
-	_apply_reward_content(_pending_title, _pending_lines, _pending_tier)
+	_apply_reward_content(_pending_title, _pending_lines, _pending_tier, _pending_icon_path)
 	_reset_visual_state()
 
 	_seq_tween = create_tween()
@@ -414,7 +429,7 @@ func _reset_visual_state() -> void:
 	_modal_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func _apply_reward_content(reward_title: String, reward_lines: Array[String], drawer_tier: String) -> void:
+func _apply_reward_content(reward_title: String, reward_lines: Array[String], drawer_tier: String, custom_icon_path: String = "") -> void:
 	_title_label.text = reward_title
 
 	for child in _lines_box.get_children():
@@ -430,7 +445,28 @@ func _apply_reward_content(reward_title: String, reward_lines: Array[String], dr
 	var tier_key := drawer_tier
 	if not TIER_ICON_PATHS.has(tier_key):
 		tier_key = "common"
-	_tier_icon.texture = UiTheme.load_tex(str(TIER_ICON_PATHS.get(tier_key, TIER_ICON_PATHS["common"])))
+	var custom_tex: Texture2D = null
+	if custom_icon_path != "":
+		custom_tex = UiTheme.load_tex(custom_icon_path)
+	if custom_tex != null:
+		_tier_icon.texture = custom_tex
+		_tier_icon.custom_minimum_size = Vector2(220.0, 200.0)
+	else:
+		_tier_icon.texture = UiTheme.load_tex(str(TIER_ICON_PATHS.get(tier_key, TIER_ICON_PATHS["common"])))
+		_tier_icon.custom_minimum_size = Vector2(170.0, 150.0)
+
+	if not _pending_card_path.is_empty():
+		var card_tex: Texture2D = UiTheme.load_tex(_pending_card_path)
+		if card_tex != null:
+			_card_preview.texture = card_tex
+			_card_preview.visible = true
+			_tier_icon.visible = false
+		else:
+			_card_preview.visible = false
+			_tier_icon.visible = true
+	else:
+		_card_preview.visible = false
+		_tier_icon.visible = true
 
 
 func _on_cabinet_landed() -> void:

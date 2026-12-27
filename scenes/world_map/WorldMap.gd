@@ -22,22 +22,54 @@ const BIOME_NAMES := {
 }
 
 const TRACK_MILESTONES := [
-	{ "stars": 10, "title": "Стартовый запас", "reward_text": "+60 серебра", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false },
-	{ "stars": 25, "title": "Шуфлядка мастера", "reward_text": "+1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 45, "title": "Набор фермера", "reward_text": "+1 Перчатка, +40 декора", "silver": 0, "decor": 40, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 70, "title": "Луговая шкатулка", "reward_text": "+100 серебра", "silver": 100, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false },
-	{ "stars": 100, "title": "Супер-Шуфлядка I", "reward_text": "+1 Супер-крест, +120 серебра", "silver": 120, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
-	{ "stars": 130, "title": "Садовый запас", "reward_text": "+1 Молоток, +60 декора", "silver": 0, "decor": 60, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 165, "title": "Звёздная шуфлядка", "reward_text": "+120 серебра, +1 Перчатка", "silver": 120, "decor": 0, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 200, "title": "Супер-Шуфлядка II", "reward_text": "+1 Мега-бомба, +150 серебра", "silver": 150, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
-	{ "stars": 250, "title": "Путь в Джунгли", "reward_text": "Открывает Биом 2: Джунгли! +150 серебра", "silver": 150, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 2, "is_super": false },
-	{ "stars": 300, "title": "Супер-Шуфлядка III", "reward_text": "+1 Пчелиный рой, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true },
-	{ "stars": 350, "title": "Набор садовода", "reward_text": "+1 Молоток, +100 серебра", "silver": 100, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 400, "title": "Супер-Шуфлядка IV", "reward_text": "+1 Супер-крест, +180 серебра", "silver": 180, "decor": 0, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true },
-	{ "stars": 450, "title": "Золотой урожай", "reward_text": "+200 серебра, +100 декора, +1 Перчатка", "silver": 200, "decor": 100, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false },
-	{ "stars": 500, "title": "Супер-Шуфлядка V", "reward_text": "+1 Мега-бомба, +200 серебра", "silver": 200, "decor": 0, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true },
-	{ "stars": 540, "title": "Главный трофей Лугов", "reward_text": "Главный трофей Лугов, +250 серебра, +250 декора", "silver": 250, "decor": 250, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": true },
+	{ "stars": 10, "title": "Стартовый запас", "reward_text": "+60 серебра", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 25, "title": "Шуфлядка мастера", "reward_text": "+1 Молоток, +30 декора", "silver": 0, "decor": 30, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 30, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +60 серебра", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "umerchik" },
+	{ "stars": 50, "title": "Большая шкатулка", "reward_text": "Редкий сюрприз для лужайки, +1 Перчатка, +50 декора", "silver": 0, "decor": 50, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "cafe", "unlock_creature": "" },
+	{ "stars": 70, "title": "Луговая шкатулка", "reward_text": "+100 серебра, +40 декора", "silver": 100, "decor": 40, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 90, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "nebus" },
+	{ "stars": 100, "title": "Супер-Шуфлядка I", "reward_text": "+1 Супер-крест, +120 серебра, +60 декора", "silver": 120, "decor": 60, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 125, "title": "Садовый запас", "reward_text": "+1 Перчатка, +50 декора", "silver": 0, "decor": 50, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 150, "title": "Звёздная шуфлядка", "reward_text": "+120 серебра, +60 декора", "silver": 120, "decor": 60, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 160, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "sherstehod" },
+	{ "stars": 180, "title": "Луговой тайник", "reward_text": "+120 серебра, +60 декора", "silver": 120, "decor": 60, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 200, "title": "Супер-Шуфлядка II", "reward_text": "+1 Мега-бомба, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 225, "title": "Ящик фермера", "reward_text": "+1 Перчатка, +60 декора", "silver": 0, "decor": 60, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 240, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +120 серебра", "silver": 120, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "pyltsehvost" },
+	{ "stars": 250, "title": "Путь в Джунгли", "reward_text": "Открывает Биом 2: Джунгли!, +150 серебра, +70 декора", "silver": 150, "decor": 70, "booster_id": "", "booster_count": 0, "unlock_biome": 2, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 275, "title": "Набор садовода", "reward_text": "+1 Молоток, +60 декора", "silver": 0, "decor": 60, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 300, "title": "Супер-Шуфлядка III", "reward_text": "+1 Пчелиный рой, +150 серебра, +90 декора", "silver": 150, "decor": 90, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 330, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +120 серебра, +50 декора", "silver": 120, "decor": 50, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "sonechka" },
+	{ "stars": 365, "title": "Шуфлядка урожая", "reward_text": "+1 Молоток, +70 декора", "silver": 0, "decor": 70, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 400, "title": "Супер-Шуфлядка IV", "reward_text": "+1 Супер-крест, +180 серебра, +100 декора", "silver": 180, "decor": 100, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 450, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +200 серебра, +80 декора", "silver": 200, "decor": 80, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "fufachka" },
+	{ "stars": 500, "title": "Супер-Шуфлядка V", "reward_text": "+1 Мега-бомба, +200 серебра, +100 декора", "silver": 200, "decor": 100, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 550, "title": "Гость лужайки", "reward_text": "Новое существо для лужайки, +200 серебра, +90 декора", "silver": 200, "decor": 90, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "shuflyak" },
+	{ "stars": 600, "title": "Главный трофей Лугов", "reward_text": "Мастер Лугов (600/600★), +300 серебра, +160 декора", "silver": 300, "decor": 160, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
 ]
+
+const RARE_BUILDING_NAMES := {
+	"cafe:0": "Столовая: Самовар и ягоды",
+	"cafe:1": "Столовая: Тележка-пекарня",
+	"cafe:2": "Столовая: Грибной стол",
+	"wonder_plaza:0": "Площадь чудес: Автомат шариков",
+	"wonder_plaza:1": "Площадь чудес: Сказочная карусель",
+	"wonder_plaza:2": "Площадь чудес: Музыкальная шкатулка",
+	"bathhouse:0": "Купель: Деревянная купель",
+	"bathhouse:1": "Купель: Каменный источник",
+	"bathhouse:2": "Купель: Ракушечная купель",
+}
+
+const CREATURE_NAMES := {
+	"pushelepen": "Пушелепень",
+	"umerchik": "Умерчик",
+	"nebus": "Небус",
+	"sherstehod": "Шерстеход",
+	"pyltsehvost": "Пыльцехвост",
+	"sonechka": "Сапун",
+	"fufachka": "Фуфачка",
+	"shuflyak": "Шуфляк",
+}
 
 const BG_PATHS := {
 	1: "res://assets/ui/backgrounds/card_biome_1_meadows.webp",
@@ -57,6 +89,9 @@ var _time: float = 0.0
 
 var _stars_button: Button
 var _stars_label: Label
+var _stars_badge: PanelContainer = null
+var _stars_badge_label: Label = null
+var _stars_badge_tween: Tween = null
 var _current_button: Button = null
 var _tab_buttons: Array[Button] = []
 var _drawer_grid: GridContainer
@@ -347,6 +382,38 @@ func _build_header(parent: VBoxContainer) -> void:
 	UiTheme.style_nav_button(_stars_button, 38, false)
 	_stars_button.pressed.connect(_open_track_modal)
 	right_slot.add_child(_stars_button)
+
+	_stars_badge = PanelContainer.new()
+	_stars_badge.name = "UnclaimedBadge"
+	_stars_badge.visible = false
+	_stars_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stars_badge.custom_minimum_size = Vector2(46.0, 46.0)
+	_stars_badge.size = Vector2(46.0, 46.0)
+	_stars_badge.position = Vector2(164.0, 2.0)
+	_stars_badge.pivot_offset = Vector2(23.0, 23.0)
+	var stars_badge_style := StyleBoxFlat.new()
+	stars_badge_style.bg_color = Color(0.88, 0.22, 0.18, 1.0)
+	stars_badge_style.border_color = UiTheme.COL_TEXT_CREAM
+	stars_badge_style.set_border_width_all(3)
+	stars_badge_style.set_corner_radius_all(23)
+	stars_badge_style.shadow_color = Color(0.18, 0.06, 0.04, 0.45)
+	stars_badge_style.shadow_size = 5
+	stars_badge_style.shadow_offset = Vector2(0, 2)
+	_stars_badge.add_theme_stylebox_override("panel", stars_badge_style)
+
+	_stars_badge_label = Label.new()
+	_stars_badge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stars_badge_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_stars_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var stars_badge_font := UiTheme.get_title_font()
+	if stars_badge_font != null:
+		_stars_badge_label.add_theme_font_override("font", stars_badge_font)
+	_stars_badge_label.add_theme_font_size_override("font_size", 24)
+	_stars_badge_label.add_theme_color_override("font_color", UiTheme.COL_TEXT_CREAM)
+	_stars_badge_label.add_theme_color_override("font_outline_color", Color(0.28, 0.05, 0.04, 0.9))
+	_stars_badge_label.add_theme_constant_override("outline_size", 3)
+	_stars_badge.add_child(_stars_badge_label)
+	right_slot.add_child(_stars_badge)
 
 	var stars_row := HBoxContainer.new()
 	stars_row.name = "StarsRow"
@@ -1054,9 +1121,45 @@ func _update_current_node_pulse() -> void:
 	_current_button.scale = Vector2(s, s)
 
 
+func _count_unclaimed_track_rewards() -> int:
+	var total_stars := GameManager.get_biome_stars(_biome_id)
+	var count := 0
+	for m in TRACK_MILESTONES:
+		if total_stars >= int(m.get("stars", 0)) and not GameManager.is_track_reward_claimed(_biome_id, int(m.get("stars", 0))):
+			count += 1
+	return count
+
+
+func _refresh_unclaimed_badge() -> void:
+	if _stars_badge == null or _stars_badge_label == null:
+		return
+	var unclaimed := _count_unclaimed_track_rewards()
+	if unclaimed > 0:
+		_stars_badge.visible = true
+		_stars_badge_label.text = str(unclaimed)
+		if _stars_badge_tween == null or not _stars_badge_tween.is_valid():
+			_stars_badge_tween = create_tween().set_loops()
+			_stars_badge_tween.tween_property(_stars_badge, "scale", Vector2(1.18, 1.18), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			if _stars_button != null:
+				_stars_badge_tween.parallel().tween_property(_stars_button, "modulate", Color(1.12, 1.07, 0.95, 1.0), 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_stars_badge_tween.tween_property(_stars_badge, "scale", Vector2.ONE, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			if _stars_button != null:
+				_stars_badge_tween.parallel().tween_property(_stars_button, "modulate", Color.WHITE, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_stars_badge_tween.tween_interval(0.35)
+	else:
+		_stars_badge.visible = false
+		if _stars_badge_tween != null and _stars_badge_tween.is_valid():
+			_stars_badge_tween.kill()
+		_stars_badge_tween = null
+		_stars_badge.scale = Vector2.ONE
+		if _stars_button != null:
+			_stars_button.modulate = Color.WHITE
+
+
 func _refresh_hud() -> void:
 	if _stars_label != null:
 		_stars_label.text = str(GameManager.get_biome_stars(_biome_id))
+	_refresh_unclaimed_badge()
 	if _shop_overlay != null and _shop_overlay.visible:
 		_refresh_shop()
 
@@ -1195,7 +1298,7 @@ func _build_track_modal() -> void:
 
 	_track_progress_label = Label.new()
 	_track_progress_label.name = "ProgressLabel"
-	_track_progress_label.text = "0 / 540"
+	_track_progress_label.text = "0 / %d" % int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 600))
 	_track_progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_track_progress_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bold_font := UiTheme.get_button_font()
@@ -1252,9 +1355,9 @@ func _refresh_track_modal() -> void:
 		_track_list.remove_child(child)
 		child.queue_free()
 	var total_stars := GameManager.get_biome_stars(_biome_id)
-	var max_stars := 540
+	var max_stars := int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 600))
 	if not TRACK_MILESTONES.is_empty():
-		max_stars = int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 540))
+		max_stars = int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 600))
 	if _track_progress_label != null:
 		_track_progress_label.text = "%d / %d" % [total_stars, max_stars]
 	if _track_progress_fill != null:
@@ -1414,6 +1517,14 @@ func _make_track_row(milestone: Dictionary, idx: int, total_count: int, claimed:
 	icon.custom_minimum_size = Vector2(82.0, 74.0)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var creature_id := str(milestone.get("unlock_creature", ""))
+	if creature_id != "" and claimed:
+		var creature_tex := UiTheme.load_tex("res://assets/meadow/creatures/%s_idle.webp" % creature_id)
+		if creature_tex == null:
+			creature_tex = UiTheme.load_tex("res://assets/meadow/creatures/%s.webp" % creature_id)
+		if creature_tex != null:
+			icon.texture = creature_tex
+			icon.custom_minimum_size = Vector2(92.0, 88.0)
 	hbox.add_child(icon)
 
 	var info := VBoxContainer.new()
@@ -1531,7 +1642,9 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 		int(milestone.get("decor", 0)),
 		str(milestone.get("booster_id", "")),
 		int(milestone.get("booster_count", 0)),
-		int(milestone.get("unlock_biome", 0))
+		int(milestone.get("unlock_biome", 0)),
+		str(milestone.get("rare_slot_pool", "")),
+		str(milestone.get("unlock_creature", ""))
 	)
 	if not claimed:
 		return
@@ -1541,11 +1654,37 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 	add_child(popup)
 	var title_text := str(milestone.get("title", "Награда получена"))
 	var reward_lines := _build_milestone_reward_lines(milestone)
+	if not GameManager.last_claimed_rare_building.is_empty():
+		var drop_key: String = str(GameManager.last_claimed_rare_building.get("key", ""))
+		if RARE_BUILDING_NAMES.has(drop_key):
+			var rare_name: String = str(RARE_BUILDING_NAMES[drop_key])
+			var replaced := false
+			for i in range(reward_lines.size()):
+				if str(reward_lines[i]) == "Редкий сюрприз для лужайки":
+					reward_lines[i] = rare_name
+					replaced = true
+					break
+			if not replaced:
+				reward_lines.insert(0, rare_name)
+	var unlocked_creature: String = str(milestone.get("unlock_creature", ""))
+	if not unlocked_creature.is_empty() and CREATURE_NAMES.has(unlocked_creature):
+		var creature_line: String = "Новое существо: %s!" % str(CREATURE_NAMES[unlocked_creature])
+		var replaced_creature := false
+		for i in range(reward_lines.size()):
+			if str(reward_lines[i]) == "Новое существо для лужайки":
+				reward_lines[i] = creature_line
+				replaced_creature = true
+				break
+		if not replaced_creature:
+			reward_lines.insert(0, creature_line)
 	var tier := _resolve_milestone_tier(milestone)
-	popup.show_reward(title_text, reward_lines, tier, func() -> void:
+	var card_path: String = ""
+	if not unlocked_creature.is_empty():
+		card_path = "res://assets/meadow/creatures/card_%s.webp" % unlocked_creature
+	var on_popup_closed := func() -> void:
 		_refresh_track_modal()
 		_refresh_hud()
-	)
+	popup.show_reward(title_text, reward_lines, tier, on_popup_closed, "", card_path)
 
 
 func _build_shop_modal() -> void:
