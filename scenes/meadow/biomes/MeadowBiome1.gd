@@ -31,6 +31,7 @@ func _on_config_loaded() -> void:
 	hud.slot_style_action.connect(_on_slot_style_action)
 	hud.creature_buy_requested.connect(_on_creature_buy_requested)
 	hud.creature_emote_requested.connect(_on_creature_emote_requested)
+	hud.modal_state_changed.connect(_on_hud_modal_state_changed)
 
 
 func _refresh_from_state() -> void:
@@ -286,14 +287,30 @@ func _on_creature_emote_requested(creature_id: String) -> void:
 			creature.visible = false
 	var overlay := CreatureEmoteOverlay.new()
 	_active_emote_overlay = overlay
+	_update_camera_input_lock()
 	add_child(overlay)
 	overlay.show_emote(creature_cfg, start_screen_pos, func() -> void:
 		_active_emote_overlay = null
+		_update_camera_input_lock()
 		if creature != null and is_instance_valid(creature):
 			creature.visible = true
 			creature.set_paused(false)
 			creature.play_tap_bounce()
 	)
+
+
+func _on_hud_modal_state_changed(_any_open: bool) -> void:
+	if not _any_open:
+		_set_highlighted_slot("")
+	_update_camera_input_lock()
+
+
+func _update_camera_input_lock() -> void:
+	if camera == null:
+		return
+	var hud_open: bool = hud != null and hud.is_any_panel_open()
+	var emote_open: bool = _active_emote_overlay != null and is_instance_valid(_active_emote_overlay)
+	camera.set_input_blocked(hud_open or emote_open)
 
 
 func _on_back_requested() -> void:

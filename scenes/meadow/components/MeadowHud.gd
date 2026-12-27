@@ -6,6 +6,7 @@ signal slot_focus_requested(slot_id: String)
 signal slot_style_action(slot_id: String, style_index: int)
 signal creature_buy_requested(creature_id: String)
 signal creature_emote_requested(creature_id: String)
+signal modal_state_changed(any_open: bool)
 
 var biome_id: int = 1
 var meadow_title: String = "ЛУЖАЙКА"
@@ -15,6 +16,8 @@ var _active_slot_id: String = ""
 var _root: Control = null
 var _currency_label: Label = null
 var _slot_popup: PanelContainer = null
+var _slot_backdrop: Control = null
+var _collection_open: bool = false
 var _popup_title: Label = null
 var _popup_cards_row: HBoxContainer = null
 var _toast_panel: PanelContainer = null
@@ -189,6 +192,14 @@ func _build_ui() -> void:
 	UiTheme.style_label(_toast_label, 24, UiTheme.COL_TEXT_CREAM, 3, UiTheme.COL_WOOD_BORDER)
 	_toast_panel.add_child(_toast_label)
 
+	_slot_backdrop = Control.new()
+	_slot_backdrop.name = "SlotBackdrop"
+	_slot_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_slot_backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_slot_backdrop.visible = false
+	_slot_backdrop.gui_input.connect(_on_slot_backdrop_input)
+	_root.add_child(_slot_backdrop)
+
 	_slot_popup = _build_slot_popup(bottom_pad)
 	_slot_popup.visible = false
 	_root.add_child(_slot_popup)
@@ -235,11 +246,15 @@ func _build_collection_overlay() -> void:
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.scroll_deadzone = 14
+	scroll.follow_focus = false
 	content.add_child(scroll)
 
 	_collection_grid = GridContainer.new()
 	_collection_grid.name = "CollectionGrid"
 	_collection_grid.columns = 2
+	_collection_grid.mouse_filter = Control.MOUSE_FILTER_PASS
 	_collection_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_collection_grid.add_theme_constant_override("h_separation", 18)
 	_collection_grid.add_theme_constant_override("v_separation", 18)
@@ -331,12 +346,15 @@ func _build_slot_popup(bottom_pad: int) -> PanelContainer:
 	scroll.name = "CardsScroll"
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.scroll_deadzone = 14
+	scroll.follow_focus = false
 	scroll.custom_minimum_size = Vector2(0.0, 350.0)
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_child(scroll)
 
 	_popup_cards_row = HBoxContainer.new()
 	_popup_cards_row.name = "PopupCardsRow"
+	_popup_cards_row.mouse_filter = Control.MOUSE_FILTER_PASS
 	_popup_cards_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_popup_cards_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_popup_cards_row.add_theme_constant_override("separation", 16)
@@ -366,18 +384,25 @@ func refresh_all() -> void:
 
 func close_slot_popup() -> void:
 	_active_slot_id = ""
+	if _slot_backdrop != null:
+		_slot_backdrop.visible = false
 	if _slot_popup != null:
 		_slot_popup.visible = false
+	modal_state_changed.emit(is_any_panel_open())
 
 
 func open_collection() -> void:
 	close_slot_popup()
+	_collection_open = true
 	_rebuild_collection()
 	UiTheme.open_modal(_collection_overlay)
+	modal_state_changed.emit(true)
 
 
 func close_collection() -> void:
+	_collection_open = false
 	UiTheme.close_modal(_collection_overlay)
+	modal_state_changed.emit(_slot_popup != null and _slot_popup.visible)
 
 
 func _count_unlocked_creatures() -> int:
@@ -411,7 +436,7 @@ func _make_creature_card(creature_cfg: Dictionary, unlocked: bool) -> Control:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.custom_minimum_size = Vector2(360.0, 340.0)
-	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 
 	var sb := StyleBoxTexture.new()
 	sb.texture = UiTheme.load_tex("res://assets/meadow/ui/card_style.webp")
@@ -488,6 +513,7 @@ func _make_creature_card(creature_cfg: Dictionary, unlocked: bool) -> Control:
 	action_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	action_btn.focus_mode = Control.FOCUS_NONE
 	action_btn.text = ""
+	action_btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	action_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	vbox.add_child(action_btn)
 
@@ -544,17 +570,33 @@ func toggle_catalog(force_open: Variant = null) -> void:
 
 
 func is_any_panel_open() -> bool:
-	return (_slot_popup != null and _slot_popup.visible) or (_collection_overlay != null and _collection_overlay.visible)
+	return (_slot_popup != null and _slot_popup.visible) or _collection_open
 
 
 func close_all_panels() -> bool:
 	var was_open: bool = is_any_panel_open()
+	if _slot_backdrop != null:
+		_slot_backdrop.visible = false
 	if _slot_popup != null:
 		_slot_popup.visible = false
 	_active_slot_id = ""
-	if _collection_overlay != null and _collection_overlay.visible:
+	if (_collection_overlay != null and _collection_overlay.visible) or _collection_open:
 		close_collection()
+	_collection_open = false
+	modal_state_changed.emit(false)
 	return was_open
+
+
+func _on_slot_backdrop_input(event: InputEvent) -> void:
+	var should_close: bool = false
+	if event is InputEventScreenTouch:
+		should_close = (event as InputEventScreenTouch).pressed
+	elif event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		should_close = mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed
+	if should_close:
+		close_slot_popup()
+		get_viewport().set_input_as_handled()
 
 
 func show_toast(message: String) -> void:
@@ -580,9 +622,12 @@ func open_slot_popup(slot_id: String) -> void:
 	var slot_cfg: Dictionary = _find_slot_cfg(slot_id)
 	if slot_cfg.is_empty():
 		return
+	if _slot_backdrop != null:
+		_slot_backdrop.visible = true
 	if _slot_popup != null:
 		_slot_popup.visible = true
 	_rebuild_slot_popup()
+	modal_state_changed.emit(is_any_panel_open())
 
 
 func _find_slot_cfg(slot_id: String) -> Dictionary:
@@ -664,7 +709,7 @@ func _make_style_card(style: Dictionary, style_index: int, is_selected: bool, is
 
 	var card := PanelContainer.new()
 	card.set_anchors_preset(Control.PRESET_FULL_RECT)
-	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 	wrapper.add_child(card)
 
 	var sb := StyleBoxTexture.new()
@@ -713,6 +758,7 @@ func _make_style_card(style: Dictionary, style_index: int, is_selected: bool, is
 	action_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	action_btn.focus_mode = Control.FOCUS_NONE
 	action_btn.text = ""
+	action_btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	action_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	vbox.add_child(action_btn)
 
