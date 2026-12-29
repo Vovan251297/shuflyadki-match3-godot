@@ -8,8 +8,10 @@
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7600, "three_stars": 11800 },
   "goals": [
-    {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "gem", "color": 4, "count": 20},
+    {"type": "gem", "color": 5, "count": 20},
+    {"type": "gem", "color": 1, "count": 20},
+    {"type": "gem", "color": 2, "count": 20}
   ],
   "layout": [
     ["0", "0", "1", "1", "1", "1", "0", "0"],

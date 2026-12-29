@@ -2,14 +2,15 @@
   "level_id": 92,
   "biome": 1,
   "is_boss": false,
-  "title": "Тихий простор",
+  "title": "Тихий покос",
   "grid_size": [9, 9],
-  "moves": 27,
+  "moves": 31,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 8600, "three_stars": 13300 },
+  "star_thresholds": { "two_stars": 9200, "three_stars": 14300 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 7},
-    {"type": "obstacle", "id": "crate", "count": 7}
+    {"type": "gem", "color": 4, "count": 16},
+    {"type": "gem", "color": 1, "count": 16}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

@@ -9,7 +9,8 @@
   "star_thresholds": { "two_stars": 7100, "three_stars": 11000 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 4},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "overlay", "id": "vine", "count": 4},
+    {"type": "floor", "id": "grass", "count": 8}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

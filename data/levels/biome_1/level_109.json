@@ -2,14 +2,15 @@
   "level_id": 109,
   "biome": 1,
   "is_boss": false,
-  "title": "Лесной ручей",
+  "title": "Лесной сад",
   "grid_size": [8, 8],
   "moves": 27,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7500, "three_stars": 11600 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "obstacle", "id": "crate", "count": 4}
+    {"type": "gem", "color": 3, "count": 18},
+    {"type": "gem", "color": 0, "count": 18}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

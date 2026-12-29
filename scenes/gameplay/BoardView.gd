@@ -251,16 +251,10 @@ class BoardOverlay extends Control:
 	func _draw_vine(cell_origin: Vector2, cs: float) -> void:
 		var vine_tex := UiTheme.load_tex("res://assets/obstacles/meadows_vine.webp")
 		if vine_tex != null:
-			var frame_rect := Rect2(cell_origin, Vector2(cs, cs)).grow(-cs * 0.03)
-			BoardView._stroke_round_rect(self, frame_rect, Color(0.08, 0.24, 0.06, 0.72), cs * 0.12, maxf(7.0, cs * 0.095))
-			BoardView._stroke_round_rect(self, frame_rect, Color(0.28, 0.64, 0.18, 0.58), cs * 0.12, maxf(3.5, cs * 0.048))
-			var pad_out: float = cs * 0.07
-			var outer_rect := Rect2(cell_origin - Vector2(pad_out, pad_out), Vector2(cs + pad_out * 2.0, cs + pad_out * 2.0))
-			var inset: float = cs * 0.045
-			var inner_rect := Rect2(cell_origin + Vector2(inset, inset), Vector2(cs - inset * 2.0, cs - inset * 2.0))
-			draw_texture_rect(vine_tex, Rect2(outer_rect.position + Vector2(0.0, 2.5), outer_rect.size), false, Color(0.04, 0.12, 0.03, 0.55))
-			draw_texture_rect(vine_tex, inner_rect, false, Color(0.86, 1.0, 0.78, 0.94))
-			draw_texture_rect(vine_tex, outer_rect, false, Color(1.0, 1.04, 0.94, 1.0))
+			var pad: float = cs * 0.05
+			var vine_rect := Rect2(cell_origin - Vector2(pad, pad), Vector2(cs + pad * 2.0, cs + pad * 2.0))
+			draw_texture_rect(vine_tex, Rect2(vine_rect.position + Vector2(0.0, 2.5), vine_rect.size), false, Color(0.04, 0.12, 0.03, 0.50))
+			draw_texture_rect(vine_tex, vine_rect, false)
 			return
 		var dark := Color(0.18, 0.48, 0.18, 1.0)
 		var light := Color(0.32, 0.70, 0.26, 1.0)

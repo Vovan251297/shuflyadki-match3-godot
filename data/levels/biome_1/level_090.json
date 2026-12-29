@@ -6,16 +6,18 @@
   "grid_size": [8, 8],
   "moves": 26,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 6600, "three_stars": 10200 },
+  "star_thresholds": { "two_stars": 6500, "three_stars": 10100 },
   "goals": [
-    {"type": "overlay", "id": "vine", "count": 4},
-    {"type": "floor", "id": "grass", "count": 10}
+    {"type": "gem", "color": 5, "count": 15},
+    {"type": "gem", "color": 1, "count": 15},
+    {"type": "gem", "color": 4, "count": 15},
+    {"type": "gem", "color": 3, "count": 15}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "G", "G", "1", "1", "G", "G", "1"],
     ["1", "1", "1", "V", "V", "1", "1", "1"],
-    ["1", "G", "G", "0", "0", "G", "G", "1"],
+    ["1", "1", "G", "0", "0", "G", "1", "1"],
     ["1", "V", "1", "0", "0", "1", "V", "1"],
     ["1", "G", "1", "1", "1", "1", "G", "1"],
     ["0", "1", "0", "1", "1", "0", "1", "0"],

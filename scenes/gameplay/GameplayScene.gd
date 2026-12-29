@@ -768,8 +768,21 @@ func _refresh_hud() -> void:
 	var slot_tex := UiTheme.load_tex("res://assets/gameplay_hud/hud_goal_slot.webp")
 	var title_font := UiTheme.get_title_font()
 	var goal_count := _model.goals.size()
-	var slot_px := 134.0 if goal_count <= 3 else 112.0
-	var icon_px := 82.0 if goal_count <= 3 else 68.0
+	var slot_px := 134.0
+	var icon_px := 82.0
+	var label_font_px := 36
+	var goal_sep := 18
+	if goal_count == 4:
+		slot_px = 114.0
+		icon_px = 70.0
+		label_font_px = 30
+		goal_sep = 12
+	elif goal_count >= 5:
+		slot_px = 100.0
+		icon_px = 60.0
+		label_font_px = 26
+		goal_sep = 8
+	_goals_container.add_theme_constant_override("separation", goal_sep)
 	for g in _model.goals:
 		var info := _goal_display_info(g)
 		var remaining := maxi(0, int(g.get("remaining", 0)))
@@ -833,7 +846,7 @@ func _refresh_hud() -> void:
 		if title_font != null:
 			lbl.add_theme_font_override("font", title_font)
 		var text_color: Color = UiTheme.COL_GREEN_BTN if remaining <= 0 else Color(0.27, 0.15, 0.06, 1.0)
-		UiTheme.style_label(lbl, 36 if goal_count <= 3 else 30, text_color, 5, Color(1.0, 0.97, 0.88, 0.96))
+		UiTheme.style_label(lbl, label_font_px, text_color, 5, Color(1.0, 0.97, 0.88, 0.96))
 		slot.add_child(lbl)
 
 	var moves_left := maxi(0, _model.moves_left)

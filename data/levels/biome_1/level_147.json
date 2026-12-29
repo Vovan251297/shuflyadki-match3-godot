@@ -2,14 +2,15 @@
   "level_id": 147,
   "biome": 1,
   "is_boss": false,
-  "title": "Ягодный простор",
+  "title": "Клеверный простор",
   "grid_size": [9, 9],
   "moves": 27,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 6500, "three_stars": 10100 },
   "goals": [
     {"type": "overlay", "id": "vine", "count": 6},
-    {"type": "gem", "color": 2, "count": 23}
+    {"type": "gem", "color": 2, "count": 22},
+    {"type": "gem", "color": 4, "count": 22}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

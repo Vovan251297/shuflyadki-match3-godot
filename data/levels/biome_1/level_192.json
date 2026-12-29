@@ -2,14 +2,16 @@
   "level_id": 192,
   "biome": 1,
   "is_boss": false,
-  "title": "Утренний ручей",
+  "title": "Солнечный луг",
   "grid_size": [8, 8],
   "moves": 29,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "obstacle", "id": "crate", "count": 6}
+    {"type": "obstacle", "id": "crate", "count": 6},
+    {"type": "gem", "color": 0, "count": 25},
+    {"type": "gem", "color": 1, "count": 25}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

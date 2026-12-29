@@ -2,14 +2,15 @@
   "level_id": 63,
   "biome": 1,
   "is_boss": false,
-  "title": "Ветреный пустырь",
+  "title": "Ветреный покос",
   "grid_size": [9, 9],
   "moves": 26,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 6800, "three_stars": 10500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 7},
-    {"type": "floor", "id": "grass", "count": 10}
+    {"type": "floor", "id": "grass", "count": 10},
+    {"type": "gem", "color": 0, "count": 17}
   ],
   "layout": [
     ["G", "1", "1", "1", "1", "1", "1", "1", "G"],

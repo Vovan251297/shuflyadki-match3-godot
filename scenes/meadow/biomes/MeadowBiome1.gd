@@ -160,7 +160,7 @@ func _on_world_tapped(world_pos: Vector2) -> void:
 				best_creature_dist = cdist
 	if best_creature != null:
 		SettingsManager.vibrate_light()
-		AudioManager.play_sfx_id("button_click")
+		AudioManager.play_sfx_id("ui_click")
 		_set_highlighted_slot("")
 		if hud != null:
 			hud.close_all_panels()
@@ -238,7 +238,7 @@ func _on_slot_style_action(slot_id: String, style_index: int) -> void:
 		ok = GameManager.buy_or_select_slot_style(biome_id, slot_id, style_index, cost)
 	if ok:
 		SettingsManager.vibrate_light()
-		AudioManager.play_sfx_id("button_click")
+		AudioManager.play_sfx_id("ui_click")
 	else:
 		_pending_animate_slot_id = ""
 		if hud != null:
@@ -258,7 +258,7 @@ func _on_creature_buy_requested(creature_id: String) -> void:
 	var title: String = str(creature_cfg.get("title", creature_id))
 	if GameManager.buy_creature(biome_id, creature_id, cost, max_count):
 		SettingsManager.vibrate_light()
-		AudioManager.play_sfx_id("button_click")
+		AudioManager.play_sfx_id("ui_click")
 		if hud != null:
 			hud.refresh_all()
 			hud.show_toast("%s добавлен на лужайку!" % title)

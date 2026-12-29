@@ -2,14 +2,16 @@
   "level_id": 135,
   "biome": 1,
   "is_boss": false,
-  "title": "Лесной переулок",
+  "title": "Тихий холм",
   "grid_size": [9, 9],
-  "moves": 26,
+  "moves": 29,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 8300, "three_stars": 12900 },
+  "star_thresholds": { "two_stars": 8700, "three_stars": 13500 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
-    {"type": "obstacle", "id": "crate", "count": 6}
+    {"type": "obstacle", "id": "crate", "count": 6},
+    {"type": "overlay", "id": "vine", "count": 7},
+    {"type": "gem", "color": 5, "count": 26}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

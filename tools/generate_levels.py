@@ -618,6 +618,52 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
         density = min(0.46, base_density + 0.05)
     density = min(0.52, density * 1.02)
 
+    # Choose level archetype before obstacle placement
+    if boss:
+        archetype = "boss"
+    elif level_id % 4 == 2:
+        archetype = "gems_only"
+    elif level_id % 4 == 3:
+        archetype = "obstacles_only"
+    else:
+        archetype = "mixed"
+
+    if archetype == "gems_only":
+        density = max(0.08, density * 0.55)
+
+    # Determine desired_total_goals
+    if boss:
+        if level_id <= 50:
+            desired_total_goals = 3
+        elif level_id <= 125:
+            desired_total_goals = 4
+        else:
+            desired_total_goals = 5
+    else:
+        if level_id <= 24:
+            desired_total_goals = 3 if hard_beat else 2
+        elif level_id <= 59:
+            if breather:
+                desired_total_goals = 2
+            elif hard_beat or level_id % 3 == 0 or archetype == "mixed":
+                desired_total_goals = 3
+            else:
+                desired_total_goals = 2
+        elif level_id <= 119:
+            if breather:
+                desired_total_goals = 2
+            elif hard_beat:
+                desired_total_goals = 4
+            else:
+                desired_total_goals = 3
+        else:
+            if breather:
+                desired_total_goals = 3
+            elif hard_beat or level_id % 2 == 0:
+                desired_total_goals = 4
+            else:
+                desired_total_goals = 3
+
     active_count = len(active_positions)
     budget = int(round(active_count * density))
 
@@ -697,48 +743,53 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
     # Build goals
     goals: List[Dict] = []
 
+    obstacle_goals: List[Dict] = []
     if actual_weed > 0:
-        goals.append({"type": "obstacle", "id": "weed", "count": actual_weed})
+        obstacle_goals.append({"type": "obstacle", "id": "weed", "count": actual_weed})
     if actual_crate > 0:
-        goals.append({"type": "obstacle", "id": "crate", "count": actual_crate})
+        obstacle_goals.append({"type": "obstacle", "id": "crate", "count": actual_crate})
     if actual_vine > 0:
-        goals.append({"type": "overlay", "id": "vine", "count": actual_vine})
+        obstacle_goals.append({"type": "overlay", "id": "vine", "count": actual_vine})
     if actual_grass > 0:
-        goals.append({"type": "floor", "id": "grass", "count": actual_grass})
+        obstacle_goals.append({"type": "floor", "id": "grass", "count": actual_grass})
 
-    # Keep at most 2 non-gem goals on regular levels, and leave room for elevated gem goal on bosses
-    max_obstacle_goals = 2
-    if len(goals) > max_obstacle_goals:
-        goals = goals[:max_obstacle_goals]
-
-    # Add gem collection goals
-    if boss:
-        # Boss signature: always 3 goals, with an elevated gem target (or 2 elevated gem targets)
-        gem_slots = max(1, 3 - len(goals))
-        chosen_colors = rng.sample(range(gem_colors), k=gem_slots)
-        chapter = level_id // BOSS_INTERVAL  # 1..8
-        for idx, col in enumerate(chosen_colors):
-            base_gem = int(round((24 + chapter * 3 - idx * 3) * 1.02))
-            goals.append({"type": "gem", "color": col, "count": base_gem})
+    if archetype == "gems_only":
+        goals = []
+    elif archetype == "mixed":
+        if desired_total_goals <= 2:
+            goals = obstacle_goals[:1]
+        elif desired_total_goals == 3:
+            max_obs = 1 if rng.random() < 0.45 else 2
+            goals = obstacle_goals[:max_obs]
+        else:
+            goals = obstacle_goals[:2]
+    elif archetype == "obstacles_only":
+        goals = obstacle_goals[:min(3, desired_total_goals)]
     else:
-        desired_total_goals = 2 if (breather or len(goals) >= 2) else (3 if hard_beat and rng.random() < 0.5 else 2)
-        if len(goals) < desired_total_goals:
-            needed = desired_total_goals - len(goals)
-            chosen_colors = rng.sample(range(gem_colors), k=needed)
+        max_boss_obs = 2 if desired_total_goals <= 4 else 3
+        goals = obstacle_goals[:max_boss_obs]
+
+    gem_slots = min(gem_colors, max(0, desired_total_goals - len(goals)))
+    if gem_slots > 0:
+        chosen_colors = rng.sample(range(gem_colors), k=gem_slots)
+        if boss:
+            chapter = level_id // BOSS_INTERVAL
+            scale = 1.0 if gem_slots == 1 else (0.82 if gem_slots == 2 else 0.70)
+            for idx, col in enumerate(chosen_colors):
+                base_gem = max(12, int(round((24 + chapter * 3 - idx * 2) * scale * 1.02)))
+                goals.append({"type": "gem", "color": col, "count": base_gem})
+        else:
+            raw_gem = 13 + (level_id // 24) * 2 + (2 if hard_beat else 0) - (3 if breather else 0)
+            if archetype == "gems_only":
+                raw_gem += 3
+            scale = 1.0 if gem_slots == 1 else (0.85 if gem_slots == 2 else (0.72 if gem_slots == 3 else 0.62))
             for col in chosen_colors:
-                gem_target = 11 + (level_id // 22) * 2 + (3 if hard_beat else 0)
-                if breather:
-                    gem_target = max(10, gem_target - 3)
-                gem_target = int(round(gem_target * 1.02))
-                goals.append({"type": "gem", "color": col, "count": min(26, gem_target)})
-        elif len(goals) == 1 and rng.random() < 0.7:
-            col = rng.randrange(gem_colors)
-            gem_target = 12 + (level_id // 24) * 2
-            gem_target = int(round(gem_target * 1.02))
-            goals.append({"type": "gem", "color": col, "count": min(23, gem_target)})
+                gem_target = max(8, min(26, int(round(raw_gem * scale * 1.02))))
+                goals.append({"type": "gem", "color": col, "count": gem_target})
 
     # Calculate moves from obstacle weight + gem targets + pacing modifier
-    gem_weight = sum(g["count"] * 0.24 for g in goals if g["type"] == "gem")
+    gem_counts = sorted([g["count"] for g in goals if g["type"] == "gem"], reverse=True)
+    gem_weight = sum(c * (0.24 if idx == 0 else 0.14) for idx, c in enumerate(gem_counts))
     raw_moves = int(round((13.5 + obstacle_weight * 0.48 + gem_weight * 0.65) * 0.98))
     min_m, max_m = moves_rng
     if boss:

@@ -879,7 +879,7 @@ func _on_open_biome_pressed(biome_id: int) -> void:
 		UiTheme.transition_to_scene(get_tree(), WORLD_MAP_PATH)
 	else:
 		if _status_label:
-			_status_label.text = "WorldMap.tscn ещё не создан. Биом %d выбран." % biome_id
+			_status_label.text = "Не удалось открыть карту биома %d." % biome_id
 
 
 func _reset_drag_state() -> void:

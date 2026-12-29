@@ -2,14 +2,15 @@
   "level_id": 73,
   "biome": 1,
   "is_boss": false,
-  "title": "Ветреный простор",
+  "title": "Деревянный покос",
   "grid_size": [9, 9],
   "moves": 26,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "gem", "color": 0, "count": 17}
+    {"type": "gem", "color": 2, "count": 16},
+    {"type": "gem", "color": 0, "count": 16}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

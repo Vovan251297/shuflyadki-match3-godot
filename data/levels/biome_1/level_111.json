@@ -2,14 +2,15 @@
   "level_id": 111,
   "biome": 1,
   "is_boss": false,
-  "title": "Пчелиный покос",
+  "title": "Пчелиный заборчик",
   "grid_size": [8, 8],
   "moves": 27,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "overlay", "id": "vine", "count": 4},
+    {"type": "gem", "color": 3, "count": 21}
   ],
   "layout": [
     ["0", "0", "1", "1", "1", "1", "0", "0"],

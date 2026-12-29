@@ -1681,6 +1681,10 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 	var card_path: String = ""
 	if not unlocked_creature.is_empty():
 		card_path = "res://assets/meadow/creatures/card_%s.webp" % unlocked_creature
+		if not ResourceLoader.exists(card_path) and unlocked_creature == "sonechka":
+			var legacy_card_path: String = "res://assets/meadow/creatures/card_sapun.webp"
+			if ResourceLoader.exists(legacy_card_path):
+				card_path = legacy_card_path
 	var on_popup_closed := func() -> void:
 		_refresh_track_modal()
 		_refresh_hud()

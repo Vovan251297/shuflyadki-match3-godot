@@ -2,14 +2,16 @@
   "level_id": 124,
   "biome": 1,
   "is_boss": false,
-  "title": "Тёплый простор",
+  "title": "Тихий покос",
   "grid_size": [8, 8],
   "moves": 27,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 6800, "three_stars": 10500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 4},
-    {"type": "floor", "id": "grass", "count": 8}
+    {"type": "floor", "id": "grass", "count": 8},
+    {"type": "gem", "color": 4, "count": 20},
+    {"type": "gem", "color": 5, "count": 20}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

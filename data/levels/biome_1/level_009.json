@@ -9,7 +9,7 @@
   "star_thresholds": { "two_stars": 5500, "three_stars": 8500 },
   "goals": [
     {"type": "floor", "id": "grass", "count": 9},
-    {"type": "gem", "color": 0, "count": 11}
+    {"type": "gem", "color": 0, "count": 13}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1"],

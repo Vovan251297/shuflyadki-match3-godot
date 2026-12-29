@@ -9,7 +9,8 @@
   "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
   "goals": [
     {"type": "overlay", "id": "vine", "count": 4},
-    {"type": "floor", "id": "grass", "count": 10}
+    {"type": "floor", "id": "grass", "count": 10},
+    {"type": "gem", "color": 4, "count": 26}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

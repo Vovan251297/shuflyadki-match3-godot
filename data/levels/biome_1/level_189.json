@@ -2,14 +2,15 @@
   "level_id": 189,
   "biome": 1,
   "is_boss": false,
-  "title": "Лесной мостик",
+  "title": "Лесной сад",
   "grid_size": [8, 8],
   "moves": 29,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "obstacle", "id": "crate", "count": 6}
+    {"type": "gem", "color": 1, "count": 23},
+    {"type": "gem", "color": 5, "count": 23}
   ],
   "layout": [
     ["1", "0", "0", "1", "1", "0", "0", "1"],

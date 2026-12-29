@@ -2,15 +2,16 @@
   "level_id": 195,
   "biome": 1,
   "is_boss": false,
-  "title": "Ягодный мостик",
+  "title": "Клеверный простор",
   "grid_size": [9, 9],
   "moves": 28,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7500, "three_stars": 11600 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 13},
-    {"type": "gem", "color": 5, "count": 26},
-    {"type": "gem", "color": 1, "count": 26}
+    {"type": "gem", "color": 2, "count": 23},
+    {"type": "gem", "color": 1, "count": 23},
+    {"type": "gem", "color": 3, "count": 23}
   ],
   "layout": [
     ["1", "0", "C1", "0", "1", "0", "C1", "0", "1"],

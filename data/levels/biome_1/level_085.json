@@ -9,7 +9,9 @@
   "star_thresholds": { "two_stars": 6800, "three_stars": 10500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "gem", "color": 2, "count": 20}
+    {"type": "gem", "color": 4, "count": 15},
+    {"type": "gem", "color": 3, "count": 15},
+    {"type": "gem", "color": 1, "count": 15}
   ],
   "layout": [
     ["1", "1", "C1", "0", "0", "0", "C1", "1", "1"],

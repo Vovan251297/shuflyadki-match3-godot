@@ -2,14 +2,16 @@
   "level_id": 144,
   "biome": 1,
   "is_boss": false,
-  "title": "Медовый ручей",
+  "title": "Утренний ручей",
   "grid_size": [8, 8],
   "moves": 27,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 6},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "overlay", "id": "vine", "count": 4},
+    {"type": "gem", "color": 4, "count": 22},
+    {"type": "gem", "color": 5, "count": 22}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1"],

@@ -2,14 +2,15 @@
   "level_id": 157,
   "biome": 1,
   "is_boss": false,
-  "title": "Клеверный мостик",
+  "title": "Клеверный переулок",
   "grid_size": [8, 8],
   "moves": 29,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
   "goals": [
     {"type": "obstacle", "id": "weed", "count": 4},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "overlay", "id": "vine", "count": 4},
+    {"type": "gem", "color": 4, "count": 26}
   ],
   "layout": [
     ["1", "1", "0", "1", "1", "0", "1", "1"],

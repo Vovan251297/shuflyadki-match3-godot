@@ -4,13 +4,14 @@
   "is_boss": true,
   "title": "Босс: Заросший сад",
   "grid_size": [9, 9],
-  "moves": 36,
+  "moves": 38,
   "gem_colors_count": 5,
-  "star_thresholds": { "two_stars": 11500, "three_stars": 17800 },
+  "star_thresholds": { "two_stars": 11800, "three_stars": 18300 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 15},
     {"type": "overlay", "id": "vine", "count": 8},
-    {"type": "gem", "color": 0, "count": 34}
+    {"type": "gem", "color": 0, "count": 28},
+    {"type": "gem", "color": 4, "count": 26}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

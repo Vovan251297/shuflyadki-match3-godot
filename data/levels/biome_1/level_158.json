@@ -2,19 +2,21 @@
   "level_id": 158,
   "biome": 1,
   "is_boss": false,
-  "title": "Деревянный холм",
+  "title": "Ягодный привал",
   "grid_size": [9, 9],
   "moves": 29,
   "gem_colors_count": 6,
-  "star_thresholds": { "two_stars": 7700, "three_stars": 11900 },
+  "star_thresholds": { "two_stars": 7500, "three_stars": 11600 },
   "goals": [
-    {"type": "obstacle", "id": "weed", "count": 5},
-    {"type": "overlay", "id": "vine", "count": 6}
+    {"type": "gem", "color": 5, "count": 18},
+    {"type": "gem", "color": 0, "count": 18},
+    {"type": "gem", "color": 2, "count": 18},
+    {"type": "gem", "color": 1, "count": 18}
   ],
   "layout": [
     ["0", "0", "1", "1", "1", "1", "1", "0", "0"],
     ["0", "1", "V", "1", "1", "1", "V", "1", "0"],
-    ["1", "1", "V", "1", "1", "1", "V", "1", "1"],
+    ["1", "1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],
     ["1", "W", "1", "1", "W", "1", "1", "W", "1"],
     ["0", "1", "1", "W", "1", "W", "1", "1", "0"],

@@ -2,14 +2,15 @@
   "level_id": 56,
   "biome": 1,
   "is_boss": false,
-  "title": "Полевой склон",
+  "title": "Полевой привал",
   "grid_size": [9, 9],
   "moves": 26,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
-    {"type": "floor", "id": "grass", "count": 11}
+    {"type": "gem", "color": 4, "count": 15},
+    {"type": "gem", "color": 3, "count": 15}
   ],
   "layout": [
     ["1", "0", "C1", "1", "1", "1", "C1", "0", "1"],

@@ -2,14 +2,14 @@
   "level_id": 26,
   "biome": 1,
   "is_boss": false,
-  "title": "Садовый сад",
+  "title": "Утренний дворик",
   "grid_size": [8, 8],
   "moves": 25,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 6900, "three_stars": 10700 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 8},
-    {"type": "floor", "id": "grass", "count": 8}
+    {"type": "gem", "color": 2, "count": 13},
+    {"type": "gem", "color": 1, "count": 13}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "0"],

@@ -128,7 +128,7 @@ func _build_ui() -> void:
 
 	collection_btn.pressed.connect(func() -> void:
 		SettingsManager.vibrate_light()
-		AudioManager.play_sfx_id("button_click")
+		AudioManager.play_sfx_id("ui_click")
 		open_collection()
 	)
 
@@ -532,7 +532,7 @@ func _make_creature_card(creature_cfg: Dictionary, unlocked: bool) -> Control:
 		_set_button_center_content(action_btn, lbl)
 		action_btn.pressed.connect(func() -> void:
 			SettingsManager.vibrate_light()
-			AudioManager.play_sfx_id("button_click")
+			AudioManager.play_sfx_id("ui_click")
 			close_collection()
 			creature_emote_requested.emit(creature_id)
 		)

@@ -2,14 +2,15 @@
   "level_id": 67,
   "biome": 1,
   "is_boss": false,
-  "title": "Ромашковый ручей",
+  "title": "Ромашковый луг",
   "grid_size": [9, 9],
   "moves": 26,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 7000, "three_stars": 10800 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 6},
-    {"type": "floor", "id": "grass", "count": 9}
+    {"type": "floor", "id": "grass", "count": 9},
+    {"type": "gem", "color": 2, "count": 17}
   ],
   "layout": [
     ["0", "0", "1", "1", "1", "1", "1", "1", "1"],

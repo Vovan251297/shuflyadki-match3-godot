@@ -2,14 +2,15 @@
   "level_id": 69,
   "biome": 1,
   "is_boss": false,
-  "title": "Садовый пустырь",
+  "title": "Утренний склон",
   "grid_size": [9, 9],
   "moves": 26,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 7400, "three_stars": 11500 },
   "goals": [
     {"type": "obstacle", "id": "crate", "count": 10},
-    {"type": "overlay", "id": "vine", "count": 5}
+    {"type": "gem", "color": 2, "count": 15},
+    {"type": "gem", "color": 3, "count": 15}
   ],
   "layout": [
     ["1", "1", "1", "1", "1", "1", "1", "1", "1"],

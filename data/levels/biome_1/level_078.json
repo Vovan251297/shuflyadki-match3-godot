@@ -2,14 +2,15 @@
   "level_id": 78,
   "biome": 1,
   "is_boss": false,
-  "title": "Деревянный огород",
+  "title": "Ромашковый огород",
   "grid_size": [8, 8],
   "moves": 26,
   "gem_colors_count": 5,
   "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
-    {"type": "obstacle", "id": "crate", "count": 4},
-    {"type": "overlay", "id": "vine", "count": 4}
+    {"type": "gem", "color": 2, "count": 16},
+    {"type": "gem", "color": 3, "count": 16},
+    {"type": "gem", "color": 4, "count": 16}
   ],
   "layout": [
     ["1", "1", "1", "1", "0", "1", "1", "1"],

@@ -2,14 +2,15 @@
   "level_id": 193,
   "biome": 1,
   "is_boss": false,
-  "title": "Зелёный огород",
+  "title": "Зелёный дворик",
   "grid_size": [8, 8],
   "moves": 29,
   "gem_colors_count": 6,
   "star_thresholds": { "two_stars": 6700, "three_stars": 10400 },
   "goals": [
     {"type": "floor", "id": "grass", "count": 12},
-    {"type": "gem", "color": 2, "count": 26}
+    {"type": "gem", "color": 2, "count": 25},
+    {"type": "gem", "color": 3, "count": 25}
   ],
   "layout": [
     ["0", "1", "1", "0", "0", "1", "1", "0"],

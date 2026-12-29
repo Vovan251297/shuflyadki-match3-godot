@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ri6sgpwkhw10"
-valid=false
+path="res://.godot/imported/pushelepen_walk.webp-c47a772b639af11e8388eaacb82fd352.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/meadow/creatures/pushelepen_walk.webp"
+dest_files=["res://.godot/imported/pushelepen_walk.webp-c47a772b639af11e8388eaacb82fd352.ctex"]
 
 [params]
 
