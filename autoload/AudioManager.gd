@@ -3,13 +3,18 @@ extends Node
 const SFX_POOL_SIZE: int = 16
 const MUSIC_MENU_PATH := "res://assets/audio/music/meadow_tale.ogg"
 const MUSIC_GAMEPLAY_PATH := "res://assets/audio/music/meadow_puzzle.ogg"
+const MUSIC_JUNGLE_MENU_PATH := "res://assets/audio/music/jungle_canopy.ogg"
+const MUSIC_JUNGLE_GAMEPLAY_PATH := "res://assets/audio/music/jungle_temple_steps.ogg"
+const MUSIC_JUNGLE_BOSS_PATH := "res://assets/audio/music/jungle_temple_gold.ogg"
 const MUSIC_VOLUME_DB := -6.0
 
 const SFX_PATHS := {
 	"bee": "res://assets/audio/sfx/bee.ogg",
+	"lizard_run": "res://assets/audio/sfx/lizard_run.ogg",
 	"bomb": "res://assets/audio/sfx/bomb.ogg",
 	"crate_hit": "res://assets/audio/sfx/crate_hit.ogg",
 	"drawer_open": "res://assets/audio/sfx/drawer_open.ogg",
+	"frog_croak": "res://assets/audio/sfx/frog_croak.ogg",
 	"grass_pop": "res://assets/audio/sfx/grass_pop.ogg",
 	"invalid_swap": "res://assets/audio/sfx/invalid_swap.ogg",
 	"lose": "res://assets/audio/sfx/lose.ogg",
@@ -66,12 +71,18 @@ func play_music_path(path: String, restart_if_same: bool = false) -> void:
 	play_music(stream, restart_if_same)
 
 
-func play_menu_music() -> void:
-	play_music_path(MUSIC_MENU_PATH)
+func play_menu_music(biome_id: int = 1) -> void:
+	if biome_id == 2:
+		play_music_path(MUSIC_JUNGLE_MENU_PATH)
+	else:
+		play_music_path(MUSIC_MENU_PATH)
 
 
-func play_gameplay_music() -> void:
-	play_music_path(MUSIC_GAMEPLAY_PATH)
+func play_gameplay_music(biome_id: int = 1, is_boss: bool = false) -> void:
+	if biome_id == 2:
+		play_music_path(MUSIC_JUNGLE_BOSS_PATH if is_boss else MUSIC_JUNGLE_GAMEPLAY_PATH)
+	else:
+		play_music_path(MUSIC_GAMEPLAY_PATH)
 
 
 func play_sfx(stream: AudioStream, pitch_scale: float = 1.0, volume_db: float = 0.0) -> void:

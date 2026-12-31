@@ -131,6 +131,10 @@ func _count_floor_cells(goal_id: String) -> int:
 	return total
 
 
+func _is_frog_enabled() -> bool:
+	return level != null and level.biome == 2
+
+
 func _pick_initial_color(c: int, r: int) -> int:
 	var color_count := maxi(2, level.gem_colors_count)
 	var forbidden: Array[int] = []
@@ -157,6 +161,23 @@ func _pick_initial_color(c: int, r: int) -> int:
 	):
 		if not forbidden.has(up_1.gem_color):
 			forbidden.append(up_1.gem_color)
+
+	if _is_frog_enabled() and c >= 1 and r >= 1:
+		var sq_left := get_cell(Vector2i(c - 1, r))
+		var sq_up := get_cell(Vector2i(c, r - 1))
+		var sq_diag := get_cell(Vector2i(c - 1, r - 1))
+		if (
+			sq_left != null
+			and sq_up != null
+			and sq_diag != null
+			and sq_left.can_match_gem()
+			and sq_up.can_match_gem()
+			and sq_diag.can_match_gem()
+			and sq_left.gem_color == sq_up.gem_color
+			and sq_left.gem_color == sq_diag.gem_color
+		):
+			if not forbidden.has(sq_left.gem_color):
+				forbidden.append(sq_left.gem_color)
 
 	var candidates: Array[int] = []
 	for color in range(color_count):
@@ -208,6 +229,39 @@ func find_match_groups() -> Array[Dictionary]:
 			if cells.size() >= 3:
 				runs.append({"color": color, "cells": cells, "orientation": "v"})
 
+	if _is_frog_enabled():
+		for r in range(rows - 1):
+			for c in range(cols - 1):
+				var cell_00 := grid[r][c] as CellData
+				var cell_10 := grid[r][c + 1] as CellData
+				var cell_01 := grid[r + 1][c] as CellData
+				var cell_11 := grid[r + 1][c + 1] as CellData
+				if (
+					cell_00.can_match_gem()
+					and cell_10.can_match_gem()
+					and cell_01.can_match_gem()
+					and cell_11.can_match_gem()
+					and cell_00.gem_color == cell_10.gem_color
+					and cell_00.gem_color == cell_01.gem_color
+					and cell_00.gem_color == cell_11.gem_color
+				):
+					var sq_color := cell_00.gem_color
+					var sq_cells: Array[Vector2i] = [
+						Vector2i(c, r),
+						Vector2i(c + 1, r),
+						Vector2i(c, r + 1),
+						Vector2i(c + 1, r + 1),
+					]
+					var sq_set: Dictionary = {}
+					for sq_pos in sq_cells:
+						sq_set[sq_pos] = true
+					runs.append({
+						"orientation": "sq",
+						"color": sq_color,
+						"cells": sq_cells,
+						"cell_set": sq_set,
+					})
+
 	if runs.is_empty():
 		var empty_result: Array[Dictionary] = []
 		return empty_result
@@ -250,6 +304,7 @@ func find_match_groups() -> Array[Dictionary]:
 		var group_color := -1
 		var max_h_run := 0
 		var max_v_run := 0
+		var has_sq := false
 		var longest_cells: Array[Vector2i] = []
 		var h_cells: Dictionary = {}
 		var v_cells: Dictionary = {}
@@ -263,10 +318,12 @@ func find_match_groups() -> Array[Dictionary]:
 				max_h_run = maxi(max_h_run, run_cells.size())
 				for pos in run_cells:
 					h_cells[pos] = true
-			else:
+			elif orientation == "v":
 				max_v_run = maxi(max_v_run, run_cells.size())
 				for pos in run_cells:
 					v_cells[pos] = true
+			elif orientation == "sq":
+				has_sq = true
 			if run_cells.size() > longest_cells.size():
 				longest_cells.clear()
 				for pos in run_cells:
@@ -287,6 +344,8 @@ func find_match_groups() -> Array[Dictionary]:
 			spawn_booster = "rocket_h"
 		elif max_v_run == 4:
 			spawn_booster = "rocket_v"
+		elif has_sq:
+			spawn_booster = "frog"
 
 		var prefer_pos: Vector2i = all_cells[0]
 		var found_intersection := false
@@ -380,7 +439,33 @@ func _has_match_at(pos: Vector2i) -> bool:
 			y += 1
 		else:
 			break
-	return vertical >= 3
+	if vertical >= 3:
+		return true
+
+	if _is_frog_enabled():
+		for dx in [-1, 0]:
+			for dy in [-1, 0]:
+				var sq_top_left := Vector2i(pos.x + dx, pos.y + dy)
+				var sq_matches := true
+				for ox in range(2):
+					for oy in range(2):
+						var sq_pos := Vector2i(sq_top_left.x + ox, sq_top_left.y + oy)
+						if not in_bounds(sq_pos):
+							sq_matches = false
+							break
+						var sq_cell := get_cell(sq_pos)
+						if (
+							sq_cell == null
+							or not sq_cell.can_match_gem()
+							or sq_cell.gem_color != color
+						):
+							sq_matches = false
+							break
+					if not sq_matches:
+						break
+				if sq_matches:
+					return true
+	return false
 
 
 func refresh_available_moves() -> Array:
@@ -1022,6 +1107,7 @@ func _damage_obstacle_at(pos: Vector2i) -> bool:
 		cell.entity_type = "empty"
 		cell.obstacle_type = "none"
 		cell.obstacle_hp = 0
+		cell.obstacle_max_hp = 0
 		cell.is_movable = true
 		_sync_weed_goal()
 	return true
@@ -1068,6 +1154,102 @@ func _pick_spawn_pos(group: Dictionary) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
+func _pick_frog_target(excluded: Dictionary = {}) -> Vector2i:
+	var best_tier := 99
+	var best_hp := 999999
+	var candidates: Array[Vector2i] = []
+
+	for r in range(rows):
+		for c in range(cols):
+			var pos := Vector2i(c, r)
+			if excluded.has(pos):
+				continue
+			var cell := get_cell(pos)
+			if cell == null or not cell.is_active:
+				continue
+			if (
+				cell.entity_type == "empty"
+				and cell.floor_hp <= 0
+				and cell.overlay_hp <= 0
+			):
+				continue
+
+			var tier := -1
+			var hp_score := 0
+
+			for goal in goals:
+				if int(goal["remaining"]) <= 0:
+					continue
+				var goal_type := str(goal["type"])
+				var matched_goal := false
+				var goal_hp := 0
+				if goal_type == "obstacle":
+					if (
+						cell.entity_type == "obstacle"
+						and cell.obstacle_type == str(goal["id"])
+					):
+						matched_goal = true
+						goal_hp = maxi(1, cell.obstacle_hp)
+				elif goal_type == "overlay":
+					if (
+						cell.overlay_hp > 0
+						and cell.overlay_type == str(goal["id"])
+					):
+						matched_goal = true
+						goal_hp = maxi(1, cell.overlay_hp)
+				elif goal_type == "floor":
+					if (
+						cell.floor_hp > 0
+						and cell.floor_type == str(goal["id"])
+					):
+						matched_goal = true
+						goal_hp = maxi(1, cell.floor_hp)
+						if cell.overlay_hp > 0:
+							goal_hp += cell.overlay_hp
+						if cell.entity_type == "obstacle":
+							goal_hp += cell.obstacle_hp
+				elif goal_type == "gem":
+					if (
+						cell.entity_type == "gem"
+						and cell.gem_color == int(goal["color"])
+					):
+						matched_goal = true
+						goal_hp = 1 + maxi(0, cell.overlay_hp)
+				if matched_goal:
+					if tier != 0 or goal_hp < hp_score:
+						tier = 0
+						hp_score = goal_hp
+
+			if tier < 0:
+				if cell.entity_type == "obstacle":
+					tier = 1
+					hp_score = maxi(1, cell.obstacle_hp)
+				elif cell.overlay_hp > 0:
+					tier = 1
+					hp_score = maxi(1, cell.overlay_hp)
+				elif cell.floor_hp > 0:
+					tier = 1
+					hp_score = maxi(1, cell.floor_hp)
+				elif cell.entity_type == "gem":
+					tier = 2
+					hp_score = 1
+
+			if tier < 0:
+				continue
+
+			if tier < best_tier or (tier == best_tier and hp_score < best_hp):
+				best_tier = tier
+				best_hp = hp_score
+				candidates.clear()
+				candidates.append(pos)
+			elif tier == best_tier and hp_score == best_hp:
+				candidates.append(pos)
+
+	if candidates.is_empty():
+		return Vector2i(-1, -1)
+	return candidates[_rng.randi_range(0, candidates.size() - 1)]
+
+
 func resolve_step() -> Dictionary:
 	var activated_boosters: Dictionary = {}
 	var cleared_set: Dictionary = {}
@@ -1109,6 +1291,19 @@ func resolve_step() -> Dictionary:
 			or (type_b == "multiball" and type_a == "bomb")
 		)
 		var both_multiballs := type_a == "multiball" and type_b == "multiball"
+		var both_frogs := type_a == "frog" and type_b == "frog"
+		var frog_with_rocket := (
+			(type_a == "frog" and _is_rocket(type_b))
+			or (type_b == "frog" and _is_rocket(type_a))
+		)
+		var frog_with_bomb := (
+			(type_a == "frog" and type_b == "bomb")
+			or (type_b == "frog" and type_a == "bomb")
+		)
+		var multi_with_frog := (
+			(type_a == "multiball" and type_b == "frog")
+			or (type_b == "multiball" and type_a == "frog")
+		)
 
 		if both_rockets:
 			fx_list.append({"kind": "cross", "center": combo_b})
@@ -1143,8 +1338,85 @@ func resolve_step() -> Dictionary:
 						_apply_effect_hit(
 							blast_pos, activated_boosters, cleared_set, damaged_set
 						)
-		elif multi_with_rocket or multi_with_bomb:
-			var convert_to := "bomb" if multi_with_bomb else ""
+		elif both_frogs:
+			var excluded_frogs: Dictionary = {}
+			excluded_frogs[combo_a] = true
+			excluded_frogs[combo_b] = true
+			for _i in range(3):
+				var frog_target := _pick_frog_target(excluded_frogs)
+				if not in_bounds(frog_target):
+					continue
+				excluded_frogs[frog_target] = true
+				fx_list.append({
+					"kind": "frog",
+					"origin": combo_b,
+					"target": frog_target,
+					"payload": "",
+				})
+				_apply_effect_hit(
+					frog_target, activated_boosters, cleared_set, damaged_set
+				)
+		elif frog_with_rocket:
+			var rocket_kind := type_b if _is_rocket(type_b) else type_a
+			var rocket_excluded: Dictionary = {}
+			rocket_excluded[combo_a] = true
+			rocket_excluded[combo_b] = true
+			var rocket_target := _pick_frog_target(rocket_excluded)
+			if in_bounds(rocket_target):
+				fx_list.append({
+					"kind": "frog",
+					"origin": combo_b,
+					"target": rocket_target,
+					"payload": rocket_kind,
+				})
+				fx_list.append({"kind": rocket_kind, "center": rocket_target})
+				if rocket_kind == "rocket_h":
+					for c in range(cols):
+						_apply_effect_hit(
+							Vector2i(c, rocket_target.y),
+							activated_boosters,
+							cleared_set,
+							damaged_set
+						)
+				else:
+					for r in range(rows):
+						_apply_effect_hit(
+							Vector2i(rocket_target.x, r),
+							activated_boosters,
+							cleared_set,
+							damaged_set
+						)
+		elif frog_with_bomb:
+			var bomb_excluded: Dictionary = {}
+			bomb_excluded[combo_a] = true
+			bomb_excluded[combo_b] = true
+			var bomb_target := _pick_frog_target(bomb_excluded)
+			if in_bounds(bomb_target):
+				fx_list.append({
+					"kind": "frog",
+					"origin": combo_b,
+					"target": bomb_target,
+					"payload": "bomb",
+				})
+				fx_list.append({"kind": "blast", "center": bomb_target, "radius": 1})
+				for dy in range(-1, 2):
+					for dx in range(-1, 2):
+						var frog_blast_pos := Vector2i(
+							bomb_target.x + dx, bomb_target.y + dy
+						)
+						if in_bounds(frog_blast_pos):
+							_apply_effect_hit(
+								frog_blast_pos,
+								activated_boosters,
+								cleared_set,
+								damaged_set
+							)
+		elif multi_with_rocket or multi_with_bomb or multi_with_frog:
+			var convert_to := ""
+			if multi_with_frog:
+				convert_to = "frog"
+			elif multi_with_bomb:
+				convert_to = "bomb"
 			var target_color := _most_common_gem_color()
 			var targets: Array[Vector2i] = []
 			if target_color >= 0:
@@ -1252,6 +1524,20 @@ func resolve_step() -> Dictionary:
 				for target in targets:
 					_apply_effect_hit(
 						target, activated_boosters, cleared_set, damaged_set
+					)
+			"frog":
+				var trigger_excluded: Dictionary = {}
+				trigger_excluded[trigger_pos] = true
+				var trigger_frog_target := _pick_frog_target(trigger_excluded)
+				if in_bounds(trigger_frog_target):
+					fx_list.append({
+						"kind": "frog",
+						"origin": trigger_pos,
+						"target": trigger_frog_target,
+						"payload": "",
+					})
+					_apply_effect_hit(
+						trigger_frog_target, activated_boosters, cleared_set, damaged_set
 					)
 			_:
 				pass

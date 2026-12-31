@@ -60,11 +60,26 @@ class BoardBackdrop extends Control:
 		if cs <= 0.0:
 			return
 		var origin := view.grid_origin
+		var is_jungle := GameManager.selected_biome_id == 2
 		var tile_light := UiTheme.load_tex(
-			"res://assets/board_frames/meadows_tile_light.webp"
+			"res://assets/board_frames/jungle_tile_light.webp" if is_jungle
+			else "res://assets/board_frames/meadows_tile_light.webp"
 		)
 		var tile_dark := UiTheme.load_tex(
-			"res://assets/board_frames/meadows_tile_dark.webp"
+			"res://assets/board_frames/jungle_tile_dark.webp" if is_jungle
+			else "res://assets/board_frames/meadows_tile_dark.webp"
+		)
+		var frame_outer_color := (
+			Color(0.34, 0.24, 0.14, 1.0) if is_jungle
+			else Color(0.34, 0.20, 0.09, 1.0)
+		)
+		var frame_rim_color := (
+			Color(0.67, 0.53, 0.34, 1.0) if is_jungle
+			else Color(0.66, 0.43, 0.21, 1.0)
+		)
+		var frame_bed_color := (
+			Color(0.53, 0.40, 0.24, 1.0) if is_jungle
+			else Color(0.50, 0.31, 0.14, 1.0)
 		)
 		var min_x := INF
 		var max_x := -INF
@@ -96,15 +111,15 @@ class BoardBackdrop extends Control:
 					rect.size.y += FRAME_PAD
 
 				BoardView._fill_round_rect(
-					self, rect, Color(0.34, 0.20, 0.09, 1.0), 12.0
+					self, rect, frame_outer_color, 12.0
 				)
 				var rim := rect.grow(-3.0)
 				BoardView._fill_round_rect(
-					self, rim, Color(0.66, 0.43, 0.21, 1.0), 9.0
+					self, rim, frame_rim_color, 9.0
 				)
 				var bed := rect.grow(-6.0)
 				BoardView._fill_round_rect(
-					self, bed, Color(0.50, 0.31, 0.14, 1.0), 7.0
+					self, bed, frame_bed_color, 7.0
 				)
 
 		for row in range(board.rows):
@@ -133,7 +148,8 @@ class BoardBackdrop extends Control:
 
 				if cell.floor_hp > 0 or pending_grass_cells.has(Vector2i(col, row)):
 					var grass_tex := UiTheme.load_tex(
-						"res://assets/obstacles/meadows_grass.webp"
+						"res://assets/obstacles/jungle_moss.webp" if is_jungle
+						else "res://assets/obstacles/meadows_grass.webp"
 					)
 					if grass_tex != null:
 						draw_texture_rect(grass_tex, tile_rect, false)
@@ -147,7 +163,8 @@ class BoardBackdrop extends Control:
 		if min_x > max_x:
 			return
 		var handle_tex := UiTheme.load_tex(
-			"res://assets/board_frames/meadows_drawer_handle.webp"
+			"res://assets/board_frames/jungle_drawer_handle.webp" if is_jungle
+			else "res://assets/board_frames/meadows_drawer_handle.webp"
 		)
 		if handle_tex == null:
 			return
@@ -249,10 +266,17 @@ class BoardOverlay extends Control:
 				BoardView._stroke_round_rect(self, hint_rect, hint_color, 12.0, 3.0)
 
 	func _draw_vine(cell_origin: Vector2, cs: float) -> void:
-		var vine_tex := UiTheme.load_tex("res://assets/obstacles/meadows_vine.webp")
+		var is_jungle := GameManager.selected_biome_id == 2
+		var vine_tex := UiTheme.load_tex(
+			"res://assets/obstacles/jungle_web.webp" if is_jungle
+			else "res://assets/obstacles/meadows_vine.webp"
+		)
 		if vine_tex != null:
 			var pad: float = cs * 0.05
 			var vine_rect := Rect2(cell_origin - Vector2(pad, pad), Vector2(cs + pad * 2.0, cs + pad * 2.0))
+			if is_jungle:
+				draw_texture_rect(vine_tex, vine_rect, false)
+				return
 			draw_texture_rect(vine_tex, Rect2(vine_rect.position + Vector2(0.0, 2.5), vine_rect.size), false, Color(0.04, 0.12, 0.03, 0.50))
 			draw_texture_rect(vine_tex, vine_rect, false)
 			return
@@ -322,6 +346,7 @@ class BoardPieceVisual extends Control:
 		"rocket_v": "res://assets/gems/booster_rocket_v.webp",
 		"bomb": "res://assets/gems/booster_bomb.webp",
 		"multiball": "res://assets/gems/booster_multiball_bees.webp",
+		"frog": "res://assets/gems/booster_frog.webp",
 	}
 
 	var entity_type: String = "empty"
@@ -437,7 +462,15 @@ class BoardPieceVisual extends Control:
 		draw_colored_polygon(highlight, Color(1.0, 1.0, 1.0, 0.55))
 
 	func _draw_booster(center: Vector2, cs: float) -> void:
-		var tex := UiTheme.load_tex(str(BOOSTER_TEXTURE_PATHS.get(booster_type, "")))
+		var is_jungle := GameManager.selected_biome_id == 2
+		var tex_path := ""
+		if is_jungle and booster_type == "rocket_h":
+			tex_path = "res://assets/gems/booster_lizard_h.webp"
+		elif is_jungle and booster_type == "rocket_v":
+			tex_path = "res://assets/gems/booster_lizard_v.webp"
+		else:
+			tex_path = str(BOOSTER_TEXTURE_PATHS.get(booster_type, ""))
+		var tex := UiTheme.load_tex(tex_path)
 		if tex != null:
 			var draw_s := cs * 0.92
 			draw_texture_rect(tex, Rect2(center - Vector2(draw_s, draw_s) * 0.5, Vector2(draw_s, draw_s)), false)
@@ -566,15 +599,28 @@ class BoardPieceVisual extends Control:
 				draw_circle(center, cs * 0.28, Color(0.45, 0.30, 0.18, 1.0))
 
 	func _obstacle_texture_path() -> String:
+		var is_jungle := GameManager.selected_biome_id == 2
 		match obstacle_type:
 			"crate":
+				if is_jungle:
+					if obstacle_hp >= 2:
+						return "res://assets/obstacles/jungle_tile_2_full.webp"
+					if obstacle_hp == 1 and obstacle_max_hp >= 2:
+						return "res://assets/obstacles/jungle_tile_2_cracked.webp"
+					return "res://assets/obstacles/jungle_tile_1.webp"
 				if obstacle_hp >= 2:
 					return "res://assets/obstacles/meadows_crate_2_full.webp"
 				if obstacle_hp == 1 and obstacle_max_hp >= 2:
 					return "res://assets/obstacles/meadows_crate_2_cracked.webp"
 				return "res://assets/obstacles/meadows_crate_1.webp"
+			"totem":
+				if obstacle_hp >= 3:
+					return "res://assets/obstacles/jungle_totem_3.webp"
+				if obstacle_hp == 2:
+					return "res://assets/obstacles/jungle_totem_2.webp"
+				return "res://assets/obstacles/jungle_totem_1.webp"
 			"weed":
-				return "res://assets/obstacles/meadows_weed.webp"
+				return "res://assets/obstacles/jungle_ivy.webp" if is_jungle else "res://assets/obstacles/meadows_weed.webp"
 		return ""
 
 	func _draw_crate(center: Vector2, cs: float) -> void:
@@ -789,23 +835,41 @@ class BumblebeeFlyer extends Control:
 	var buzz_strength: float = 1.0
 	var flight_angle: float = 0.0
 	var lift_height: float = 0.0
+	var is_lizard: bool = false
+	var _run_frames: Array[Texture2D] = []
 	var _tex: Texture2D
 	var _trail: CPUParticles2D
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_tex = UiTheme.load_tex("res://assets/gems/booster_rocket_h.webp")
+		is_lizard = (GameManager.selected_biome_id == 2)
 		_trail = CPUParticles2D.new()
 		_trail.emitting = false
-		_trail.amount = 24
-		_trail.lifetime = 0.24
 		_trail.spread = 35.0
 		_trail.initial_velocity_min = 30.0
 		_trail.initial_velocity_max = 80.0
 		_trail.gravity = Vector2.ZERO
-		_trail.scale_amount_min = 3.0
-		_trail.scale_amount_max = 7.0
-		_trail.color = Color(1.0, 0.88, 0.35, 0.88)
+		if is_lizard:
+			for i in range(4):
+				var tex := UiTheme.load_tex("res://assets/gems/booster_lizard_run_%d.webp" % i)
+				if tex != null:
+					_run_frames.append(tex)
+			if _run_frames.size() > 0:
+				_tex = _run_frames[0]
+			else:
+				_tex = UiTheme.load_tex("res://assets/gems/booster_lizard_h.webp")
+			_trail.amount = 16
+			_trail.lifetime = 0.20
+			_trail.scale_amount_min = 2.5
+			_trail.scale_amount_max = 5.5
+			_trail.color = Color(0.62, 0.82, 0.44, 0.65)
+		else:
+			_tex = UiTheme.load_tex("res://assets/gems/booster_rocket_h.webp")
+			_trail.amount = 24
+			_trail.lifetime = 0.24
+			_trail.scale_amount_min = 3.0
+			_trail.scale_amount_max = 7.0
+			_trail.color = Color(1.0, 0.88, 0.35, 0.88)
 		add_child(_trail)
 
 	func set_trail_emitting(active: bool) -> void:
@@ -821,44 +885,83 @@ class BumblebeeFlyer extends Control:
 		queue_redraw()
 
 	func _draw() -> void:
-		var shadow_y: float = 6.0 + lift_height * bee_size * 0.24
-		var shadow_alpha: float = 0.28 * (1.0 - lift_height * 0.35)
-		var shadow_pts := BoardView._ellipse_points(
-			Vector2(0.0, shadow_y),
-			bee_size * (0.30 - lift_height * 0.06),
-			bee_size * (0.14 - lift_height * 0.03),
-			18
-		)
-		draw_colored_polygon(shadow_pts, Color(0.10, 0.07, 0.03, shadow_alpha))
+		if is_lizard:
+			# Мягкая тень прямо под телом (без lift_height)
+			var shadow_y: float = 4.0
+			var shadow_alpha: float = 0.26
+			var shadow_pts := BoardView._ellipse_points(
+				Vector2(0.0, shadow_y),
+				bee_size * 0.28,
+				bee_size * 0.16,
+				18
+			)
+			draw_colored_polygon(shadow_pts, Color(0.08, 0.06, 0.03, 0.26))
 
-		var ramp: float = clampf(buzz_time / 0.08, 0.0, 1.0)
-		var wing_wave: float = sin(buzz_time * 120.0)
-		var butt_wiggle: float = sin(buzz_time * 58.0) * 0.17 * buzz_strength * ramp
-		var body_pulse: float = sin(buzz_time * 50.0) * 0.055 * buzz_strength * ramp
-		var sx: float = 1.0 + body_pulse
-		var sy: float = 1.0 - body_pulse + wing_wave * 0.05
+			# Выбери кадр анимации бега
+			var frame_idx: int = 0
+			if _run_frames.size() > 0:
+				frame_idx = int(floor(buzz_time * 12.0)) % _run_frames.size()
+			var frame_tex: Texture2D = _run_frames[frame_idx] if _run_frames.size() > 0 else null
 
-		var lift_offset := Vector2(0.0, -lift_height * bee_size * 0.18)
-		draw_set_transform(lift_offset, flight_angle + butt_wiggle, Vector2(sx, sy))
+			# Живой виляние туловищем из стороны в сторону
+			var body_wiggle: float = sin(buzz_time * 16.0) * 0.17 * clampf(buzz_strength, 0.45, 1.2)
+			var sx: float = 1.0 + sin(buzz_time * 16.0) * 0.05
+			var sy: float = 1.0 - sin(buzz_time * 16.0) * 0.05
 
-		var draw_s: float = bee_size * (0.94 + lift_height * 0.28)
-		# Rapidly flapping animated wing blurs behind/above the body.
-		var wing_span: float = draw_s * (0.34 + 0.16 * absf(wing_wave))
-		var wing_w: float = draw_s * 0.22
-		var wing_y_shift: float = wing_wave * draw_s * 0.10
-		for side in [-1.0, 1.0]:
-			var wing_center := Vector2(-draw_s * 0.06, side * (draw_s * 0.20 + wing_span * 0.40) + wing_y_shift * side)
-			var ghost_pts := BoardView._ellipse_points(wing_center, wing_w * 1.15, wing_span * 0.56, 14)
-			draw_colored_polygon(ghost_pts, Color(0.85, 0.96, 1.0, 0.28))
-			var wing_pts := BoardView._ellipse_points(wing_center, wing_w * 0.85, wing_span * 0.45, 14)
-			draw_colored_polygon(wing_pts, Color(0.76, 0.92, 1.0, 0.52))
+			# Важно по углу поворота: исходные кадры нарисованы головой вверх (-PI * 0.5),
+			# flight_angle == 0.0 соответствует движению вправо.
+			# Добавляем PI * 0.5 дляrotate кадра в нужное направление.
+			draw_set_transform(Vector2.ZERO, flight_angle + PI * 0.5 + body_wiggle, Vector2(sx, sy))
 
-		if _tex != null:
-			draw_texture_rect(_tex, Rect2(-draw_s * 0.5, -draw_s * 0.5, draw_s, draw_s), false)
+			var draw_s: float = bee_size * 1.18
+			if frame_tex != null:
+				draw_texture_rect(frame_tex, Rect2(-draw_s * 0.5, -draw_s * 0.5, draw_s, draw_s), false)
+			else:
+				draw_circle(Vector2.ZERO, draw_s * 0.34, Color(0.95, 0.78, 0.16, 1.0))
+
+			# НЕ рисуем крылья в режиме ящерицы
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			return
 		else:
-			draw_circle(Vector2.ZERO, draw_s * 0.34, Color(0.95, 0.78, 0.16, 1.0))
+			# Прежний код шмеля без изменений
+			var shadow_y: float = 6.0 + lift_height * bee_size * 0.24
+			var shadow_alpha: float = 0.28 * (1.0 - lift_height * 0.35)
+			var shadow_pts := BoardView._ellipse_points(
+				Vector2(0.0, shadow_y),
+				bee_size * (0.30 - lift_height * 0.06),
+				bee_size * (0.14 - lift_height * 0.03),
+				18
+			)
+			draw_colored_polygon(shadow_pts, Color(0.10, 0.07, 0.03, shadow_alpha))
 
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			var ramp: float = clampf(buzz_time / 0.08, 0.0, 1.0)
+			var wing_wave: float = sin(buzz_time * 120.0)
+			var butt_wiggle: float = sin(buzz_time * 58.0) * 0.17 * buzz_strength * ramp
+			var body_pulse: float = sin(buzz_time * 50.0) * 0.055 * buzz_strength * ramp
+			var sx: float = 1.0 + body_pulse
+			var sy: float = 1.0 - body_pulse + wing_wave * 0.05
+
+			var lift_offset := Vector2(0.0, -lift_height * bee_size * 0.18)
+			draw_set_transform(lift_offset, flight_angle + butt_wiggle, Vector2(sx, sy))
+
+			var draw_s: float = bee_size * (0.94 + lift_height * 0.28)
+			# Rapidly flapping animated wing blurs behind/above the body.
+			var wing_span: float = draw_s * (0.34 + 0.16 * absf(wing_wave))
+			var wing_w: float = draw_s * 0.22
+			var wing_y_shift: float = wing_wave * draw_s * 0.10
+			for side in [-1.0, 1.0]:
+				var wing_center := Vector2(-draw_s * 0.06, side * (draw_s * 0.20 + wing_span * 0.40) + wing_y_shift * side)
+				var ghost_pts := BoardView._ellipse_points(wing_center, wing_w * 1.15, wing_span * 0.56, 14)
+				draw_colored_polygon(ghost_pts, Color(0.85, 0.96, 1.0, 0.28))
+				var wing_pts := BoardView._ellipse_points(wing_center, wing_w * 0.85, wing_span * 0.45, 14)
+				draw_colored_polygon(wing_pts, Color(0.76, 0.92, 1.0, 0.52))
+
+			if _tex != null:
+				draw_texture_rect(_tex, Rect2(-draw_s * 0.5, -draw_s * 0.5, draw_s, draw_s), false)
+			else:
+				draw_circle(Vector2.ZERO, draw_s * 0.34, Color(0.95, 0.78, 0.16, 1.0))
+
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 # ---------------------------------------------------------------------------
@@ -1676,14 +1779,23 @@ func _play_super_swarm_fx(center: Vector2i, affected: Array) -> void:
 
 		var mid := (origin + target_px) * 0.5 + Vector2(randf_range(-40.0, 40.0), randf_range(-70.0, -20.0))
 		var delay := 0.14 + float(launched) * 0.075
-		var dur := 0.36 + float(launched % 3) * 0.04
+		var is_jungle := GameManager.selected_biome_id == 2
+		var dur := (0.52 if is_jungle else 0.36) + float(launched % 3) * 0.04
 		var launch_idx := launched
 		tw.tween_callback(func() -> void:
 			if not is_inside_tree() or not is_instance_valid(bee):
 				return
 			bee.visible = true
 			bee.set_trail_emitting(true)
-			AudioManager.play_sfx_id("bee", clampf(0.90 + float(launch_idx) * 0.045, 0.90, 1.32), -2.5)
+			if is_jungle:
+				# Играем звук ящерицы только на launch_idx == 0 и каждый 3-й launch_idx % 3 == 0, чтобы не спамить
+				if launch_idx == 0 or launch_idx % 3 == 0:
+					AudioManager.play_sfx_id("lizard_run", clampf(0.92 + float(launch_idx % 5) * 0.05, 0.92, 1.16), -8.5)
+				else:
+					# Тиши나 на промежуточных индексах, чтобы звук был реже
+					pass
+			else:
+				AudioManager.play_sfx_id("bee", clampf(0.90 + float(launch_idx) * 0.045, 0.90, 1.32), -2.5)
 		).set_delay(delay)
 		var fly_step: Callable = func(t: float) -> void:
 			if not is_instance_valid(bee):
@@ -2160,6 +2272,10 @@ func _run_resolution_loop() -> void:
 	if not is_inside_tree():
 		return
 	var turn := model.finalize_turn_tick()
+	if bool(turn.get("shuffled", false)):
+		await _animate_shuffle()
+		if not is_inside_tree():
+			return
 	_rebuild_all_pieces()
 	_backdrop_layer.queue_redraw()
 	_overlay_layer.queue_redraw()
@@ -2210,8 +2326,10 @@ func _play_fx(fx_list: Array) -> void:
 	var max_dur: float = 0.0
 	for fx in fx_list:
 		if fx is Dictionary:
-			_fx_layer.add_effect(fx)
 			var kind: String = str(fx.get("kind", ""))
+			if kind == "frog":
+				continue
+			_fx_layer.add_effect(fx)
 			if (
 				kind == "mega_cross"
 				or kind == "screen_clear"
@@ -2248,6 +2366,7 @@ func _vibrate_for_fx(fx_list: Array) -> void:
 			or kind == "rocket_h"
 			or kind == "rocket_v"
 			or kind == "cross"
+			or kind == "frog"
 		):
 			medium = true
 	if heavy:
@@ -2326,6 +2445,75 @@ func _animate_swap_rollback(a: Vector2i, b: Vector2i, duration: float) -> void:
 	await tween.finished
 
 
+func _animate_shuffle() -> void:
+	if model == null or not is_inside_tree():
+		return
+	var positions: Array[Vector2i] = []
+	for row in range(model.rows):
+		for col in range(model.cols):
+			var pos := Vector2i(col, row)
+			var cell: CellData = model.get_cell(pos)
+			if (
+				cell != null
+				and cell.is_active
+				and cell.overlay_hp <= 0
+				and cell.entity_type == "gem"
+			):
+				positions.append(pos)
+	if positions.is_empty():
+		return
+	var board_center: Vector2 = grid_origin + Vector2(
+		float(model.cols) * cell_size, float(model.rows) * cell_size
+	) * 0.5
+
+	AudioManager.play_sfx_id("swap", 0.90, -4.0)
+	SettingsManager.vibrate_light()
+	var tw1 := create_tween()
+	tw1.set_parallel(true)
+	for pos in positions:
+		var node: Control = _piece_nodes.get(pos, null) as Control
+		if node != null and is_instance_valid(node):
+			node.pivot_offset = node.size * 0.5
+			tw1.tween_property(
+				node, "position", board_center - node.size * 0.5, 0.24
+			).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+			tw1.tween_property(
+				node, "scale", Vector2(0.74, 0.74), 0.24
+			).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+			tw1.tween_property(
+				node, "rotation", randf_range(-0.35, 0.35), 0.24
+			).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	await tw1.finished
+	if not is_inside_tree():
+		return
+
+	_rebuild_all_pieces()
+	for pos in positions:
+		var node: Control = _piece_nodes.get(pos, null) as Control
+		if node != null and is_instance_valid(node):
+			node.pivot_offset = node.size * 0.5
+			node.position = board_center - node.size * 0.5
+			node.scale = Vector2(0.74, 0.74)
+			node.rotation = randf_range(-0.35, 0.35)
+
+	AudioManager.play_sfx_id("swap", 1.15, -4.0)
+	var tw2 := create_tween()
+	tw2.set_parallel(true)
+	for pos in positions:
+		var node: Control = _piece_nodes.get(pos, null) as Control
+		if node != null and is_instance_valid(node):
+			tw2.tween_property(
+				node, "position", _cell_position(pos), 0.28
+			).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw2.tween_property(
+				node, "scale", Vector2.ONE, 0.28
+			).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw2.tween_property(
+				node, "rotation", 0.0, 0.28
+			).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await tw2.finished
+
+
 func _spawn_clear_sparks(pos: Vector2i, piece_node: Control) -> void:
 	if _fx_layer == null:
 		return
@@ -2385,6 +2573,7 @@ func _has_animated_fx(fx_list: Array) -> bool:
 			or kind == "blast"
 			or kind == "multiball"
 			or kind == "screen_clear"
+			or kind == "frog"
 		):
 			return true
 	return false
@@ -2452,18 +2641,26 @@ func _spawn_bomb_detonation_fx(center_px: Vector2, radius: int) -> void:
 func _transform_cell_to_booster_visual(pos: Vector2i, booster_type: String) -> void:
 	if not is_inside_tree():
 		return
+	var is_jungle := GameManager.selected_biome_id == 2
 	var tex_path := ""
-	match booster_type:
-		"bomb":
-			tex_path = "res://assets/gems/booster_bomb.webp"
-		"rocket_h":
-			tex_path = "res://assets/gems/booster_rocket_h.webp"
-		"rocket_v":
-			tex_path = "res://assets/gems/booster_rocket_v.webp"
-		"multiball":
-			tex_path = "res://assets/gems/booster_multiball_bees.webp"
-		_:
-			return
+	if is_jungle and booster_type == "rocket_h":
+		tex_path = "res://assets/gems/booster_lizard_h.webp"
+	elif is_jungle and booster_type == "rocket_v":
+		tex_path = "res://assets/gems/booster_lizard_v.webp"
+	else:
+		match booster_type:
+			"bomb":
+				tex_path = "res://assets/gems/booster_bomb.webp"
+			"rocket_h":
+				tex_path = "res://assets/gems/booster_rocket_h.webp"
+			"rocket_v":
+				tex_path = "res://assets/gems/booster_rocket_v.webp"
+			"multiball":
+				tex_path = "res://assets/gems/booster_multiball_bees.webp"
+			"frog":
+				tex_path = "res://assets/gems/booster_frog.webp"
+			_:
+				return
 	var old_node: Control = _piece_nodes.get(pos, null) as Control
 	_piece_nodes.erase(pos)
 	if old_node != null and is_instance_valid(old_node):
@@ -2489,6 +2686,171 @@ func _transform_cell_to_booster_visual(pos: Vector2i, booster_type: String) -> v
 	tw.tween_property(vis, "scale", Vector2.ONE, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
+func _sweep_apply_cell(
+	pos: Vector2i,
+	cleared_set: Dictionary,
+	damaged_set: Dictionary,
+	spawned_map: Dictionary,
+	sweep_dir: Vector2 = Vector2.ZERO
+) -> void:
+	if not is_inside_tree():
+		return
+	var spawned_type: String = str(spawned_map.get(pos, ""))
+	if spawned_type != "":
+		_transform_cell_to_booster_visual(pos, spawned_type)
+		return
+	_pop_grass_at(pos, sweep_dir)
+	if _react_obstacle_at(pos, sweep_dir):
+		return
+	if cleared_set.has(pos):
+		_pop_cleared_piece_at(pos)
+	elif damaged_set.has(pos):
+		_hit_damaged_piece_at(pos)
+
+
+func _spawn_frog_jump_fx(
+	origin_cell: Vector2i,
+	target_cell: Vector2i,
+	delay: float,
+	on_land: Callable
+) -> Dictionary:
+	var crouch_dur: float = 0.14
+	var jump_dur: float = 0.48
+	var land_dur: float = 0.18
+	var exit_dur: float = 0.42
+	if _fx_layer == null or not is_inside_tree():
+		return {
+			"land_time": delay + crouch_dur + jump_dur,
+			"end_time": delay + crouch_dur + jump_dur + land_dur + exit_dur,
+		}
+	var origin_px: Vector2 = _cell_pixel_center(origin_cell)
+	var target_px: Vector2 = _cell_pixel_center(target_cell)
+	var fallback_tex := UiTheme.load_tex("res://assets/gems/booster_frog.webp")
+	var crouch_tex := UiTheme.load_tex("res://assets/gems/booster_frog_crouch.webp")
+	var jump_tex := UiTheme.load_tex("res://assets/gems/booster_frog_jump.webp")
+	var land_tex := UiTheme.load_tex("res://assets/gems/booster_frog_land.webp")
+	if crouch_tex == null:
+		crouch_tex = fallback_tex
+	if jump_tex == null:
+		jump_tex = fallback_tex
+	if land_tex == null:
+		land_tex = fallback_tex
+
+	var frog := TextureRect.new()
+	frog.texture = fallback_tex
+	frog.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frog.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	frog.size = Vector2(cell_size * 1.16, cell_size * 1.16)
+	frog.pivot_offset = frog.size * 0.5
+	frog.position = origin_px - frog.pivot_offset
+	frog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frog.visible = delay <= 0.0
+	_fx_layer.add_child(frog)
+
+	var arc_h: float = clampf(
+		origin_px.distance_to(target_px) * 0.42,
+		cell_size * 1.15,
+		cell_size * 2.5
+	)
+	var delta: Vector2 = target_px - origin_px
+	var dir: Vector2 = delta.normalized() if delta.length_squared() > 0.01 else Vector2.UP
+	var base_rot: float = dir.angle() + PI * 0.5
+	var side_sign: float = -1.0 if target_px.x < size.x * 0.5 else 1.0
+	var exit_px: Vector2 = target_px + Vector2(
+		side_sign * cell_size * 4.5, -cell_size * 6.5
+	)
+	var exit_arc_h: float = cell_size * 1.4
+
+	var launch_cb: Callable = func() -> void:
+		if not is_instance_valid(frog):
+			return
+		frog.visible = true
+		var origin_node: Control = _piece_nodes.get(origin_cell, null) as Control
+		_piece_nodes.erase(origin_cell)
+		if origin_node != null and is_instance_valid(origin_node):
+			origin_node.queue_free()
+		if is_inside_tree():
+			_pop_grass_at(origin_cell, Vector2.ZERO)
+
+	var tween: Tween = frog.create_tween()
+	if delay > 0.0:
+		tween.tween_interval(delay)
+		tween.tween_callback(launch_cb)
+	else:
+		launch_cb.call()
+
+	# 1) Windup crouch
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(frog):
+			frog.texture = crouch_tex
+			if is_inside_tree():
+				AudioManager.play_sfx_id("frog_croak", randf_range(0.94, 1.06), -7.5)
+	)
+	tween.tween_property(frog, "scale", Vector2(1.14, 0.84), crouch_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(frog, "rotation", base_rot, crouch_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	# 2) Parabolic jump arc with tangent rotation
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(frog):
+			frog.texture = jump_tex
+		if is_inside_tree():
+			AudioManager.play_sfx_id("swap", 1.28, 1.5)
+	)
+	var jump_step: Callable = func(t: float) -> void:
+		if not is_instance_valid(frog):
+			return
+		var pos_px: Vector2 = origin_px.lerp(target_px, t) + Vector2(0.0, -sin(t * PI) * arc_h)
+		frog.position = pos_px - frog.pivot_offset
+		frog.scale = Vector2.ONE * (1.0 + sin(t * PI) * 0.35)
+		var vel: Vector2 = delta + Vector2(0.0, -cos(t * PI) * PI * arc_h)
+		if vel.length_squared() > 1.0:
+			frog.rotation = vel.angle() + PI * 0.5
+	tween.tween_method(jump_step, 0.0, 1.0, jump_dur)
+
+	# 3) Splash landing
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(frog):
+			frog.texture = land_tex
+			frog.rotation = 0.0
+			frog.position = target_px - frog.pivot_offset
+			frog.scale = Vector2(1.22, 0.82)
+		if is_inside_tree():
+			AudioManager.play_sfx_id("grass_pop", 1.12, 2.0)
+			_spawn_starburst_fx(target_px, cell_size * 1.35, Color(0.56, 0.95, 0.74, 0.90))
+			_spawn_sparkle_burst(target_px, 8)
+		if on_land.is_valid():
+			on_land.call()
+	)
+	tween.tween_property(frog, "scale", Vector2.ONE, land_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	# 4) Exit leap off the nearest side of the screen
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(frog):
+			frog.texture = jump_tex
+	)
+	var exit_step: Callable = func(t: float) -> void:
+		if not is_instance_valid(frog):
+			return
+		var pos_px: Vector2 = target_px.lerp(exit_px, t) + Vector2(0.0, -sin(t * PI) * exit_arc_h)
+		frog.position = pos_px - frog.pivot_offset
+		frog.scale = Vector2.ONE * (1.0 + sin(t * PI) * 0.18)
+		var vel: Vector2 = (exit_px - target_px) + Vector2(0.0, -cos(t * PI) * PI * exit_arc_h)
+		if vel.length_squared() > 1.0:
+			frog.rotation = vel.angle() + PI * 0.5
+		if t > 0.55:
+			frog.modulate.a = clampf(1.0 - (t - 0.55) / 0.45, 0.0, 1.0)
+	tween.tween_method(exit_step, 0.0, 1.0, exit_dur)
+	tween.tween_callback(func() -> void:
+		if is_instance_valid(frog):
+			frog.queue_free()
+	)
+
+	return {
+		"land_time": delay + crouch_dur + jump_dur,
+		"end_time": delay + crouch_dur + jump_dur + land_dur + exit_dur,
+	}
+
+
 func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_boosters: Array) -> void:
 	_sweep_hit_chain = 0
 	if model == null or _fx_layer == null:
@@ -2504,6 +2866,9 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 	var bomb_ring_step: float = 0.055
 	var mb_charge_dur: float = 0.22
 	var mb_stagger: float = 0.026
+	var frog_stagger: float = 0.08
+	var frog_crouch_dur: float = 0.14
+	var frog_jump_dur: float = 0.48
 
 	var cleared_set: Dictionary = {}
 	for c in cleared:
@@ -2634,6 +2999,31 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 					"start_delay": 0.0,
 				})
 
+	# 1b) Collect frog jump events and payload landing delays
+	var frog_events: Array[Dictionary] = []
+	for fx in fx_list:
+		if not (fx is Dictionary):
+			continue
+		var fx_dict: Dictionary = fx as Dictionary
+		if str(fx_dict.get("kind", "")) != "frog":
+			continue
+		var origin_val: Variant = fx_dict.get("origin", Vector2i(-1, -1))
+		var target_val: Variant = fx_dict.get("target", Vector2i(-1, -1))
+		if not (origin_val is Vector2i) or not (target_val is Vector2i):
+			continue
+		frog_events.append({
+			"origin": origin_val as Vector2i,
+			"target": target_val as Vector2i,
+			"payload": str(fx_dict.get("payload", "")),
+		})
+	var payload_delays: Dictionary = {}
+	for f_idx in range(frog_events.size()):
+		var fe: Dictionary = frog_events[f_idx]
+		if str(fe["payload"]) == "":
+			continue
+		var f_delay: float = float(f_idx) * frog_stagger
+		payload_delays[fe["target"] as Vector2i] = f_delay + frog_crouch_dur + frog_jump_dur
+
 	# 2) Compute chain-reaction start_delay across ALL event types
 	var center_delay: Dictionary = {}
 	var event_centers: Dictionary = {}
@@ -2679,6 +3069,23 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 			ev["start_delay"] = d_val
 			center_delay[center] = d_val
 
+		var ev_type_name: String = str(ev["type"])
+		var is_frog_payload_event: bool = (
+			ev_type_name == "blast"
+			or (
+				ev_type_name == "bee"
+				and (
+					str(ev.get("source_kind", "")) == "rocket_h"
+					or str(ev.get("source_kind", "")) == "rocket_v"
+				)
+			)
+		)
+		if is_frog_payload_event and payload_delays.has(center):
+			var land_delay: float = float(payload_delays[center])
+			if land_delay > float(ev["start_delay"]):
+				ev["start_delay"] = land_delay
+			center_delay[center] = float(ev["start_delay"])
+
 		# Precompute multiball comet arrival times for downstream chained bombs/bees
 		if str(ev["type"]) == "multiball":
 			var origin_px: Vector2 = _cell_pixel_center(center)
@@ -2705,8 +3112,30 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 	var aura_tex := UiTheme.load_tex("res://assets/vfx/vfx_aura_ring.webp")
 	var sparkle_tex := UiTheme.load_tex("res://assets/vfx/vfx_sparkle.webp")
 
+	# 3a) Frog parabolic jump-and-exit animations
+	var frog_idx: int = 0
+	for fe in frog_events:
+		var f_origin: Vector2i = fe["origin"] as Vector2i
+		var f_target: Vector2i = fe["target"] as Vector2i
+		var f_payload: String = str(fe["payload"])
+		var f_delay: float = float(frog_idx) * frog_stagger
+		frog_idx += 1
+		handled_cells[f_origin] = true
+		var apply_target_hit: bool = f_payload == "" and not handled_cells.has(f_target)
+		if apply_target_hit:
+			handled_cells[f_target] = true
+		var on_land_cb: Callable = func() -> void:
+			if not is_inside_tree():
+				return
+			if apply_target_hit:
+				_sweep_apply_cell(f_target, cleared_set, damaged_set, spawned_map, Vector2.ZERO)
+		var frog_res: Dictionary = _spawn_frog_jump_fx(f_origin, f_target, f_delay, on_land_cb)
+		var frog_land: float = float(frog_res.get("land_time", 0.0))
+		max_end_time = maxf(max_end_time, frog_land + 0.16)
+
 	var played_mega_cross_centers: Dictionary = {}
 	var bee_swarm_index: int = 0
+	var is_jungle := (GameManager.selected_biome_id == 2)
 	for ev in events:
 		var ev_type: String = str(ev["type"])
 		var center: Vector2i = ev["center"] as Vector2i
@@ -2727,42 +3156,66 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 				if not played_mega_cross_centers.has(center):
 					played_mega_cross_centers[center] = true
 					var mega_tw: Tween = create_tween()
-					if start_delay > 0.001:
-						mega_tw.tween_interval(start_delay)
-					mega_tw.tween_callback(func() -> void:
-						if not is_inside_tree():
-							return
-						AudioManager.play_sfx_id("rocket", 0.92, -3.5)
-						AudioManager.play_sfx_id("bee", 0.90, -2.5)
-					)
-					mega_tw.tween_interval(0.065)
-					mega_tw.tween_callback(func() -> void:
-						if is_inside_tree():
-							AudioManager.play_sfx_id("bee", 1.02, -2.5)
-					)
-					mega_tw.tween_interval(0.065)
-					mega_tw.tween_callback(func() -> void:
-						if is_inside_tree():
-							AudioManager.play_sfx_id("bee", 1.14, -2.5)
-					)
-					mega_tw.tween_interval(0.065)
-					mega_tw.tween_callback(func() -> void:
-						if is_inside_tree():
-							AudioManager.play_sfx_id("bee", 1.26, -2.5)
-					)
+					if is_jungle:
+						if start_delay > 0.001:
+							mega_tw.tween_interval(start_delay)
+						mega_tw.tween_callback(func() -> void:
+							if not is_inside_tree():
+								return
+							AudioManager.play_sfx_id("lizard_run", 0.96, -6.5)
+						)
+						mega_tw.tween_interval(0.14)
+						mega_tw.tween_callback(func() -> void:
+							if is_inside_tree():
+								AudioManager.play_sfx_id("lizard_run", 1.08, -7.5)
+						)
+					else:
+						if start_delay > 0.001:
+							mega_tw.tween_interval(start_delay)
+						mega_tw.tween_callback(func() -> void:
+							if not is_inside_tree():
+								return
+							AudioManager.play_sfx_id("rocket", 0.92, -3.5)
+						)
+						mega_tw.tween_interval(0.065)
+						mega_tw.tween_callback(func() -> void:
+							if is_inside_tree():
+								AudioManager.play_sfx_id("bee", 1.02, -2.5)
+						)
+						mega_tw.tween_interval(0.065)
+						mega_tw.tween_callback(func() -> void:
+							if is_inside_tree():
+								AudioManager.play_sfx_id("bee", 1.14, -2.5)
+						)
+						mega_tw.tween_interval(0.065)
+						mega_tw.tween_callback(func() -> void:
+							if is_inside_tree():
+								AudioManager.play_sfx_id("bee", 1.26, -2.5)
+						)
 			else:
 				var swarm_pitch: float = clampf(0.92 + float(bee_swarm_index % 6) * 0.06, 0.90, 1.32)
 				bee_swarm_index += 1
 				var sfx_extra_delay: float = 0.07 if (source_kind == "cross" and lane_idx > 0) else 0.0
-				if start_delay <= 0.001 and sfx_extra_delay <= 0.001:
-					AudioManager.play_sfx_id("bee", swarm_pitch, -1.5)
+				if is_jungle:
+					if start_delay <= 0.001 and sfx_extra_delay <= 0.001:
+						AudioManager.play_sfx_id("lizard_run", clampf(0.94 + float(bee_swarm_index % 4) * 0.06, 0.94, 1.14), -5.5)
+					else:
+						var bee_sfx_tw: Tween = create_tween()
+						bee_sfx_tw.tween_interval(start_delay + sfx_extra_delay)
+						bee_sfx_tw.tween_callback(func() -> void:
+							if is_inside_tree():
+								AudioManager.play_sfx_id("lizard_run", clampf(0.94 + float(bee_swarm_index % 4) * 0.06, 0.94, 1.14), -7.0)
+						)
 				else:
-					var bee_sfx_tw: Tween = create_tween()
-					bee_sfx_tw.tween_interval(start_delay + sfx_extra_delay)
-					bee_sfx_tw.tween_callback(func() -> void:
-						if is_inside_tree():
-							AudioManager.play_sfx_id("bee", swarm_pitch, -2.0)
-					)
+					if start_delay <= 0.001 and sfx_extra_delay <= 0.001:
+						AudioManager.play_sfx_id("bee", swarm_pitch, -1.5)
+					else:
+						var bee_sfx_tw: Tween = create_tween()
+						bee_sfx_tw.tween_interval(start_delay + sfx_extra_delay)
+						bee_sfx_tw.tween_callback(func() -> void:
+							if is_inside_tree():
+								AudioManager.play_sfx_id("bee", swarm_pitch, -2.0)
+						)
 
 			var bee := BumblebeeFlyer.new()
 			bee.bee_size = cell_size
@@ -2800,48 +3253,103 @@ func _animate_fx_step(fx_list: Array, cleared: Array, damaged: Array, spawned_bo
 						bee.visible = true
 				)
 
-			btw.tween_property(bee, "lift_height", 1.0, takeoff_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			btw.parallel().tween_property(bee, "flight_angle", swoop_angle, takeoff_dur * 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-			btw.tween_callback(func() -> void:
-				if is_instance_valid(bee):
-					bee.set_trail_emitting(true)
-			)
-			btw.tween_property(bee, "position", edge_start, swoop_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-			btw.tween_property(bee, "flight_angle", dash_angle, turn_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-			btw.parallel().tween_property(bee, "buzz_strength", 0.30, turn_dur)
-			btw.tween_property(bee, "position", edge_end, dash_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-			btw.tween_callback(func() -> void:
-				if is_instance_valid(bee):
-					bee.set_trail_emitting(false)
-			)
-			btw.tween_property(bee, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			btw.tween_callback(func() -> void:
-				if is_instance_valid(bee):
-					bee.queue_free()
-			)
+			if is_jungle:
+				var liz_start_dur: float = 0.04
+				var liz_turn_dur: float = 0.11
+				var first_leg_dur: float = 0.06 if center_px.distance_to(edge_start) < cell_size * 0.6 else maxf(0.16, swoop_dur * 1.4)
+				var liz_dash_dur: float = dash_dur * 1.45
+				var exit_end: Vector2 = edge_end + (edge_end - edge_start).normalized() * (cell_size * 0.55)
+				btw.tween_property(bee, "flight_angle", swoop_angle, liz_start_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+				btw.tween_callback(func() -> void:
+					if is_instance_valid(bee):
+						bee.set_trail_emitting(true)
+				)
+				btw.tween_property(bee, "position", edge_start, first_leg_dur).set_trans(Tween.TRANS_LINEAR)
+				btw.tween_property(bee, "flight_angle", dash_angle, liz_turn_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				btw.tween_property(bee, "position", exit_end, liz_dash_dur).set_trans(Tween.TRANS_LINEAR)
+				btw.tween_callback(func() -> void:
+					if is_instance_valid(bee):
+						bee.set_trail_emitting(false)
+				)
+				btw.tween_property(bee, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+				btw.tween_callback(func() -> void:
+					if is_instance_valid(bee):
+						bee.queue_free()
+				)
 
-			var dash_start_time: float = start_delay + dash_start_offset
-			var sweep_dir: Vector2 = (edge_end - edge_start).normalized()
-			for pos_val in lane_cells:
-				var pos: Vector2i = pos_val as Vector2i
-				var has_grass_here: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
-				var has_obs_here: bool = _pending_obstacle_changes.has(pos)
-				if not cleared_set.has(pos) and not damaged_set.has(pos) and not has_grass_here and not has_obs_here:
-					continue
-				if handled_cells.has(pos):
-					continue
-				handled_cells[pos] = true
-				var cpos: Vector2 = _cell_pixel_center(pos)
-				var total_len: float = maxf(1.0, (edge_end - edge_start).length())
-				var frac: float = clampf((cpos - edge_start).length() / total_len, 0.0, 1.0)
-				var eased_t: float = acos(clampf(1.0 - 2.0 * frac, -1.0, 1.0)) / PI
-				var trigger_time: float = dash_start_time + dash_dur * eased_t
-				var is_clear: bool = cleared_set.has(pos)
-				var ptw: Tween = create_tween()
-				ptw.tween_interval(trigger_time)
-				ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, sweep_dir))
+				var leg1_vec: Vector2 = edge_start - center_px
+				var leg1_len: float = leg1_vec.length()
+				for pos_val in lane_cells:
+					var pos: Vector2i = pos_val as Vector2i
+					var has_grass_here: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
+					var has_obs_here: bool = _pending_obstacle_changes.has(pos)
+					if not cleared_set.has(pos) and not damaged_set.has(pos) and not has_grass_here and not has_obs_here:
+						continue
+					if handled_cells.has(pos):
+						continue
+					handled_cells[pos] = true
+					var cpos: Vector2 = _cell_pixel_center(pos)
+					var is_clear: bool = cleared_set.has(pos)
+					var on_first_leg: bool = leg1_len > 1.0 and (cpos - center_px).dot(leg1_vec) > 0.0
+					if on_first_leg:
+						var frac1: float = clampf((cpos - center_px).length() / leg1_len, 0.0, 1.0)
+						var trigger_time: float = start_delay + liz_start_dur + first_leg_dur * frac1
+						var hit_dir: Vector2 = leg1_vec.normalized()
+						var ptw: Tween = create_tween()
+						ptw.tween_interval(trigger_time)
+						ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, hit_dir))
+					else:
+						var full_len: float = maxf(1.0, (exit_end - edge_start).length())
+						var frac2: float = clampf((cpos - edge_start).length() / full_len, 0.0, 1.0)
+						var trigger_time: float = start_delay + liz_start_dur + first_leg_dur + liz_turn_dur + liz_dash_dur * frac2
+						var hit_dir: Vector2 = (exit_end - edge_start).normalized()
+						var ptw: Tween = create_tween()
+						ptw.tween_interval(trigger_time)
+						ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, hit_dir))
+				max_end_time = maxf(max_end_time, start_delay + liz_start_dur + first_leg_dur + liz_turn_dur + liz_dash_dur + 0.18)
+			else:
+				btw.tween_property(bee, "lift_height", 1.0, takeoff_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+				btw.parallel().tween_property(bee, "flight_angle", swoop_angle, takeoff_dur * 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				btw.tween_callback(func() -> void:
+					if is_instance_valid(bee):
+						bee.set_trail_emitting(true)
+				)
+				btw.tween_property(bee, "position", edge_start, swoop_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				btw.tween_property(bee, "flight_angle", dash_angle, turn_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				btw.parallel().tween_property(bee, "buzz_strength", 0.30, turn_dur)
+				btw.tween_property(bee, "position", edge_end, dash_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				btw.tween_callback(func() -> void:
+					if is_instance_valid(bee):
+						bee.set_trail_emitting(false)
+				)
+				btw.tween_property(bee, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+				btw.tween_callback(func() -> void:
+					if is_instance_valid(bee):
+						bee.queue_free()
+				)
 
-			max_end_time = maxf(max_end_time, dash_start_time + dash_dur + 0.18)
+				var dash_start_time: float = start_delay + dash_start_offset
+				var sweep_dir: Vector2 = (edge_end - edge_start).normalized()
+				for pos_val in lane_cells:
+					var pos: Vector2i = pos_val as Vector2i
+					var has_grass_here: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
+					var has_obs_here: bool = _pending_obstacle_changes.has(pos)
+					if not cleared_set.has(pos) and not damaged_set.has(pos) and not has_grass_here and not has_obs_here:
+						continue
+					if handled_cells.has(pos):
+						continue
+					handled_cells[pos] = true
+					var cpos: Vector2 = _cell_pixel_center(pos)
+					var total_len: float = maxf(1.0, (edge_end - edge_start).length())
+					var frac: float = clampf((cpos - edge_start).length() / total_len, 0.0, 1.0)
+					var eased_t: float = acos(clampf(1.0 - 2.0 * frac, -1.0, 1.0)) / PI
+					var trigger_time: float = dash_start_time + dash_dur * eased_t
+					var is_clear: bool = cleared_set.has(pos)
+					var ptw: Tween = create_tween()
+					ptw.tween_interval(trigger_time)
+					ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, sweep_dir))
+
+				max_end_time = maxf(max_end_time, dash_start_time + dash_dur + 0.18)
 
 		elif ev_type == "blast":
 			var radius: int = int(ev["radius"])
@@ -3471,6 +3979,7 @@ func _animate_bumblebee_step(fx_list: Array, cleared: Array, damaged: Array) -> 
 	if model == null or _fx_layer == null:
 		await _animate_cleared(cleared)
 		return
+	var is_jungle := (GameManager.selected_biome_id == 2)
 	var takeoff_dur: float = 0.28
 	var swoop_dur: float = 0.24
 	var turn_dur: float = 0.13
@@ -3496,22 +4005,23 @@ func _animate_bumblebee_step(fx_list: Array, cleared: Array, damaged: Array) -> 
 		if not (center_val is Vector2i):
 			continue
 		var center: Vector2i = center_val as Vector2i
+		var spec_kind: String = kind  # store kind for later use in bee sounds
 		if kind == "rocket_h":
-			flight_specs.append({"center": center, "lane": center.y, "vertical": false})
+			flight_specs.append({"center": center, "lane": center.y, "vertical": false, "source_kind": spec_kind})
 		elif kind == "rocket_v":
-			flight_specs.append({"center": center, "lane": center.x, "vertical": true})
+			flight_specs.append({"center": center, "lane": center.x, "vertical": true, "source_kind": spec_kind})
 		elif kind == "cross":
-			flight_specs.append({"center": center, "lane": center.y, "vertical": false})
-			flight_specs.append({"center": center, "lane": center.x, "vertical": true})
+			flight_specs.append({"center": center, "lane": center.y, "vertical": false, "source_kind": spec_kind})
+			flight_specs.append({"center": center, "lane": center.x, "vertical": true, "source_kind": spec_kind})
 		elif kind == "mega_cross":
 			for dy in [-1, 0, 1]:
 				var lane_y: int = center.y + dy
 				if lane_y >= 0 and lane_y < model.rows:
-					flight_specs.append({"center": center, "lane": lane_y, "vertical": false})
+					flight_specs.append({"center": center, "lane": lane_y, "vertical": false, "source_kind": spec_kind})
 			for dx in [-1, 0, 1]:
 				var lane_x: int = center.x + dx
 				if lane_x >= 0 and lane_x < model.cols:
-					flight_specs.append({"center": center, "lane": lane_x, "vertical": true})
+					flight_specs.append({"center": center, "lane": lane_x, "vertical": true, "source_kind": spec_kind})
 
 	var removed_boosters: Dictionary = {}
 	for spec in flight_specs:
@@ -3620,9 +4130,10 @@ func _animate_bumblebee_step(fx_list: Array, cleared: Array, damaged: Array) -> 
 		var dash_dur: float = float(spec.get("dash_dur", 0.2))
 		var start_delay: float = float(spec.get("start_delay", 0.0))
 
+		var center_px: Vector2 = _cell_pixel_center(center)
 		var bee := BumblebeeFlyer.new()
 		bee.bee_size = cell_size
-		bee.position = _cell_pixel_center(center)
+		bee.position = center_px
 		bee.flight_angle = initial_angle
 		bee.buzz_strength = 1.15
 		bee.lift_height = 0.0
@@ -3656,48 +4167,103 @@ func _animate_bumblebee_step(fx_list: Array, cleared: Array, damaged: Array) -> 
 					bee.visible = true
 			)
 
-		btw.tween_property(bee, "lift_height", 1.0, takeoff_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		btw.parallel().tween_property(bee, "flight_angle", swoop_angle, takeoff_dur * 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		btw.tween_callback(func() -> void:
-			if is_instance_valid(bee):
-				bee.set_trail_emitting(true)
-		)
-		btw.tween_property(bee, "position", edge_start, swoop_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		btw.tween_property(bee, "flight_angle", dash_angle, turn_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		btw.parallel().tween_property(bee, "buzz_strength", 0.30, turn_dur)
-		btw.tween_property(bee, "position", edge_end, dash_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		btw.tween_callback(func() -> void:
-			if is_instance_valid(bee):
-				bee.set_trail_emitting(false)
-		)
-		btw.tween_property(bee, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		btw.tween_callback(func() -> void:
-			if is_instance_valid(bee):
-				bee.queue_free()
-		)
+		if is_jungle:
+			var liz_start_dur: float = 0.04
+			var liz_turn_dur: float = 0.11
+			var first_leg_dur: float = 0.06 if center_px.distance_to(edge_start) < cell_size * 0.6 else maxf(0.16, swoop_dur * 1.4)
+			var liz_dash_dur: float = dash_dur * 1.45
+			var exit_end: Vector2 = edge_end + (edge_end - edge_start).normalized() * (cell_size * 0.55)
+			btw.tween_property(bee, "flight_angle", swoop_angle, liz_start_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			btw.tween_callback(func() -> void:
+				if is_instance_valid(bee):
+					bee.set_trail_emitting(true)
+			)
+			btw.tween_property(bee, "position", edge_start, first_leg_dur).set_trans(Tween.TRANS_LINEAR)
+			btw.tween_property(bee, "flight_angle", dash_angle, liz_turn_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			btw.tween_property(bee, "position", exit_end, liz_dash_dur).set_trans(Tween.TRANS_LINEAR)
+			btw.tween_callback(func() -> void:
+				if is_instance_valid(bee):
+					bee.set_trail_emitting(false)
+			)
+			btw.tween_property(bee, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			btw.tween_callback(func() -> void:
+				if is_instance_valid(bee):
+					bee.queue_free()
+			)
 
-		var dash_start_time: float = start_delay + dash_start_offset
-		var sweep_dir: Vector2 = (edge_end - edge_start).normalized()
-		for i in range(lane_cells.size()):
-			var pos: Vector2i = lane_cells[i] as Vector2i
-			var has_grass_here: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
-			var has_obs_here: bool = _pending_obstacle_changes.has(pos)
-			if not cleared_set.has(pos) and not damaged_set.has(pos) and not has_grass_here and not has_obs_here:
-				continue
-			if handled_cells.has(pos):
-				continue
-			handled_cells[pos] = true
-			var center_pos: Vector2 = _cell_pixel_center(pos)
-			var total_len: float = maxf(1.0, (edge_end - edge_start).length())
-			var frac: float = clampf((center_pos - edge_start).length() / total_len, 0.0, 1.0)
-			var eased_t: float = acos(clampf(1.0 - 2.0 * frac, -1.0, 1.0)) / PI
-			var trigger_time: float = dash_start_time + dash_dur * eased_t
-			var is_clear: bool = cleared_set.has(pos)
-			var ptw: Tween = create_tween()
-			ptw.tween_interval(trigger_time)
-			ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, sweep_dir))
+			var leg1_vec: Vector2 = edge_start - center_px
+			var leg1_len: float = leg1_vec.length()
+			for i in range(lane_cells.size()):
+				var pos: Vector2i = lane_cells[i] as Vector2i
+				var has_grass_here: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
+				var has_obs_here: bool = _pending_obstacle_changes.has(pos)
+				if not cleared_set.has(pos) and not damaged_set.has(pos) and not has_grass_here and not has_obs_here:
+					continue
+				if handled_cells.has(pos):
+					continue
+				handled_cells[pos] = true
+				var cpos: Vector2 = _cell_pixel_center(pos)
+				var is_clear: bool = cleared_set.has(pos)
+				var on_first_leg: bool = leg1_len > 1.0 and (cpos - center_px).dot(leg1_vec) > 0.0
+				if on_first_leg:
+					var frac1: float = clampf((cpos - center_px).length() / leg1_len, 0.0, 1.0)
+					var trigger_time: float = start_delay + liz_start_dur + first_leg_dur * frac1
+					var hit_dir: Vector2 = leg1_vec.normalized()
+					var ptw: Tween = create_tween()
+					ptw.tween_interval(trigger_time)
+					ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, hit_dir))
+				else:
+					var full_len: float = maxf(1.0, (exit_end - edge_start).length())
+					var frac2: float = clampf((cpos - edge_start).length() / full_len, 0.0, 1.0)
+					var trigger_time: float = start_delay + liz_start_dur + first_leg_dur + liz_turn_dur + liz_dash_dur * frac2
+					var hit_dir: Vector2 = (exit_end - edge_start).normalized()
+					var ptw: Tween = create_tween()
+					ptw.tween_interval(trigger_time)
+					ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, hit_dir))
+			max_end_time = maxf(max_end_time, start_delay + liz_start_dur + first_leg_dur + liz_turn_dur + liz_dash_dur + 0.18)
+		else:
+			btw.tween_property(bee, "lift_height", 1.0, takeoff_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			btw.parallel().tween_property(bee, "flight_angle", swoop_angle, takeoff_dur * 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			btw.tween_callback(func() -> void:
+				if is_instance_valid(bee):
+					bee.set_trail_emitting(true)
+			)
+			btw.tween_property(bee, "position", edge_start, swoop_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			btw.tween_property(bee, "flight_angle", dash_angle, turn_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			btw.parallel().tween_property(bee, "buzz_strength", 0.30, turn_dur)
+			btw.tween_property(bee, "position", edge_end, dash_dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			btw.tween_callback(func() -> void:
+				if is_instance_valid(bee):
+					bee.set_trail_emitting(false)
+			)
+			btw.tween_property(bee, "modulate:a", 0.0, 0.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			btw.tween_callback(func() -> void:
+				if is_instance_valid(bee):
+					bee.queue_free()
+			)
 
-		max_end_time = maxf(max_end_time, dash_start_time + dash_dur + 0.18)
+			var dash_start_time: float = start_delay + dash_start_offset
+			var sweep_dir: Vector2 = (edge_end - edge_start).normalized()
+			for i in range(lane_cells.size()):
+				var pos: Vector2i = lane_cells[i] as Vector2i
+				var has_grass_here: bool = _backdrop_layer != null and _backdrop_layer.pending_grass_cells.has(pos)
+				var has_obs_here: bool = _pending_obstacle_changes.has(pos)
+				if not cleared_set.has(pos) and not damaged_set.has(pos) and not has_grass_here and not has_obs_here:
+					continue
+				if handled_cells.has(pos):
+					continue
+				handled_cells[pos] = true
+				var cpos: Vector2 = _cell_pixel_center(pos)
+				var total_len: float = maxf(1.0, (edge_end - edge_start).length())
+				var frac: float = clampf((cpos - edge_start).length() / total_len, 0.0, 1.0)
+				var eased_t: float = acos(clampf(1.0 - 2.0 * frac, -1.0, 1.0)) / PI
+				var trigger_time: float = dash_start_time + dash_dur * eased_t
+				var is_clear: bool = cleared_set.has(pos)
+				var ptw: Tween = create_tween()
+				ptw.tween_interval(trigger_time)
+				ptw.tween_callback(_on_bee_hit_cell.bind(pos, is_clear, sweep_dir))
+
+			max_end_time = maxf(max_end_time, dash_start_time + dash_dur + 0.18)
 
 	for key in cleared_set.keys():
 		var pos: Vector2i = key as Vector2i

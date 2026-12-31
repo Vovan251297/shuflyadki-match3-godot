@@ -105,6 +105,12 @@ static func parse_cell_token(token: String) -> CellData:
 				cell.obstacle_hp = 2
 				cell.obstacle_max_hp = 2
 				cell.is_movable = false
+			"C3":
+				cell.entity_type = "obstacle"
+				cell.obstacle_type = "totem"
+				cell.obstacle_hp = 3
+				cell.obstacle_max_hp = 3
+				cell.is_movable = false
 			"W":
 				cell.entity_type = "obstacle"
 				cell.obstacle_type = "weed"

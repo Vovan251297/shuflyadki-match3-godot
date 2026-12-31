@@ -41,7 +41,7 @@ var _lose_modal: Dictionary = {}
 
 
 func _ready() -> void:
-	AudioManager.play_gameplay_music()
+	_biome_id = maxi(1, GameManager.selected_biome_id)
 	_build_ui()
 	_build_modals()
 
@@ -121,6 +121,12 @@ func _make_hud_tex_style(path: String, modulate: Color = Color.WHITE) -> StyleBo
 	return sb
 
 
+func _hud_tex_path(filename: String) -> String:
+	if _biome_id == 2:
+		return "res://assets/gameplay_hud/jungle/" + filename
+	return "res://assets/gameplay_hud/" + filename
+
+
 func _build_hud(parent: VBoxContainer) -> void:
 	var hud_wrap := Control.new()
 	hud_wrap.name = "HudWrap"
@@ -131,7 +137,7 @@ func _build_hud(parent: VBoxContainer) -> void:
 
 	var hud_panel := TextureRect.new()
 	hud_panel.name = "HudPanel"
-	hud_panel.texture = UiTheme.load_tex("res://assets/gameplay_hud/hud_panel.webp")
+	hud_panel.texture = UiTheme.load_tex(_hud_tex_path("hud_panel.webp"))
 	hud_panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hud_panel.stretch_mode = TextureRect.STRETCH_SCALE
 	hud_panel.anchor_left = 0.0
@@ -170,7 +176,7 @@ func _build_hud(parent: VBoxContainer) -> void:
 
 	_moves_circle = TextureRect.new()
 	_moves_circle.name = "MovesCircle"
-	_moves_circle.texture = UiTheme.load_tex("res://assets/gameplay_hud/hud_moves_circle.webp")
+	_moves_circle.texture = UiTheme.load_tex(_hud_tex_path("hud_moves_circle.webp"))
 	_moves_circle.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_moves_circle.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_moves_circle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -216,7 +222,7 @@ func _build_hud(parent: VBoxContainer) -> void:
 	pause_btn.position = Vector2(22.0, 15.0)
 	pause_btn.focus_mode = Control.FOCUS_NONE
 	pause_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var pause_path := "res://assets/gameplay_hud/hud_pause_btn.webp"
+	var pause_path := _hud_tex_path("hud_pause_btn.webp")
 	pause_btn.add_theme_stylebox_override("normal", _make_hud_tex_style(pause_path))
 	pause_btn.add_theme_stylebox_override("hover", _make_hud_tex_style(pause_path, Color(1.06, 1.05, 1.02, 1.0)))
 	pause_btn.add_theme_stylebox_override("pressed", _make_hud_tex_style(pause_path, Color(0.88, 0.85, 0.80, 1.0)))
@@ -240,7 +246,7 @@ func _build_hud(parent: VBoxContainer) -> void:
 	hud_wrap.add_child(ribbon_wrap)
 
 	var ribbon_bg := TextureRect.new()
-	ribbon_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/hud_ribbon.webp")
+	ribbon_bg.texture = UiTheme.load_tex(_hud_tex_path("hud_ribbon.webp"))
 	ribbon_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ribbon_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	ribbon_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -324,7 +330,7 @@ func _make_booster_slot(booster_id: String, icon_name: String, label_text: Strin
 	btn.add_child(badge)
 
 	var badge_bg := TextureRect.new()
-	badge_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/badge_count_green.webp")
+	badge_bg.texture = UiTheme.load_tex(_hud_tex_path("badge_count_green.webp"))
 	badge_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	badge_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	badge_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -458,7 +464,7 @@ func _build_toolbar(parent: VBoxContainer) -> void:
 	_super_menu_button.add_child(super_badge)
 
 	_super_menu_badge_bg = TextureRect.new()
-	_super_menu_badge_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/badge_count_green.webp")
+	_super_menu_badge_bg.texture = UiTheme.load_tex(_hud_tex_path("badge_count_green.webp"))
 	_super_menu_badge_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_super_menu_badge_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_super_menu_badge_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -567,6 +573,13 @@ func _is_boss_level_data(level_data: LevelData) -> bool:
 
 
 func _background_path_for_level(level_data: LevelData) -> String:
+	var is_jungle := (level_data != null and level_data.biome == 2) or _biome_id == 2
+	if is_jungle:
+		if _is_boss_level_data(level_data):
+			return "res://assets/ui/backgrounds/bg_gameplay_jungle_sunset_boss.webp"
+		if posmod(level_data.level_id - 1, 2) == 0:
+			return "res://assets/ui/backgrounds/bg_gameplay_jungle_day.webp"
+		return "res://assets/ui/backgrounds/bg_gameplay_jungle_golden.webp"
 	if _is_boss_level_data(level_data):
 		return "res://assets/ui/backgrounds/bg_gameplay_meadows_sunset_boss.webp"
 	match posmod(level_data.level_id - 1, 3):
@@ -612,6 +625,7 @@ func _replace_board_view() -> void:
 
 
 func _apply_level_data(level_data: LevelData) -> void:
+	AudioManager.play_gameplay_music(_biome_id, _is_boss_level_data(level_data))
 	if _bg_tex != null:
 		_bg_tex.texture = UiTheme.load_tex(_background_path_for_level(level_data))
 	if _fly_layer != null:
@@ -650,6 +664,7 @@ func _biome_name_for_id(biome_id: int) -> String:
 func _show_missing_level_state(biome_id: int, _level_id: int) -> void:
 	_close_all_modals()
 	_biome_id = maxi(1, biome_id)
+	AudioManager.play_menu_music(_biome_id)
 	if "selected_biome_id" in GameManager:
 		GameManager.selected_biome_id = _biome_id
 	if _bg_tex != null:
@@ -765,7 +780,7 @@ func _refresh_hud() -> void:
 
 	_clear_container(_goals_container)
 	_goal_chips.clear()
-	var slot_tex := UiTheme.load_tex("res://assets/gameplay_hud/hud_goal_slot.webp")
+	var slot_tex := UiTheme.load_tex(_hud_tex_path("hud_goal_slot.webp"))
 	var title_font := UiTheme.get_title_font()
 	var goal_count := _model.goals.size()
 	var slot_px := 134.0
@@ -874,7 +889,7 @@ func _update_booster_slot_view(booster_id: String, count: int, is_active: bool) 
 
 	var has_stock := count > 0
 	btn.disabled = (not has_stock and not is_active)
-	var slot_path := "res://assets/gameplay_hud/booster_slot_active.webp" if (has_stock or is_active) else "res://assets/gameplay_hud/booster_slot_empty.webp"
+	var slot_path := _hud_tex_path("booster_slot_active.webp") if (has_stock or is_active) else _hud_tex_path("booster_slot_empty.webp")
 	var normal_mod := Color(1.08, 1.06, 0.86, 1.0) if is_active else Color.WHITE
 	btn.add_theme_stylebox_override("normal", _make_hud_tex_style(slot_path, normal_mod))
 	btn.add_theme_stylebox_override("hover", _make_hud_tex_style(slot_path, Color(1.06, 1.05, 1.02, 1.0)))
@@ -882,7 +897,7 @@ func _update_booster_slot_view(booster_id: String, count: int, is_active: bool) 
 	btn.add_theme_stylebox_override("disabled", _make_hud_tex_style(slot_path))
 	btn.scale = Vector2(1.06, 1.06) if is_active else Vector2.ONE
 	icon.modulate = Color.WHITE if (has_stock or is_active) else Color(0.75, 0.74, 0.72, 0.78)
-	badge_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/badge_count_green.webp" if has_stock else "res://assets/gameplay_hud/badge_count_gray.webp")
+	badge_bg.texture = UiTheme.load_tex(_hud_tex_path("badge_count_green.webp") if has_stock else _hud_tex_path("badge_count_gray.webp"))
 	badge_lbl.text = str(maxi(0, count))
 
 
@@ -1044,14 +1059,27 @@ func _goal_display_info(goal: Dictionary) -> Dictionary:
 				}
 
 	var key := g_id if g_id != "" else g_type
+	var is_jungle := _biome_id == 2
 	match key:
 		"grass":
+			if is_jungle:
+				return {
+					"name": "Мох",
+					"color": Color(0.28, 0.70, 0.24, 1.0),
+					"icon_path": "res://assets/obstacles/jungle_moss.webp",
+				}
 			return {
 				"name": "Трава",
 				"color": Color(0.28, 0.70, 0.24, 1.0),
 				"icon_path": "res://assets/obstacles/meadows_grass.webp",
 			}
 		"vine":
+			if is_jungle:
+				return {
+					"name": "Паутина",
+					"color": Color(0.18, 0.48, 0.18, 1.0),
+					"icon_path": "res://assets/obstacles/jungle_web.webp",
+				}
 			return {
 				"name": "Лоза",
 				"color": Color(0.18, 0.48, 0.18, 1.0),
@@ -1064,12 +1092,30 @@ func _goal_display_info(goal: Dictionary) -> Dictionary:
 				"icon_path": "",
 			}
 		"crate":
+			if is_jungle:
+				return {
+					"name": "Плитка",
+					"color": Color(0.68, 0.45, 0.22, 1.0),
+					"icon_path": "res://assets/obstacles/jungle_tile_1.webp",
+				}
 			return {
 				"name": "Ящики",
 				"color": Color(0.68, 0.45, 0.22, 1.0),
 				"icon_path": "res://assets/obstacles/meadows_crate_1.webp",
 			}
+		"totem":
+			return {
+				"name": "Тотем",
+				"color": Color(0.45, 0.56, 0.52, 1.0),
+				"icon_path": "res://assets/obstacles/jungle_totem_3.webp",
+			}
 		"weed":
+			if is_jungle:
+				return {
+					"name": "Плющ",
+					"color": Color(0.40, 0.56, 0.18, 1.0),
+					"icon_path": "res://assets/obstacles/jungle_ivy.webp",
+				}
 			return {
 				"name": "Сорняк",
 				"color": Color(0.40, 0.56, 0.18, 1.0),
@@ -1150,9 +1196,9 @@ func _refresh_super_menu_slot(active: String) -> void:
 	var has_stock := total > 0 and not used
 
 	_super_menu_button.disabled = (not has_stock and not is_active and not is_open)
-	var slot_path := "res://assets/gameplay_hud/booster_slot_locked.webp"
+	var slot_path := _hud_tex_path("booster_slot_locked.webp")
 	if has_stock or is_active or is_open:
-		slot_path = "res://assets/gameplay_hud/booster_slot_active.webp"
+		slot_path = _hud_tex_path("booster_slot_active.webp")
 	var normal_mod := Color(1.08, 1.06, 0.86, 1.0) if (is_active or is_open) else Color.WHITE
 	_super_menu_button.add_theme_stylebox_override("normal", _make_hud_tex_style(slot_path, normal_mod))
 	_super_menu_button.add_theme_stylebox_override("hover", _make_hud_tex_style(slot_path, Color(1.06, 1.05, 1.02, 1.0)))
@@ -1163,7 +1209,7 @@ func _refresh_super_menu_slot(active: String) -> void:
 	if _super_menu_icon != null:
 		_super_menu_icon.modulate = Color.WHITE if (has_stock or is_active) else Color(0.75, 0.74, 0.72, 0.78)
 	if _super_menu_badge_bg != null:
-		_super_menu_badge_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/badge_count_green.webp" if has_stock else "res://assets/gameplay_hud/badge_count_gray.webp")
+		_super_menu_badge_bg.texture = UiTheme.load_tex(_hud_tex_path("badge_count_green.webp") if has_stock else _hud_tex_path("badge_count_gray.webp"))
 	if _super_menu_badge_lbl != null:
 		_super_menu_badge_lbl.text = str(total)
 
@@ -1247,7 +1293,7 @@ func _add_super_popup_button(parent: HBoxContainer, booster_id: String, icon_id:
 	btn.add_child(badge)
 
 	var badge_bg := TextureRect.new()
-	badge_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/badge_count_green.webp")
+	badge_bg.texture = UiTheme.load_tex(_hud_tex_path("badge_count_green.webp"))
 	badge_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	badge_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	badge_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -1296,7 +1342,7 @@ func _refresh_super_popup_buttons() -> void:
 		var has_stock := count > 0 and (_model == null or not _model.super_booster_used)
 		if btn != null:
 			btn.disabled = not has_stock
-			var slot_path := "res://assets/gameplay_hud/booster_slot_active.webp" if has_stock else "res://assets/gameplay_hud/booster_slot_empty.webp"
+			var slot_path := _hud_tex_path("booster_slot_active.webp") if has_stock else _hud_tex_path("booster_slot_empty.webp")
 			btn.add_theme_stylebox_override("normal", _make_hud_tex_style(slot_path))
 			btn.add_theme_stylebox_override("hover", _make_hud_tex_style(slot_path, Color(1.06, 1.05, 1.02, 1.0)))
 			btn.add_theme_stylebox_override("pressed", _make_hud_tex_style(slot_path, Color(0.90, 0.87, 0.82, 1.0)))
@@ -1304,7 +1350,7 @@ func _refresh_super_popup_buttons() -> void:
 		if icon != null:
 			icon.modulate = Color.WHITE if has_stock else Color(0.75, 0.74, 0.72, 0.78)
 		if badge_bg != null:
-			badge_bg.texture = UiTheme.load_tex("res://assets/gameplay_hud/badge_count_green.webp" if has_stock else "res://assets/gameplay_hud/badge_count_gray.webp")
+			badge_bg.texture = UiTheme.load_tex(_hud_tex_path("badge_count_green.webp") if has_stock else _hud_tex_path("badge_count_gray.webp"))
 		if badge_lbl != null:
 			badge_lbl.text = str(count)
 

@@ -48,6 +48,33 @@ const TRACK_MILESTONES := [
 	{ "stars": 600, "title": "Главный трофей Лугов", "reward_text": "Мастер Лугов (600/600★), +300 серебра, +160 декора", "silver": 300, "decor": 160, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
 ]
 
+const TRACK_MILESTONES_JUNGLE := [
+	{ "stars": 10, "title": "Тропический старт", "reward_text": "Новое существо для лужайки, +60 серебра", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "kuvshinchik" },
+	{ "stars": 25, "title": "Шуфлядка мастера джунглей", "reward_text": "+1 Молоток, +30 декора", "silver": 0, "decor": 30, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 30, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +60 сереbra", "silver": 60, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "chop_chop" },
+	{ "stars": 50, "title": "Лиановая шкатулка", "reward_text": "Редкий сюрприз для лужайки, +1 Перчатка, +50 декора", "silver": 0, "decor": 50, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "jungle_feast", "unlock_creature": "" },
+	{ "stars": 70, "title": "Шкатулка джунглей", "reward_text": "+100 серебра, +40 декора", "silver": 100, "decor": 40, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 90, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "kaplun" },
+	{ "stars": 100, "title": "Супер-Шуфлядка джунглей I", "reward_text": "+1 Супер-крест, +120 серебра, +60 декора", "silver": 120, "decor": 60, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 125, "title": "Запас джунглей", "reward_text": "+1 Перчатка, +50 декора", "silver": 0, "decor": 50, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 150, "title": "Звёздная шуфлядка джунглей", "reward_text": "+120 серебра, +60 декора", "silver": 120, "decor": 60, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 160, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +1 Молоток", "silver": 0, "decor": 0, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "pleten" },
+	{ "stars": 180, "title": "Тайник джунглей", "reward_text": "+120 серебра, +60 декора", "silver": 120, "decor": 60, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 200, "title": "Супер-Шуфлядка джунглей II", "reward_text": "+1 Мега-бомба, +150 серебра, +80 декора", "silver": 150, "decor": 80, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 225, "title": "Ящик джунглей", "reward_text": "+1 Перчатка, +60 декора", "silver": 0, "decor": 60, "booster_id": "glove", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 240, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +120 серебра", "silver": 120, "decor": 0, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "bormotun" },
+	{ "stars": 250, "title": "Путь в Зиму", "reward_text": "Открывает Биом 3: Зима!, +150 серебра, +70 декора", "silver": 150, "decor": 70, "booster_id": "", "booster_count": 0, "unlock_biome": 3, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 275, "title": "Тропический набор", "reward_text": "+1 Молоток, +60 декора", "silver": 0, "decor": 60, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 300, "title": "Супер-Шуфлядка джунглей III", "reward_text": "+1 Пчелиный рой, +150 серебра, +90 декора", "silver": 150, "decor": 90, "booster_id": "super_swarm", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 330, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +120 серебра, +50 декора", "silver": 120, "decor": 50, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "shishko_klyuv" },
+	{ "stars": 365, "title": "Шуфлядка урожая джунглей", "reward_text": "+1 Молоток, +70 декора", "silver": 0, "decor": 70, "booster_id": "hammer", "booster_count": 1, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 400, "title": "Супер-Шуфлядка джунглей IV", "reward_text": "+1 Супер-крест, +180 серебра, +100 декора", "silver": 180, "decor": 100, "booster_id": "super_cross", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 450, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +200 серебра, +80 декора", "silver": 200, "decor": 80, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "barabanych" },
+	{ "stars": 500, "title": "Супер-Шуфлядка джунглей V", "reward_text": "+1 Мега-бомба, +200 серебра, +100 декора", "silver": 200, "decor": 100, "booster_id": "super_bomb_5x5", "booster_count": 1, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+	{ "stars": 550, "title": "Гость джунглей", "reward_text": "Новое существо для лужайки, +200 серебра, +90 декора", "silver": 200, "decor": 90, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": false, "rare_slot_pool": "", "unlock_creature": "tumannik" },
+	{ "stars": 600, "title": "Главный трофей Джунглей", "reward_text": "Мастер Джунглей (600/600★), +300 серебра, +160 декора", "silver": 300, "decor": 160, "booster_id": "", "booster_count": 0, "unlock_biome": 0, "is_super": true, "rare_slot_pool": "", "unlock_creature": "" },
+]
+
 const RARE_BUILDING_NAMES := {
 	"cafe:0": "Столовая: Самовар и ягоды",
 	"cafe:1": "Столовая: Тележка-пекарня",
@@ -58,6 +85,15 @@ const RARE_BUILDING_NAMES := {
 	"bathhouse:0": "Купель: Деревянная купель",
 	"bathhouse:1": "Купель: Каменный источник",
 	"bathhouse:2": "Купель: Ракушечная купель",
+	"jungle_feast:0": "Трапезная: Бамбуковая беседка",
+	"jungle_feast:1": "Трапезная: Каменный пир",
+	"jungle_feast:2": "Трапезная: Дерево изобилия",
+	"jungle_fun:0": "Площадь забав: Автомат майя",
+	"jungle_fun:1": "Площадь забав: Сцена барабанов",
+	"jungle_fun:2": "Площадь забав: Карусель джунглей",
+	"jungle_bath:0": "Купель: Деревянная купель",
+	"jungle_bath:1": "Купель: Источник ягуара",
+	"jungle_bath:2": "Купель: Лесной водопад",
 }
 
 const CREATURE_NAMES := {
@@ -69,6 +105,14 @@ const CREATURE_NAMES := {
 	"sonechka": "Сапун",
 	"fufachka": "Фуфачка",
 	"shuflyak": "Шуфляк",
+	"kuvshinchik": "Кувшинчик",
+	"chop_chop": "Чоп-Чоп",
+	"kaplun": "Каплун",
+	"pleten": "Плетень",
+	"bormotun": "Бормотун",
+	"shishko_klyuv": "Шишко-Клюв",
+	"barabanych": "Барабаныч",
+	"tumannik": "Туманник",
 }
 
 const BG_PATHS := {
@@ -107,14 +151,14 @@ var _shop_rows: Array = []
 
 
 func _ready() -> void:
-	AudioManager.play_menu_music()
 	_biome_id = _resolve_selected_biome_id()
+	AudioManager.play_menu_music(_biome_id)
 	_level_count = _get_biome_level_count(_biome_id)
 	_current_level_id = _resolve_current_level()
 	_current_page = clampi((_current_level_id - 1) / LEVELS_PER_PAGE, 0, TABS.size() - 1)
 	_tab_window_start = clampi(_current_page - (VISIBLE_TABS - 1), 0, maxi(0, TABS.size() - VISIBLE_TABS))
 	_build_background()
-	if _biome_id != 1:
+	if _biome_id != 1 and _biome_id != 2:
 		_build_unavailable_state()
 		return
 	_build_ui()
@@ -148,6 +192,24 @@ func _resolve_selected_biome_id() -> int:
 
 func _get_biome_name(biome_id: int) -> String:
 	return str(BIOME_NAMES.get(biome_id, "Биом %d" % biome_id))
+
+
+func _get_track_milestones() -> Array:
+	return TRACK_MILESTONES_JUNGLE if _biome_id == 2 else TRACK_MILESTONES
+
+
+func _ls_tex_path(filename: String) -> String:
+	if _biome_id == 2:
+		return "res://assets/level_select/jungle/" + filename
+	return "res://assets/level_select/" + filename
+
+
+func _apply_tex_button(btn: Button, tex_path: String) -> void:
+	btn.add_theme_stylebox_override("normal", _make_texture_style(tex_path))
+	btn.add_theme_stylebox_override("hover", _make_texture_style(tex_path, Color(1.06, 1.05, 1.02, 1.0)))
+	btn.add_theme_stylebox_override("pressed", _make_texture_style(tex_path, Color(0.90, 0.87, 0.82, 1.0)))
+	btn.add_theme_stylebox_override("disabled", _make_texture_style(tex_path, Color(0.75, 0.75, 0.75, 0.85)))
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 
 func _get_biome_level_count(biome_id: int) -> int:
@@ -294,7 +356,13 @@ func _build_header(parent: VBoxContainer) -> void:
 	back_btn.name = "BackButton"
 	back_btn.size = Vector2(144.0, 144.0)
 	back_btn.position = Vector2(0.0, 4.0)
-	UiTheme.style_back_button(back_btn, 144.0)
+	if _biome_id == 2:
+		back_btn.text = ""
+		back_btn.focus_mode = Control.FOCUS_NONE
+		back_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		_apply_tex_button(back_btn, _ls_tex_path("btn_back_wood.webp"))
+	else:
+		UiTheme.style_back_button(back_btn, 144.0)
 	back_btn.pressed.connect(_on_back_to_biomes)
 	left_slot.add_child(back_btn)
 
@@ -307,7 +375,7 @@ func _build_header(parent: VBoxContainer) -> void:
 
 	var banner := TextureRect.new()
 	banner.name = "BannerRibbon"
-	banner.texture = UiTheme.load_tex("res://assets/level_select/banner_ribbon.webp")
+	banner.texture = UiTheme.load_tex(_ls_tex_path("banner_ribbon.webp"))
 	banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	banner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -337,6 +405,7 @@ func _build_header(parent: VBoxContainer) -> void:
 	leaf_l.custom_minimum_size = Vector2(72.0, 44.0)
 	leaf_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	leaf_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	leaf_l.visible = (_biome_id != 2)
 	ribbon_row.add_child(leaf_l)
 
 	var title := Label.new()
@@ -352,6 +421,10 @@ func _build_header(parent: VBoxContainer) -> void:
 	title.add_theme_color_override("font_color", Color(0.99, 0.94, 0.78, 1.0))
 	title.add_theme_color_override("font_outline_color", Color(0.28, 0.14, 0.05, 0.98))
 	title.add_theme_constant_override("outline_size", 6)
+	if _biome_id == 2:
+		title.add_theme_color_override("font_color", Color("#3E200C"))
+		title.add_theme_color_override("font_outline_color", Color(1.0, 0.96, 0.86, 0.92))
+		title.add_theme_constant_override("outline_size", 4)
 	ribbon_row.add_child(title)
 
 	var leaf_r := TextureRect.new()
@@ -362,6 +435,7 @@ func _build_header(parent: VBoxContainer) -> void:
 	leaf_r.custom_minimum_size = Vector2(72.0, 44.0)
 	leaf_r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	leaf_r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	leaf_r.visible = (_biome_id != 2)
 	ribbon_row.add_child(leaf_r)
 
 	var right_slot := Control.new()
@@ -379,7 +453,10 @@ func _build_header(parent: VBoxContainer) -> void:
 	_stars_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_stars_button.focus_mode = Control.FOCUS_NONE
 	_stars_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	UiTheme.style_nav_button(_stars_button, 38, false)
+	if _biome_id == 2:
+		_apply_tex_button(_stars_button, _ls_tex_path("star_pill.webp"))
+	else:
+		UiTheme.style_nav_button(_stars_button, 38, false)
 	_stars_button.pressed.connect(_open_track_modal)
 	right_slot.add_child(_stars_button)
 
@@ -478,9 +555,11 @@ func _build_tabs(parent: VBoxContainer) -> void:
 	arrow_l.name = "TabArrowLeft"
 	arrow_l.text = ""
 	arrow_l.custom_minimum_size = Vector2(72.0, 72.0)
+	if _biome_id == 2:
+		arrow_l.custom_minimum_size = Vector2(76.0, 76.0)
 	arrow_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	arrow_l.focus_mode = Control.FOCUS_NONE
-	var arrow_l_style := _make_texture_style("res://assets/level_select/tab_arrow_l.webp")
+	var arrow_l_style := _make_texture_style(_ls_tex_path("tab_arrow_l.webp"))
 	arrow_l.add_theme_stylebox_override("normal", arrow_l_style)
 	arrow_l.add_theme_stylebox_override("hover", arrow_l_style)
 	arrow_l.add_theme_stylebox_override("pressed", arrow_l_style)
@@ -534,9 +613,11 @@ func _build_tabs(parent: VBoxContainer) -> void:
 	arrow_r.name = "TabArrowRight"
 	arrow_r.text = ""
 	arrow_r.custom_minimum_size = Vector2(72.0, 72.0)
+	if _biome_id == 2:
+		arrow_r.custom_minimum_size = Vector2(76.0, 76.0)
 	arrow_r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	arrow_r.focus_mode = Control.FOCUS_NONE
-	var arrow_r_style := _make_texture_style("res://assets/level_select/tab_arrow_r.webp")
+	var arrow_r_style := _make_texture_style(_ls_tex_path("tab_arrow_r.webp"))
 	arrow_r.add_theme_stylebox_override("normal", arrow_r_style)
 	arrow_r.add_theme_stylebox_override("hover", arrow_r_style)
 	arrow_r.add_theme_stylebox_override("pressed", arrow_r_style)
@@ -551,7 +632,7 @@ func _build_tabs(parent: VBoxContainer) -> void:
 
 func _style_tab_button(tab_btn: Button, is_active: bool, is_unlocked: bool) -> void:
 	tab_btn.custom_minimum_size = Vector2(184.0, 90.0) if is_active else Vector2(184.0, 82.0)
-	var tex_path := "res://assets/level_select/tab_active.webp" if is_active else "res://assets/level_select/tab_inactive.webp"
+	var tex_path := _ls_tex_path("tab_active.webp") if is_active else _ls_tex_path("tab_inactive.webp")
 	var style := _make_texture_style(tex_path)
 	if is_active:
 		style.content_margin_bottom = 10.0
@@ -603,43 +684,60 @@ func _build_drawer(parent: VBoxContainer) -> void:
 	drawer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wrap.add_child(drawer)
 
-	var parchment := TextureRect.new()
-	parchment.name = "Parchment"
-	parchment.texture = UiTheme.load_tex("res://assets/level_select/drawer_parchment.webp")
-	parchment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	parchment.stretch_mode = TextureRect.STRETCH_SCALE
-	parchment.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parchment.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	parchment.offset_left = 50.0
-	parchment.offset_top = 46.0
-	parchment.offset_right = -50.0
-	parchment.offset_bottom = -114.0
-	drawer.add_child(parchment)
+	if _biome_id == 2:
+		var frame := TextureRect.new()
+		frame.name = "Frame"
+		frame.texture = UiTheme.load_tex(_ls_tex_path("drawer_frame.webp"))
+		frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		frame.stretch_mode = TextureRect.STRETCH_SCALE
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		drawer.add_child(frame)
+	else:
+		var parchment := TextureRect.new()
+		parchment.name = "Parchment"
+		parchment.texture = UiTheme.load_tex("res://assets/level_select/drawer_parchment.webp")
+		parchment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		parchment.stretch_mode = TextureRect.STRETCH_SCALE
+		parchment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		parchment.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		parchment.offset_left = 50.0
+		parchment.offset_top = 46.0
+		parchment.offset_right = -50.0
+		parchment.offset_bottom = -114.0
+		drawer.add_child(parchment)
 
-	_add_drawer_corner_vines(drawer)
+		_add_drawer_corner_vines(drawer)
 
 	_drawer_grid = GridContainer.new()
 	_drawer_grid.name = "LevelGrid"
 	_drawer_grid.columns = 5
 	_drawer_grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_drawer_grid.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_drawer_grid.offset_left = 102.0
-	_drawer_grid.offset_top = 96.0
-	_drawer_grid.offset_right = -102.0
-	_drawer_grid.offset_bottom = -164.0
+	if _biome_id == 2:
+		_drawer_grid.offset_left = 104.0
+		_drawer_grid.offset_top = 104.0
+		_drawer_grid.offset_right = -104.0
+		_drawer_grid.offset_bottom = -170.0
+	else:
+		_drawer_grid.offset_left = 102.0
+		_drawer_grid.offset_top = 96.0
+		_drawer_grid.offset_right = -102.0
+		_drawer_grid.offset_bottom = -164.0
 	_drawer_grid.add_theme_constant_override("h_separation", 10)
 	_drawer_grid.add_theme_constant_override("v_separation", 16)
 	drawer.add_child(_drawer_grid)
 	_rebuild_level_grid()
 
-	var frame := TextureRect.new()
-	frame.name = "Frame"
-	frame.texture = UiTheme.load_tex("res://assets/level_select/drawer_frame.webp")
-	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	frame.stretch_mode = TextureRect.STRETCH_SCALE
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	drawer.add_child(frame)
+	if _biome_id != 2:
+		var frame := TextureRect.new()
+		frame.name = "Frame"
+		frame.texture = UiTheme.load_tex(_ls_tex_path("drawer_frame.webp"))
+		frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		frame.stretch_mode = TextureRect.STRETCH_SCALE
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		drawer.add_child(frame)
 
 
 func _add_drawer_corner_vines(drawer: Control) -> void:
@@ -726,18 +824,18 @@ func _make_level_cell(level_id: int) -> CenterContainer:
 
 	if is_boss:
 		btn_size = Vector2(138.0, 144.0)
-		tex_path = "res://assets/level_select/tile_boss.webp"
+		tex_path = _ls_tex_path("tile_boss.webp")
 		if not unlocked:
 			normal_mod = Color(0.86, 0.86, 0.90, 0.96)
 	elif is_current and not is_boss:
 		btn_size = Vector2(136.0, 142.0)
-		tex_path = "res://assets/level_select/tile_current.webp"
+		tex_path = _ls_tex_path("tile_current.webp")
 	elif unlocked and not is_current and not is_boss:
 		btn_size = Vector2(128.0, 136.0)
-		tex_path = "res://assets/level_select/tile_done.webp"
+		tex_path = _ls_tex_path("tile_done.webp")
 	else:
 		btn_size = Vector2(128.0, 136.0)
-		tex_path = "res://assets/level_select/tile_locked.webp"
+		tex_path = _ls_tex_path("tile_locked.webp")
 
 	btn.custom_minimum_size = btn_size
 	btn.size = btn_size
@@ -935,9 +1033,14 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	meadow_btn.name = "MeadowButton"
 	meadow_btn.text = ""
 	meadow_btn.custom_minimum_size = Vector2(450.0, 138.0)
+	if _biome_id == 2:
+		meadow_btn.custom_minimum_size = Vector2(448.0, 184.0)
 	meadow_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meadow_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(meadow_btn, false, 50)
+	if _biome_id == 2:
+		_apply_tex_button(meadow_btn, _ls_tex_path("btn_bottom_left.webp"))
+	else:
+		UiTheme.style_button(meadow_btn, false, 50)
 	meadow_btn.pressed.connect(_on_open_meadow)
 	bottom.add_child(meadow_btn)
 
@@ -947,14 +1050,25 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	meadow_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	meadow_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	meadow_row.add_theme_constant_override("separation", 14)
+	if _biome_id == 2:
+		meadow_row.offset_left = 48.0
+		meadow_row.offset_right = -48.0
+		meadow_row.offset_top = 4.0
+		meadow_row.offset_bottom = -4.0
+		meadow_row.add_theme_constant_override("separation", 10)
 	meadow_btn.add_child(meadow_row)
 
 	var meadow_icon := TextureRect.new()
 	meadow_icon.name = "MeadowIcon"
-	meadow_icon.texture = UiTheme.get_icon("meadow")
+	if _biome_id == 2:
+		meadow_icon.texture = UiTheme.load_tex(_ls_tex_path("icon_pyramid.webp"))
+	else:
+		meadow_icon.texture = UiTheme.get_icon("meadow")
 	meadow_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	meadow_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	meadow_icon.custom_minimum_size = Vector2(62.0, 62.0)
+	if _biome_id == 2:
+		meadow_icon.custom_minimum_size = Vector2(50.0, 50.0)
 	meadow_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	meadow_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	meadow_row.add_child(meadow_icon)
@@ -968,6 +1082,8 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	if nav_font != null:
 		meadow_label.add_theme_font_override("font", nav_font)
 	meadow_label.add_theme_font_size_override("font_size", 50)
+	if _biome_id == 2:
+		meadow_label.add_theme_font_size_override("font_size", 36)
 	meadow_label.add_theme_color_override("font_color", Color("#42240F"))
 	meadow_row.add_child(meadow_label)
 
@@ -975,9 +1091,14 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_btn.name = "ShopButton"
 	shop_btn.text = ""
 	shop_btn.custom_minimum_size = Vector2(450.0, 138.0)
+	if _biome_id == 2:
+		shop_btn.custom_minimum_size = Vector2(448.0, 184.0)
 	shop_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shop_btn.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(shop_btn, false, 50)
+	if _biome_id == 2:
+		_apply_tex_button(shop_btn, _ls_tex_path("btn_bottom_right.webp"))
+	else:
+		UiTheme.style_button(shop_btn, false, 50)
 	shop_btn.pressed.connect(_open_shop_modal)
 	bottom.add_child(shop_btn)
 
@@ -987,14 +1108,25 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	shop_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shop_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	shop_row.add_theme_constant_override("separation", 14)
+	if _biome_id == 2:
+		shop_row.offset_left = 48.0
+		shop_row.offset_right = -48.0
+		shop_row.offset_top = 4.0
+		shop_row.offset_bottom = -4.0
+		shop_row.add_theme_constant_override("separation", 10)
 	shop_btn.add_child(shop_row)
 
 	var shop_icon := TextureRect.new()
 	shop_icon.name = "ShopIcon"
-	shop_icon.texture = UiTheme.get_icon("hammer")
+	if _biome_id == 2:
+		shop_icon.texture = UiTheme.load_tex(_ls_tex_path("icon_hammer.webp"))
+	else:
+		shop_icon.texture = UiTheme.get_icon("hammer")
 	shop_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shop_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	shop_icon.custom_minimum_size = Vector2(62.0, 62.0)
+	if _biome_id == 2:
+		shop_icon.custom_minimum_size = Vector2(50.0, 50.0)
 	shop_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shop_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shop_row.add_child(shop_icon)
@@ -1007,6 +1139,8 @@ func _build_bottom_bar(parent: VBoxContainer) -> void:
 	if nav_font != null:
 		shop_label.add_theme_font_override("font", nav_font)
 	shop_label.add_theme_font_size_override("font_size", 50)
+	if _biome_id == 2:
+		shop_label.add_theme_font_size_override("font_size", 36)
 	shop_label.add_theme_color_override("font_color", Color("#42240F"))
 	shop_row.add_child(shop_label)
 
@@ -1124,7 +1258,7 @@ func _update_current_node_pulse() -> void:
 func _count_unclaimed_track_rewards() -> int:
 	var total_stars := GameManager.get_biome_stars(_biome_id)
 	var count := 0
-	for m in TRACK_MILESTONES:
+	for m in _get_track_milestones():
 		if total_stars >= int(m.get("stars", 0)) and not GameManager.is_track_reward_claimed(_biome_id, int(m.get("stars", 0))):
 			count += 1
 	return count
@@ -1183,18 +1317,32 @@ func _build_track_modal() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "TrackPanel"
 	panel.custom_minimum_size = Vector2(930.0, 1280.0)
-	var panel_tex := UiTheme.load_tex("res://assets/reward_track/modal_panel.webp")
+	var is_jungle: bool = (_biome_id == 2)
+	var panel_tex := UiTheme.load_tex(
+		"res://assets/reward_track/jungle/modal_panel.webp" if is_jungle
+	else "res://assets/reward_track/modal_panel.webp"
+	)
 	if panel_tex != null:
 		var psb := StyleBoxTexture.new()
 		psb.texture = panel_tex
-		psb.texture_margin_left = 110.0
-		psb.texture_margin_right = 110.0
-		psb.texture_margin_top = 120.0
-		psb.texture_margin_bottom = 80.0
-		psb.content_margin_left = 48.0
-		psb.content_margin_right = 44.0
-		psb.content_margin_top = 56.0
-		psb.content_margin_bottom = 48.0
+		if is_jungle:
+			psb.texture_margin_left = 92.0
+			psb.texture_margin_right = 92.0
+			psb.texture_margin_top = 102.0
+			psb.texture_margin_bottom = 92.0
+			psb.content_margin_left = 54.0
+			psb.content_margin_right = 54.0
+			psb.content_margin_top = 48.0
+			psb.content_margin_bottom = 52.0
+		else:
+			psb.texture_margin_left = 110.0
+			psb.texture_margin_right = 110.0
+			psb.texture_margin_top = 120.0
+			psb.texture_margin_bottom = 80.0
+			psb.content_margin_left = 48.0
+			psb.content_margin_right = 44.0
+			psb.content_margin_top = 56.0
+			psb.content_margin_bottom = 48.0
 		panel.add_theme_stylebox_override("panel", psb)
 	else:
 		panel.add_theme_stylebox_override("panel", UiTheme.make_framed_parchment_panel(30, 26))
@@ -1209,15 +1357,47 @@ func _build_track_modal() -> void:
 	root_vbox.add_theme_constant_override("separation", 18)
 	panel.add_child(root_vbox)
 
-	var title := Label.new()
-	title.name = "Title"
-	title.text = "Дорожка наград Лугов"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var title_font := UiTheme.get_title_font()
-	if title_font != null:
-		title.add_theme_font_override("font", title_font)
-	UiTheme.style_label(title, 48, Color(0.24, 0.14, 0.06, 1.0))
-	root_vbox.add_child(title)
+	if is_jungle:
+		var title_wrap := Control.new()
+		title_wrap.name = "TitleRibbonWrap"
+		title_wrap.custom_minimum_size = Vector2(0.0, 134.0)
+		title_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		var ribbon := TextureRect.new()
+		ribbon.texture = UiTheme.load_tex("res://assets/ui/jungle/modal_ribbon.webp")
+		ribbon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ribbon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ribbon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		ribbon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		title_wrap.add_child(ribbon)
+
+		var j_title := Label.new()
+		j_title.name = "Title"
+		j_title.text = "Дорожка наград Джунглей"
+		j_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		j_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		j_title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		j_title.offset_top = -6.0
+		j_title.offset_bottom = -6.0
+		j_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var j_title_font := UiTheme.get_title_font()
+		if j_title_font != null:
+			j_title.add_theme_font_override("font", j_title_font)
+		UiTheme.style_label(j_title, 38, Color(0.24, 0.13, 0.05, 1.0))
+		title_wrap.add_child(j_title)
+
+		root_vbox.add_child(title_wrap)
+	else:
+		var title := Label.new()
+		title.name = "Title"
+		title.text = "Дорожка наград Лугов"
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var title_font := UiTheme.get_title_font()
+		if title_font != null:
+			title.add_theme_font_override("font", title_font)
+		UiTheme.style_label(title, 48, Color(0.24, 0.14, 0.06, 1.0))
+		root_vbox.add_child(title)
 
 	# Horizontal star progress bar
 	var bar_wrap := Control.new()
@@ -1298,7 +1478,8 @@ func _build_track_modal() -> void:
 
 	_track_progress_label = Label.new()
 	_track_progress_label.name = "ProgressLabel"
-	_track_progress_label.text = "0 / %d" % int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 600))
+	var milestones := _get_track_milestones()
+	_track_progress_label.text = "0 / %d" % int(milestones[milestones.size() - 1].get("stars", 600))
 	_track_progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_track_progress_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bold_font := UiTheme.get_button_font()
@@ -1328,10 +1509,14 @@ func _build_track_modal() -> void:
 	var close := Button.new()
 	close.name = "CloseButton"
 	close.text = "Закрыть"
-	close.custom_minimum_size = Vector2(360.0, 112.0)
+	if is_jungle:
+		close.custom_minimum_size = Vector2(390.0, 124.0)
+		UiTheme.style_button(close, false, 34, 2)
+	else:
+		close.custom_minimum_size = Vector2(360.0, 112.0)
+		UiTheme.style_button(close, false, 34, 1)
 	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close.focus_mode = Control.FOCUS_NONE
-	UiTheme.style_button(close, false, 34)
 	close.pressed.connect(_close_track_modal)
 	root_vbox.add_child(close)
 
@@ -1354,25 +1539,26 @@ func _refresh_track_modal() -> void:
 	for child in _track_list.get_children():
 		_track_list.remove_child(child)
 		child.queue_free()
+	var milestones := _get_track_milestones()
 	var total_stars := GameManager.get_biome_stars(_biome_id)
-	var max_stars := int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 600))
-	if not TRACK_MILESTONES.is_empty():
-		max_stars = int(TRACK_MILESTONES[TRACK_MILESTONES.size() - 1].get("stars", 600))
+	var max_stars := 600
+	if not milestones.is_empty():
+		max_stars = int(milestones[milestones.size() - 1].get("stars", 600))
 	if _track_progress_label != null:
 		_track_progress_label.text = "%d / %d" % [total_stars, max_stars]
 	if _track_progress_fill != null:
 		var ratio := clampf(float(total_stars) / float(maxi(1, max_stars)), 0.0, 1.0)
 		_track_progress_fill.anchor_right = ratio
 
-	var total_count := TRACK_MILESTONES.size()
+	var total_count := milestones.size()
 	for idx in range(total_count):
-		var milestone: Dictionary = TRACK_MILESTONES[idx]
+		var milestone: Dictionary = milestones[idx]
 		var stars := int(milestone.get("stars", 0))
 		var claimed := GameManager.is_track_reward_claimed(_biome_id, stars)
 		var available := total_stars >= stars
 		var next_reached := false
 		if idx + 1 < total_count:
-			next_reached = total_stars >= int(TRACK_MILESTONES[idx + 1].get("stars", 999))
+			next_reached = total_stars >= int(milestones[idx + 1].get("stars", 999))
 		_track_list.add_child(_make_track_row(milestone, idx, total_count, claimed, available, next_reached))
 
 
@@ -1634,6 +1820,15 @@ func _build_milestone_reward_lines(milestone: Dictionary) -> Array[String]:
 	return lines
 
 
+func _reset_track_scroll_drag() -> void:
+	if _track_scroll == null or not is_instance_valid(_track_scroll):
+		return
+	var saved_v: int = _track_scroll.scroll_vertical
+	_track_scroll.visible = false
+	_track_scroll.visible = true
+	_track_scroll.scroll_vertical = saved_v
+
+
 func _on_claim_pressed(milestone: Dictionary) -> void:
 	var claimed := GameManager.claim_track_reward(
 		_biome_id,
@@ -1648,8 +1843,13 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 	)
 	if not claimed:
 		return
+	_reset_track_scroll_drag()
 	_refresh_track_modal()
 	_refresh_hud()
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	_reset_track_scroll_drag()
 	var popup: CanvasLayer = DRAWER_OPEN_POPUP_SCRIPT.new()
 	add_child(popup)
 	var title_text := str(milestone.get("title", "Награда получена"))
@@ -1688,6 +1888,8 @@ func _on_claim_pressed(milestone: Dictionary) -> void:
 	var on_popup_closed := func() -> void:
 		_refresh_track_modal()
 		_refresh_hud()
+		_reset_track_scroll_drag()
+		call_deferred("_reset_track_scroll_drag")
 	popup.show_reward(title_text, reward_lines, tier, on_popup_closed, "", card_path)
 
 

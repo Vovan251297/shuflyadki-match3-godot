@@ -1,0 +1,467 @@
+{
+  "meadow_id": "meadow_2_jungle",
+  "biome": 2,
+  "title": "ЛУЖАЙКА · ДЖУНГЛИ",
+  "world_size": [
+    2048,
+    2048
+  ],
+  "default_camera_pos": [
+    1024,
+    1024
+  ],
+  "background": "res://assets/meadow/jungle/bg_meadow_jungle.webp",
+  "slots": [
+    {
+      "id": "jungle_drawer",
+      "category": "decor",
+      "is_rare": false,
+      "unlock_stars": 6,
+      "title": "Шуфлядка джунглей",
+      "sign_label": "Шуфлядка",
+      "pos": [
+        1124,
+        1180
+      ],
+      "scale": 0.71,
+      "styles": [
+        {
+          "title": "Тростниковый ящик",
+          "cost": 60,
+          "sprite": "res://assets/meadow/jungle/drawer_thatch.webp"
+        },
+        {
+          "title": "Каменный тотем",
+          "cost": 100,
+          "sprite": "res://assets/meadow/jungle/drawer_totem.webp"
+        },
+        {
+          "title": "Бамбуковый комод",
+          "cost": 140,
+          "sprite": "res://assets/meadow/jungle/drawer_bamboo.webp"
+        },
+        {
+          "title": "Золотой комод",
+          "cost": 180,
+          "sprite": "res://assets/meadow/jungle/drawer_gold.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_burrow",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 15,
+      "title": "Хижина джунглей",
+      "sign_label": "Хижина",
+      "pos": [
+        1620,
+        1030
+      ],
+      "scale": 0.78,
+      "styles": [
+        {
+          "title": "Землянка майя",
+          "cost": 90,
+          "sprite": "res://assets/meadow/jungle/burrow_hill.webp"
+        },
+        {
+          "title": "Бамбуковая хижина",
+          "cost": 140,
+          "sprite": "res://assets/meadow/jungle/burrow_bamboo.webp"
+        },
+        {
+          "title": "Домик-цветок",
+          "cost": 190,
+          "sprite": "res://assets/meadow/jungle/burrow_lotus.webp"
+        },
+        {
+          "title": "Каменный домик",
+          "cost": 250,
+          "sprite": "res://assets/meadow/jungle/burrow_temple.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_apiary",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 75,
+      "title": "Тропическая пасека",
+      "sign_label": "Пасека",
+      "pos": [
+        530,
+        1510
+      ],
+      "scale": 0.8,
+      "styles": [
+        {
+          "title": "Цветочные ульи",
+          "cost": 120,
+          "sprite": "res://assets/meadow/jungle/apiary_flower.webp"
+        },
+        {
+          "title": "Каменная пасека",
+          "cost": 180,
+          "sprite": "res://assets/meadow/jungle/apiary_stone.webp"
+        },
+        {
+          "title": "Бамбуковая пергола",
+          "cost": 240,
+          "sprite": "res://assets/meadow/jungle/apiary_pergola.webp"
+        },
+        {
+          "title": "Соломенные ульи",
+          "cost": 310,
+          "sprite": "res://assets/meadow/jungle/apiary_thatch.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_mill",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 150,
+      "title": "Водяная мельница",
+      "sign_label": "Мельница",
+      "pos": [
+        532,
+        1144
+      ],
+      "scale": 0.93,
+      "styles": [
+        {
+          "title": "Хижина на сваях",
+          "cost": 150,
+          "sprite": "res://assets/meadow/jungle/mill_stilt.webp"
+        },
+        {
+          "title": "Храм-мельница",
+          "cost": 220,
+          "sprite": "res://assets/meadow/jungle/mill_temple.webp"
+        },
+        {
+          "title": "Тропическая пекарня",
+          "cost": 290,
+          "sprite": "res://assets/meadow/jungle/mill_bakery.webp"
+        },
+        {
+          "title": "Кристальный водопад",
+          "cost": 370,
+          "sprite": "res://assets/meadow/jungle/mill_crystal.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_villa",
+      "category": "building",
+      "is_rare": false,
+      "unlock_stars": 280,
+      "title": "Усадьба джунглей",
+      "sign_label": "Усадьба",
+      "pos": [
+        990,
+        689
+      ],
+      "scale": 1.0,
+      "styles": [
+        {
+          "title": "Вилла с прудом",
+          "cost": 170,
+          "sprite": "res://assets/meadow/jungle/villa_pond.webp"
+        },
+        {
+          "title": "Каменный двор",
+          "cost": 250,
+          "sprite": "res://assets/meadow/jungle/villa_stone.webp"
+        },
+        {
+          "title": "Дом кристаллов",
+          "cost": 330,
+          "sprite": "res://assets/meadow/jungle/villa_crystal.webp"
+        },
+        {
+          "title": "Сад травника",
+          "cost": 410,
+          "sprite": "res://assets/meadow/jungle/villa_herbal.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_feast",
+      "category": "building",
+      "is_rare": true,
+      "unlock_stars": 0,
+      "title": "Фруктовая трапезная",
+      "sign_label": "Трапезная",
+      "pos": [
+        1524,
+        740
+      ],
+      "scale": 0.99,
+      "styles": [
+        {
+          "title": "Бамбуковая беседка",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/feast_bamboo.webp"
+        },
+        {
+          "title": "Каменный пир",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/feast_ruins.webp"
+        },
+        {
+          "title": "Дерево изобилия",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/feast_tree.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_fun",
+      "category": "building",
+      "is_rare": true,
+      "unlock_stars": 0,
+      "title": "Площадь забав",
+      "sign_label": "Забавы",
+      "pos": [
+        510,
+        677
+      ],
+      "scale": 0.97,
+      "styles": [
+        {
+          "title": "Автомат майя",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/fun_gacha.webp"
+        },
+        {
+          "title": "Сцена барабанов",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/fun_drums.webp"
+        },
+        {
+          "title": "Карусель джунглей",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/fun_carousel.webp"
+        }
+      ]
+    },
+    {
+      "id": "jungle_bath",
+      "category": "building",
+      "is_rare": true,
+      "unlock_stars": 0,
+      "title": "Тропическая купель",
+      "sign_label": "Купель",
+      "pos": [
+        1480,
+        1443
+      ],
+      "scale": 1.05,
+      "styles": [
+        {
+          "title": "Деревянная купель",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/bath_barrel.webp"
+        },
+        {
+          "title": "Источник ягуара",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/bath_jaguar.webp"
+        },
+        {
+          "title": "Лесной водопад",
+          "cost": 0,
+          "sprite": "res://assets/meadow/jungle/bath_waterfall.webp"
+        }
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "id": "kuvshinchik",
+      "title": "Кувшинчик",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/kuvshinchik.webp",
+      "color": "#9CC97E",
+      "unlock_stars": 10,
+      "walk_front": "res://assets/meadow/creatures/kuvshinchik_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/kuvshinchik_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/kuvshinchik_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Прятки в ракушке!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "chop_chop",
+      "title": "Чоп-Чоп",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/chop_chop.webp",
+      "color": "#5C8ED6",
+      "unlock_stars": 30,
+      "walk_front": "res://assets/meadow/creatures/chop_chop_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/chop_chop_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/chop_chop_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Ягодный прыжок!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "kaplun",
+      "title": "Каплун",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/kaplun.webp",
+      "color": "#42B5B8",
+      "unlock_stars": 90,
+      "walk_front": "res://assets/meadow/creatures/kaplun_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/kaplun_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/kaplun_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Громкий привет!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "pleten",
+      "title": "Плетень",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/pleten.webp",
+      "color": "#E07A5F",
+      "unlock_stars": 160,
+      "walk_front": "res://assets/meadow/creatures/pleten_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/pleten_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/pleten_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Щелчок клешнёй!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "bormotun",
+      "title": "Бормотун",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/bormotun.webp",
+      "color": "#9B7B56",
+      "unlock_stars": 240,
+      "walk_front": "res://assets/meadow/creatures/bormotun_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/bormotun_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/bormotun_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Моховой чих!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "shishko_klyuv",
+      "title": "Шишко-Клюв",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/shishko_klyuv.webp",
+      "color": "#8E9AAF",
+      "unlock_stars": 330,
+      "walk_front": "res://assets/meadow/creatures/shishko_klyuv_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/shishko_klyuv_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/shishko_klyuv_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Лесное ух-ух!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "barabanych",
+      "title": "Барабаныч",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/barabanych.webp",
+      "color": "#F28482",
+      "unlock_stars": 450,
+      "walk_front": "res://assets/meadow/creatures/barabanych_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/barabanych_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/barabanych_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Радужный ритм!",
+      "move_speed_scale": 0.68
+    },
+    {
+      "id": "tumannik",
+      "title": "Туманник",
+      "cost": 0,
+      "max_count": 1,
+      "source": "collection",
+      "sprite": "res://assets/meadow/creatures/tumannik.webp",
+      "color": "#84A98C",
+      "unlock_stars": 550,
+      "walk_front": "res://assets/meadow/creatures/tumannik_walk_front.webp",
+      "walk_back": "res://assets/meadow/creatures/tumannik_walk_back.webp",
+      "emote": "res://assets/meadow/creatures/tumannik_emote_anim.webp",
+      "walk_cols": 4,
+      "walk_rows": 4,
+      "walk_fps": 8,
+      "emote_cols": 6,
+      "emote_rows": 5,
+      "emote_fps": 10,
+      "walk_facing_front": 1,
+      "walk_facing_back": -1,
+      "emote_title": "Шёпот листвы!",
+      "move_speed_scale": 0.68
+    }
+  ]
+}

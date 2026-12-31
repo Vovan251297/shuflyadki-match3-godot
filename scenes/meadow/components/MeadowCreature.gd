@@ -119,7 +119,8 @@ func setup(cfg: Dictionary, spawn_pos: Vector2, obstacles: Array = [], bounds: R
 		if _is_point_blocked(position):
 			position = _find_free_spawn_pos(position)
 	_rng.randomize()
-	_move_speed = _rng.randf_range(50.0, 72.0)
+	var speed_mult: float = float(cfg.get("move_speed_scale", 1.0))
+	_move_speed = _rng.randf_range(50.0, 72.0) * maxf(0.25, speed_mult)
 	_breath_time = _rng.randf_range(0.0, 6.28)
 	_build_visuals()
 	if _rng.randf() < 0.5:

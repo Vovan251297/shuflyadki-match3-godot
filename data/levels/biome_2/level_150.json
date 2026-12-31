@@ -1,0 +1,28 @@
+{
+  "level_id": 150,
+  "biome": 2,
+  "is_boss": true,
+  "title": "Босс: Изумрудный бастион",
+  "grid_size": [9, 9],
+  "moves": 43,
+  "gem_colors_count": 6,
+  "star_thresholds": { "two_stars": 15000, "three_stars": 23200 },
+  "goals": [
+    {"type": "obstacle", "id": "weed", "count": 5},
+    {"type": "obstacle", "id": "totem", "count": 7},
+    {"type": "obstacle", "id": "crate", "count": 18},
+    {"type": "gem", "color": 3, "count": 35},
+    {"type": "gem", "color": 2, "count": 33}
+  ],
+  "layout": [
+    ["0", "C1", "1", "1", "1", "1", "1", "C1", "0"],
+    ["C1", "C3", "G", "C2", "C3", "C2", "G", "C3", "C1"],
+    ["1", "G+V", "G+V", "1", "G", "1", "G+V", "G+V", "1"],
+    ["G", "C2", "W", "V", "C2", "V", "W", "C2", "G"],
+    ["0", "W", "G", "G", "1", "G", "G", "W", "0"],
+    ["1", "1", "1", "C2", "C2", "C2", "1", "1", "1"],
+    ["G", "C3", "G+V", "1", "C2", "1", "G+V", "C3", "G"],
+    ["1", "C2", "C3", "1", "W", "1", "C3", "C2", "1"],
+    ["0", "C1", "1", "1", "C1", "1", "1", "C1", "0"]
+  ]
+}

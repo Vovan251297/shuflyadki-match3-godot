@@ -37,6 +37,17 @@ PROGRESSION: List[Tuple[int, int, int, List[str], float, Tuple[int, int], List[i
     (150, 200, 6, ["grass", "crate_1", "crate_2", "vine", "weed"], 0.36, (30, 40), [8, 9]),
 ]
 
+PROGRESSION_JUNGLE: List[Tuple[int, int, int, List[str], float, Tuple[int, int], List[int]]] = [
+    (1, 5, 4, [], 0.00, (16, 22), [6, 7]),
+    (6, 11, 4, ["grass"], 0.20, (22, 28), [7, 8]),
+    (12, 24, 5, ["grass", "crate_1"], 0.23, (24, 30), [8]),
+    (25, 44, 5, ["grass", "crate_1", "crate_2"], 0.27, (26, 33), [8]),
+    (45, 64, 5, ["grass", "crate_1", "crate_2", "vine"], 0.30, (27, 35), [8, 9]),
+    (65, 89, 5, ["grass", "crate_1", "crate_2", "vine", "totem"], 0.31, (28, 36), [8, 9]),
+    (90, 149, 6, ["grass", "crate_2", "vine", "totem", "weed"], 0.33, (29, 38), [8, 9]),
+    (150, 200, 6, ["grass", "crate_1", "crate_2", "vine", "totem", "weed"], 0.36, (30, 40), [8, 9]),
+]
+
 BOSS_TITLES: Dict[int, str] = {
     25: "Босс: Луговая застава",
     50: "Босс: Старая мельница",
@@ -86,16 +97,66 @@ LEVEL_TITLE_NOUNS: List[str] = [
     "простор",
 ]
 
+BOSS_TITLES_JUNGLE: Dict[int, str] = {
+    25: "Босс: Храм мха",
+    50: "Босс: Каменный алтарь",
+    75: "Босс: Зал тотемов",
+    100: "Босс: Паутинная чаща",
+    125: "Босс: Стена плюща",
+    150: "Босс: Изумрудный бастион",
+    175: "Босс: Затерянная пирамида",
+    200: "Босс: Владыка Джунглей",
+}
+
+JUNGLE_TITLE_ADJECTIVES: List[str] = [
+    "Заросший",
+    "Изумрудный",
+    "Тенистый",
+    "Лиановый",
+    "Древний",
+    "Мшистый",
+    "Тропический",
+    "Густой",
+    "Влажный",
+    "Патиновый",
+    "Каменный",
+    "Ползучий",
+    "Солнечный",
+    "Реликтовый",
+]
+
+JUNGLE_TITLE_NOUNS: List[str] = [
+    "храм",
+    "алтарь",
+    "лианы",
+    "чаща",
+    "руины",
+    "папоротник",
+    "тотем",
+    "водопад",
+    "тропа",
+    "плющ",
+    "пирамида",
+    "каньон",
+    "заводь",
+    "баньян",
+    "джунгли",
+    "мостик",
+]
+
 
 def is_boss_level(level_id: int) -> bool:
     return level_id > 0 and level_id % BOSS_INTERVAL == 0
 
 
-def get_progression(level_id: int) -> Tuple[int, List[str], float, Tuple[int, int], List[int]]:
-    for start, end, colors, mechs, density, moves_rng, grids in PROGRESSION:
+def get_progression(
+    level_id: int, biome: int = 1
+) -> Tuple[int, List[str], float, Tuple[int, int], List[int]]:
+    progression = PROGRESSION_JUNGLE if biome == 2 else PROGRESSION
+    for start, end, colors, mechs, density, moves_rng, grids in progression:
         if start <= level_id <= end:
             return colors, list(mechs), density, moves_rng, list(grids)
-    _, _, colors, mechs, density, moves_rng, grids = PROGRESSION[-1]
+    _, _, colors, mechs, density, moves_rng, grids = progression[-1]
     return colors, list(mechs), density, moves_rng, list(grids)
 
 
@@ -357,14 +418,14 @@ def is_mask_valid(mask: List[List[bool]]) -> bool:
 
 def is_blocking_token(token: str) -> bool:
     parts = token.split("+")
-    return any(p in ("0", "C1", "C2", "W") for p in parts)
+    return any(p in ("0", "C1", "C2", "C3", "W") for p in parts)
 
 
 def is_movable_token(token: str) -> bool:
     if token == "0":
         return False
     parts = token.split("+")
-    return not any(p in ("C1", "C2", "W", "V") for p in parts)
+    return not any(p in ("C1", "C2", "C3", "W", "V") for p in parts)
 
 
 def validate_layout(layout: List[List[str]]) -> bool:
@@ -464,18 +525,18 @@ def add_token_layer(base: str, layer: str) -> str:
     parts = base.split("+")
     if layer in parts:
         return base
-    # Obstacles replace empty/plain cells (do not stack crate+weed or crate+vine)
-    if layer in ("C1", "C2", "W"):
-        if any(p in ("C1", "C2", "W", "V") for p in parts):
+    # Obstacles replace empty/plain cells (do not stack crate/weed or crate+vine)
+    if layer in ("C1", "C2", "C3", "W"):
+        if any(p in ("C1", "C2", "C3", "W", "V") for p in parts):
             return base
         # Prefer clean crate/weed without grass underneath for clarity
         return layer
     if layer == "V":
-        if any(p in ("C1", "C2", "W", "V") for p in parts):
+        if any(p in ("C1", "C2", "C3", "W", "V") for p in parts):
             return base
         return "+".join(parts + ["V"])
     if layer == "G":
-        if any(p in ("C1", "C2", "W") for p in parts):
+        if any(p in ("C1", "C2", "C3", "W") for p in parts):
             return base
         return "+".join(["G"] + [p for p in parts if p != "G"])
     return base
@@ -512,7 +573,7 @@ def place_symmetrical(
             if cur == "0":
                 eligible = False
                 break
-            if layer in ("C1", "C2", "W") and cur != "1":
+            if layer in ("C1", "C2", "C3", "W") and cur != "1":
                 eligible = False
                 break
             if layer == "V":
@@ -540,19 +601,27 @@ def place_symmetrical(
     return placed
 
 
-def pick_title(level_id: int, is_boss: bool, rng: random.Random) -> str:
-    if is_boss and level_id in BOSS_TITLES:
-        return BOSS_TITLES[level_id]
+def pick_title(level_id: int, is_boss: bool, rng: random.Random, biome: int = 1) -> str:
+    if biome == 2:
+        boss_titles = BOSS_TITLES_JUNGLE
+        adjectives = JUNGLE_TITLE_ADJECTIVES
+        nouns = JUNGLE_TITLE_NOUNS
+    else:
+        boss_titles = BOSS_TITLES
+        adjectives = LEVEL_TITLE_ADJECTIVES
+        nouns = LEVEL_TITLE_NOUNS
+    if is_boss and level_id in boss_titles:
+        return boss_titles[level_id]
     if is_boss:
         return f"Босс: Глава {level_id // BOSS_INTERVAL}"
-    adj = LEVEL_TITLE_ADJECTIVES[(level_id * 3 + rng.randint(0, 2)) % len(LEVEL_TITLE_ADJECTIVES)]
-    noun = LEVEL_TITLE_NOUNS[(level_id * 5 + rng.randint(0, 3)) % len(LEVEL_TITLE_NOUNS)]
+    adj = adjectives[(level_id * 3 + rng.randint(0, 2)) % len(adjectives)]
+    noun = nouns[(level_id * 5 + rng.randint(0, 3)) % len(nouns)]
     return f"{adj} {noun}"
 
 
 def generate_level(level_id: int, biome: int, seed: int) -> Dict:
     rng = random.Random(seed * 10007 + biome * 1009 + level_id * 97)
-    colors, mechs, base_density, moves_rng, grid_choices = get_progression(level_id)
+    colors, mechs, base_density, moves_rng, grid_choices = get_progression(level_id, biome)
     boss = is_boss_level(level_id)
     breather = (level_id > 25) and (level_id % BOSS_INTERVAL == 1)
     hard_beat = (not boss) and (not breather) and (level_id % 5 == 0)
@@ -679,9 +748,9 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
             picked.append(newest)
         active_mechs = picked
 
-    counts = {"grass": 0, "crate_1": 0, "crate_2": 0, "vine": 0, "weed": 0}
+    counts = {"grass": 0, "crate_1": 0, "crate_2": 0, "vine": 0, "weed": 0, "totem": 0}
 
-    # Place obstacles in order: grass -> crates -> vines -> weeds
+    # Place obstacles in order: grass -> totems -> crates -> vines -> weeds
     if "grass" in active_mechs:
         share = 0.55 if len(active_mechs) == 1 else (0.45 if boss else 0.42)
         target = max(8, int(round(budget * share)))
@@ -691,6 +760,12 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
             target = min(22, target)
         pool = inner_positions if rng.random() < 0.7 else active_positions
         counts["grass"] = place_symmetrical(layout, pool, "G", target, rng)
+
+    if "totem" in active_mechs:
+        target = max(
+            2, min(8 if boss else 6, int(round(budget * (0.20 if boss else 0.16))))
+        )
+        counts["totem"] = place_symmetrical(layout, inner_positions, "C3", target, rng)
 
     if "crate_2" in active_mechs:
         share = 0.28 if boss else 0.22
@@ -719,6 +794,7 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
     actual_crate = 0
     actual_vine = 0
     actual_weed = 0
+    actual_totem = 0
     obstacle_weight = 0.0
 
     for r in range(grid_size):
@@ -733,6 +809,9 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
             if "C2" in parts:
                 actual_crate += 1
                 obstacle_weight += 1.45
+            if "C3" in parts:
+                actual_totem += 1
+                obstacle_weight += 2.10
             if "V" in parts:
                 actual_vine += 1
                 obstacle_weight += 1.05
@@ -746,6 +825,8 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
     obstacle_goals: List[Dict] = []
     if actual_weed > 0:
         obstacle_goals.append({"type": "obstacle", "id": "weed", "count": actual_weed})
+    if actual_totem > 0:
+        obstacle_goals.append({"type": "obstacle", "id": "totem", "count": actual_totem})
     if actual_crate > 0:
         obstacle_goals.append({"type": "obstacle", "id": "crate", "count": actual_crate})
     if actual_vine > 0:
@@ -809,7 +890,7 @@ def generate_level(level_id: int, biome: int, seed: int) -> Dict:
         "level_id": level_id,
         "biome": biome,
         "is_boss": boss,
-        "title": pick_title(level_id, boss, rng),
+        "title": pick_title(level_id, boss, rng, biome),
         "grid_size": [grid_size, grid_size],
         "moves": moves,
         "gem_colors_count": gem_colors,
@@ -893,7 +974,7 @@ def main() -> None:
     boss_count = 0
 
     for lid in level_ids:
-        if lid in LOCKED_LEVELS and not args.force_locked:
+        if args.biome == 1 and lid in LOCKED_LEVELS and not args.force_locked:
             skipped += 1
             continue
         level = generate_level(lid, args.biome, args.seed)

@@ -21,6 +21,10 @@ const PATH_BTN_GREEN := "res://assets/ui/kit/btn_green.webp"
 const PATH_BTN_GREEN_WIDE := "res://assets/ui/kit/btn_green_wide.webp"
 const PATH_BTN_CREAM := "res://assets/ui/kit/btn_cream.webp"
 const PATH_BTN_SHORT := "res://assets/ui/kit/btn_wood_short.webp"
+const PATH_PANEL_MODAL_JUNGLE := "res://assets/reward_track/jungle/modal_panel.webp"
+const PATH_MODAL_RIBBON_JUNGLE := "res://assets/ui/jungle/modal_ribbon.webp"
+const PATH_BTN_JUNGLE_PRIMARY := "res://assets/ui/jungle/btn_stone.webp"
+const PATH_BTN_JUNGLE_SECONDARY := "res://assets/ui/jungle/btn_stone.webp"
 const PATH_BTN_CIRCLE := "res://assets/ui/kit/btn_circle.webp"
 const PATH_BTN_BACK := "res://assets/biome_select/btn_back_floral.webp"
 const PATH_TOGGLE_TRACK_ON := "res://assets/ui/kit/toggle_track_on.webp"
@@ -157,6 +161,10 @@ static func _make_tex_box(tex: Texture2D, m_left: float, m_top: float, m_right: 
 
 
 static func make_framed_parchment_panel(pad_h: int = 28, pad_v: int = 24) -> StyleBox:
+	if GameManager.selected_biome_id == 2:
+		var jungle_tex := load_tex(PATH_PANEL_MODAL_JUNGLE)
+		if jungle_tex != null:
+			return _make_tex_box(jungle_tex, 92.0, 102.0, 92.0, 92.0, maxf(54.0, float(pad_h) + 22.0), maxf(56.0, float(pad_v) + 24.0), maxf(54.0, float(pad_h) + 22.0), maxf(58.0, float(pad_v) + 26.0))
 	var modal_tex := load_tex(PATH_PANEL_MODAL_WOOD)
 	if modal_tex != null:
 		return _make_tex_box(modal_tex, 136.0, 152.0, 136.0, 86.0, maxf(46.0, float(pad_h)), maxf(42.0, float(pad_v)), maxf(46.0, float(pad_h)), maxf(76.0, float(pad_v) + 46.0))
@@ -257,24 +265,64 @@ static func attach_press_juice(btn: Button) -> void:
 
 
 # Carved rounded wooden plaque 9-slice button.
-static func style_button(btn: Button, is_primary: bool = false, font_size: int = 40) -> void:
+static func style_button(btn: Button, is_primary: bool = false, font_size: int = 40, force_biome_id: int = -1) -> void:
+	var use_jungle: bool = (force_biome_id == 2) or (force_biome_id < 0 and GameManager.selected_biome_id == 2)
+	if use_jungle:
+		var j_tex_path: String = PATH_BTN_JUNGLE_PRIMARY if is_primary else PATH_BTN_JUNGLE_SECONDARY
+		var j_m_side: float = 108.0
+		var j_m_vert: float = 26.0
+		var j_pad_h: float = 64.0
+		var j_pad_top: float = 16.0
+		var j_pad_bottom: float = 18.0
+		var j_tex: Texture2D = load_tex(j_tex_path)
+		if j_tex != null:
+			var base_mod: Color = Color(1.06, 1.03, 0.95, 1.0) if is_primary else Color(0.95, 0.94, 0.92, 1.0)
+			var normal := _make_tex_box(j_tex, j_m_side, j_m_vert, j_m_side, j_m_vert, j_pad_h, j_pad_top, j_pad_h, j_pad_bottom, base_mod)
+			var hover := _make_tex_box(j_tex, j_m_side, j_m_vert, j_m_side, j_m_vert, j_pad_h, j_pad_top, j_pad_h, j_pad_bottom, Color(1.10, 1.07, 1.00, 1.0))
+			var pressed := _make_tex_box(j_tex, j_m_side, j_m_vert, j_m_side, j_m_vert, j_pad_h, j_pad_top + 3.0, j_pad_h, j_pad_bottom - 3.0, Color(0.88, 0.85, 0.80, 1.0))
+			var disabled := _make_tex_box(j_tex, j_m_side, j_m_vert, j_m_side, j_m_vert, j_pad_h, j_pad_top, j_pad_h, j_pad_bottom, Color(0.68, 0.66, 0.62, 0.85))
+			btn.add_theme_stylebox_override("normal", normal)
+			btn.add_theme_stylebox_override("hover", hover)
+			btn.add_theme_stylebox_override("pressed", pressed)
+			btn.add_theme_stylebox_override("disabled", disabled)
+
+			var bf: Font = get_button_font()
+			if bf != null:
+				btn.add_theme_font_override("font", bf)
+
+			var text_color: Color = Color(0.22, 0.11, 0.04, 1.0)
+			var font_outline_color: Color = Color(0.99, 0.92, 0.76, 0.45)
+			var outline_size: int = 2
+			btn.add_theme_color_override("font_color", text_color)
+			btn.add_theme_color_override("font_hover_color", text_color)
+			btn.add_theme_color_override("font_pressed_color", text_color)
+			btn.add_theme_color_override("font_focus_color", text_color)
+			btn.add_theme_color_override("font_outline_color", font_outline_color)
+			btn.add_theme_constant_override("outline_size", outline_size)
+			btn.add_theme_color_override("font_disabled_color", Color(0.40, 0.37, 0.33, 0.90))
+			btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+			btn.add_theme_font_size_override("font_size", font_size)
+			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			attach_press_juice(btn)
+			return
+
 	var tex_path: String = PATH_BTN_CREAM
 	var m_side: float = 0.0
 	var m_vert: float = 0.0
-	var pad_h: float = 44.0
+	var pad: float = 44.0
 	if is_primary:
 		if btn.custom_minimum_size.y > 0.0 and (btn.custom_minimum_size.x / btn.custom_minimum_size.y) >= 3.7:
 			tex_path = PATH_BTN_GREEN_WIDE
-			pad_h = 56.0
+			pad = 56.0
 		else:
 			tex_path = PATH_BTN_GREEN
-			pad_h = 46.0
+			pad = 46.0
 	elif btn.custom_minimum_size.x > 0.0 and btn.custom_minimum_size.x <= 240.0:
 		tex_path = PATH_BTN_SHORT
-		pad_h = 30.0
+		pad = 30.0
 	else:
 		tex_path = PATH_BTN_CREAM
-		pad_h = 44.0
+		pad = 44.0
 
 	m_side = 0.0
 	m_vert = 0.0
@@ -283,10 +331,10 @@ static func style_button(btn: Button, is_primary: bool = false, font_size: int =
 	if tex != null:
 		var pad_top: float = 14.0
 		var pad_bottom: float = 16.0
-		var normal := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad_h, pad_top, pad_h, pad_bottom, Color(1.0, 1.0, 1.0, 1.0))
-		var hover := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad_h, pad_top, pad_h, pad_bottom, Color(1.06, 1.05, 1.02, 1.0))
-		var pressed := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad_h, pad_top + 3.0, pad_h, pad_bottom - 3.0, Color(0.88, 0.85, 0.80, 1.0))
-		var disabled := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad_h, pad_top, pad_h, pad_bottom, Color(0.68, 0.66, 0.62, 0.85))
+		var normal := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad, pad_top, pad, pad_bottom, Color(1.0, 1.0, 1.0, 1.0))
+		var hover := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad, pad_top, pad, pad_bottom, Color(1.06, 1.05, 1.02, 1.0))
+		var pressed := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad, pad_top + 3.0, pad, pad_bottom - 3.0, Color(0.88, 0.85, 0.80, 1.0))
+		var disabled := _make_tex_box(tex, m_side, m_vert, m_side, m_vert, pad, pad_top, pad, pad_bottom, Color(0.68, 0.66, 0.62, 0.85))
 		btn.add_theme_stylebox_override("normal", normal)
 		btn.add_theme_stylebox_override("hover", hover)
 		btn.add_theme_stylebox_override("pressed", pressed)
@@ -453,14 +501,16 @@ static func style_nav_button(btn: Button, font_size: int = 34, is_circle: bool =
 	attach_press_juice(btn)
 
 
-static func style_back_button(btn: Button, size_px: float = 96.0) -> void:
+static func style_back_button(btn: Button, size_px: float = 96.0, force_biome_id: int = -1) -> void:
 	if btn == null:
 		return
 	btn.text = ""
 	btn.custom_minimum_size = Vector2(size_px, size_px)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var tex: Texture2D = load_tex(PATH_BTN_BACK)
+	var use_jungle: bool = (force_biome_id == 2) or (force_biome_id < 0 and GameManager.selected_biome_id == 2)
+	var back_path: String = "res://assets/level_select/jungle/btn_back_wood.webp" if use_jungle else PATH_BTN_BACK
+	var tex: Texture2D = load_tex(back_path)
 	if tex != null:
 		btn.add_theme_stylebox_override("normal", _make_tex_box(tex, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Color(1.0, 1.0, 1.0, 1.0)))
 		btn.add_theme_stylebox_override("hover", _make_tex_box(tex, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Color(1.06, 1.05, 1.02, 1.0)))
@@ -710,6 +760,7 @@ static func get_safe_insets(viewport: Viewport) -> Dictionary:
 
 
 static func make_modal_shell(parent: Node, title_text: String, max_width: int = 860) -> Dictionary:
+	var is_jungle: bool = (GameManager.selected_biome_id == 2)
 	var overlay := ColorRect.new()
 	overlay.name = "ModalOverlay"
 	overlay.color = COL_OVERLAY
@@ -744,19 +795,50 @@ static func make_modal_shell(parent: Node, title_text: String, max_width: int = 
 	root_vbox.add_theme_constant_override("separation", 24)
 	parchment.add_child(root_vbox)
 
-	var title := Label.new()
-	title.name = "Title"
-	title.text = title_text
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	style_label(title, 48, COL_TEXT_DARK)
-	root_vbox.add_child(title)
+	if is_jungle:
+		var title_wrap := Control.new()
+		title_wrap.name = "TitleRibbonWrap"
+		title_wrap.custom_minimum_size = Vector2(0.0, 124.0)
+		title_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root_vbox.add_child(title_wrap)
 
-	var divider := ColorRect.new()
-	divider.name = "Divider"
-	divider.custom_minimum_size = Vector2(0, 3)
-	divider.color = Color(0.75, 0.65, 0.50, 0.6)
-	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root_vbox.add_child(divider)
+		var title_tex := TextureRect.new()
+		title_tex.texture = load_tex(PATH_MODAL_RIBBON_JUNGLE)
+		title_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		title_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		title_tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		title_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		title_wrap.add_child(title_tex)
+
+		var title := Label.new()
+		title.name = "Title"
+		title.text = title_text
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		title.offset_top = -6.0
+		title.offset_bottom = -6.0
+		title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var title_font := get_title_font()
+		if title_font != null:
+			title.add_theme_font_override("font", title_font)
+		style_label(title, 42, Color(0.24, 0.13, 0.05, 1.0))
+		title_wrap.add_child(title)
+	else:
+		var title := Label.new()
+		title.name = "Title"
+		title.text = title_text
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		style_label(title, 48, COL_TEXT_DARK)
+		root_vbox.add_child(title)
+
+		var divider := ColorRect.new()
+		divider.name = "Divider"
+		divider.custom_minimum_size = Vector2(0, 3)
+		divider.color = Color(0.75, 0.65, 0.50, 0.6)
+		divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		root_vbox.add_child(divider)
 
 	var content_box := VBoxContainer.new()
 	content_box.name = "Content"

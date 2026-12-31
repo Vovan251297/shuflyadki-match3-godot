@@ -115,7 +115,7 @@ var _drag_press_on_action := false
 
 
 func _ready() -> void:
-	AudioManager.play_menu_music()
+	AudioManager.play_menu_music(_card_biome_id(_current_index))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_bg_viewport = SubViewport.new()
@@ -200,7 +200,7 @@ func _build_top_bar() -> void:
 	var back_btn := Button.new()
 	back_btn.name = "BackButton"
 	back_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	UiTheme.style_back_button(back_btn, 144.0)
+	UiTheme.style_back_button(back_btn, 144.0, 1)
 	back_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	back_btn.pressed.connect(_on_back_pressed)
 	_top_bar.add_child(back_btn)
@@ -522,7 +522,7 @@ func _build_card_action(parent: Control, biome: Dictionary) -> void:
 	if unlocked and content_ready:
 		action_btn.text = "Открыть"
 		action_btn.custom_minimum_size = Vector2(500.0, 152.0)
-		UiTheme.style_button(action_btn, true, 44)
+		UiTheme.style_button(action_btn, true, 44, biome_id)
 		action_btn.disabled = false
 		action_btn.focus_mode = Control.FOCUS_ALL
 		action_btn.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -657,6 +657,7 @@ func _snap_to_index(index: int, animate: bool = true) -> void:
 		_apply_background_for_index(_current_index, true)
 	elif not animate:
 		_apply_background_for_index(_current_index, false)
+	AudioManager.play_menu_music(_card_biome_id(_current_index))
 
 
 func _refresh_deck(animate: bool = true) -> void:

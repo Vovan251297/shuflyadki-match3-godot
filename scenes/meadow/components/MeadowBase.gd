@@ -15,7 +15,7 @@ var slots_by_id: Dictionary = {}
 
 
 func _ready() -> void:
-	AudioManager.play_menu_music()
+	AudioManager.play_menu_music(biome_id)
 	_load_config()
 	_build_world_layers()
 	if not GameManager.meadow_updated.is_connected(_on_meadow_updated):

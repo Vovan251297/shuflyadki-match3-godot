@@ -17,6 +17,11 @@ const BIOME_RARE_BUILDING_POOLS := {
 		"wonder_plaza:0", "wonder_plaza:1", "wonder_plaza:2",
 		"bathhouse:0", "bathhouse:1", "bathhouse:2",
 	],
+	2: [
+		"jungle_feast:0", "jungle_feast:1", "jungle_feast:2",
+		"jungle_fun:0", "jungle_fun:1", "jungle_fun:2",
+		"jungle_bath:0", "jungle_bath:1", "jungle_bath:2",
+	],
 }
 
 signal currencies_changed(silver: int, decor_currency: int)

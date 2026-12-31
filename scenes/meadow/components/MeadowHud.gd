@@ -75,7 +75,7 @@ func _build_ui() -> void:
 
 	var back_btn := Button.new()
 	back_btn.name = "BackButton"
-	UiTheme.style_back_button(back_btn, 128.0)
+	UiTheme.style_back_button(back_btn, 128.0, biome_id)
 	back_btn.pressed.connect(func() -> void:
 		back_pressed.emit()
 	)

@@ -3,6 +3,7 @@ extends Control
 const WORLD_MAP_PATH := "res://scenes/world_map/WorldMap.tscn"
 const BIOME_SCENES := {
 	1: "res://scenes/meadow/biomes/MeadowBiome1.tscn",
+	2: "res://scenes/meadow/biomes/MeadowBiome2.tscn",
 }
 
 var _is_placeholder: bool = false
@@ -10,6 +11,7 @@ var _is_placeholder: bool = false
 
 func _ready() -> void:
 	var biome_id: int = GameManager.selected_biome_id
+	AudioManager.play_menu_music(biome_id)
 	if BIOME_SCENES.has(biome_id):
 		var packed := ResourceLoader.load(str(BIOME_SCENES[biome_id])) as PackedScene
 		if packed != null:
@@ -18,7 +20,6 @@ func _ready() -> void:
 			add_child(instance)
 			return
 	_is_placeholder = true
-	AudioManager.play_menu_music()
 	_build_placeholder_ui()
 
 

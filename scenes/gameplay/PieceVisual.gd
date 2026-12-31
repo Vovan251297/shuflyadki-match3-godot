@@ -17,6 +17,7 @@ const BOOSTER_TEXTURE_PATHS := {
 	"rocket_v": "res://assets/gems/booster_rocket_v.webp",
 	"bomb": "res://assets/gems/booster_bomb.webp",
 	"multiball": "res://assets/gems/booster_multiball_bees.webp",
+	"frog": "res://assets/gems/booster_frog.webp",
 }
 
 var entity_type: String = "gem"
@@ -160,7 +161,15 @@ func _add_highlight(c: Vector2, r: float) -> void:
 
 func _draw_booster(c: Vector2, r: float) -> void:
 	var cs := minf(size.x, size.y)
-	var tex := UiTheme.load_tex(str(BOOSTER_TEXTURE_PATHS.get(booster_type, "")))
+	var is_jungle := GameManager.selected_biome_id == 2
+	var tex_path := ""
+	if is_jungle and booster_type == "rocket_h":
+		tex_path = "res://assets/gems/booster_lizard_h.webp"
+	elif is_jungle and booster_type == "rocket_v":
+		tex_path = "res://assets/gems/booster_lizard_v.webp"
+	else:
+		tex_path = str(BOOSTER_TEXTURE_PATHS.get(booster_type, ""))
+	var tex := UiTheme.load_tex(tex_path)
 	if tex != null:
 		var draw_s := cs * 0.92
 		draw_texture_rect(tex, Rect2(c - Vector2(draw_s, draw_s) * 0.5, Vector2(draw_s, draw_s)), false)
@@ -311,15 +320,28 @@ func _draw_obstacle(c: Vector2, r: float) -> void:
 
 
 func _obstacle_texture_path() -> String:
+	var is_jungle := GameManager.selected_biome_id == 2
 	match obstacle_type:
 		"crate":
+			if is_jungle:
+				if obstacle_hp >= 2:
+					return "res://assets/obstacles/jungle_tile_2_full.webp"
+				if obstacle_hp == 1 and obstacle_max_hp >= 2:
+					return "res://assets/obstacles/jungle_tile_2_cracked.webp"
+				return "res://assets/obstacles/jungle_tile_1.webp"
 			if obstacle_hp >= 2:
 				return "res://assets/obstacles/meadows_crate_2_full.webp"
 			if obstacle_hp == 1 and obstacle_max_hp >= 2:
 				return "res://assets/obstacles/meadows_crate_2_cracked.webp"
 			return "res://assets/obstacles/meadows_crate_1.webp"
+		"totem":
+			if obstacle_hp >= 3:
+				return "res://assets/obstacles/jungle_totem_3.webp"
+			if obstacle_hp == 2:
+				return "res://assets/obstacles/jungle_totem_2.webp"
+			return "res://assets/obstacles/jungle_totem_1.webp"
 		"weed":
-			return "res://assets/obstacles/meadows_weed.webp"
+			return "res://assets/obstacles/jungle_ivy.webp" if is_jungle else "res://assets/obstacles/meadows_weed.webp"
 	return ""
 
 
